@@ -1,0 +1,128 @@
+COPIA COMPLETA DEL EXPEDIENTE CLÍNICO (Exclie)
+==============================================
+
+Generada el:        {{generada}} (hora UTC)
+Pedida por:         {{usuario}}
+Establecimiento:    {{establecimiento}}
+Alcance:            {{alcance}}
+Parte:              {{parte}}
+Pacientes:          {{pacientes}}
+Registros:          {{registros}}
+Archivos incluidos: {{archivos}}
+Archivos que no estaban en el servidor: {{faltantes}} (cada uno aparece en el expediente con «disponible»: false y el motivo)
+Formato:            exclie-copia-completa, versión {{version}}
+
+Esta copia es tuya: la NOM-004-SSA3-2012 (5.4) dice que el expediente es del prestador de servicios que lo genera, y
+la NOM-024-SSA3-2012 (6.6.6) pide que la información del paciente se pueda exportar. Trae lo mismo que ves de estos
+pacientes en Exclie, en archivos abiertos que se leen sin Exclie.
+
+
+Si tu copia salió en varias partes (por su tamaño), cada parte trae un bloque distinto de pacientes y ningún paciente
+sale en dos partes. Guarda todas: juntas son la copia completa.
+
+
+QUÉ HAY EN ESTA CARPETA
+-----------------------
+
+index.html                 Visor: lista de pacientes, expediente, consultas, resultados y archivos. Ábrelo con
+                           cualquier navegador; funciona sin internet.
+LEEME.txt                  Este archivo.
+COMO-ABRIR.txt             Cómo descifrar el ZIP en Windows, Mac y Linux.
+MANIFIESTO.json            Lista de todos los archivos de la copia con su tamaño y su huella SHA-256, para comprobar
+                           que nada cambió (en una terminal: shasum -a 256 <archivo>, o certutil -hashfile <archivo>
+                           SHA256 en Windows).
+datos/exportacion.json     Quién pidió la copia, cuándo, con qué alcance y cuántos registros trae.
+datos/indice.json          Lista de pacientes: número de carpeta, nombre, fecha de nacimiento, consultas.
+visor/                     Lo que usa index.html (estilos, programa y el índice en formato que el navegador lee).
+pacientes/00001/           Una carpeta por paciente, numeradas. El número no es el expediente de Exclie: solo ordena.
+  expediente.json          TODO el expediente del paciente (formato JSON, UTF-8).
+  expediente.js            El mismo contenido, envuelto para que el visor lo lea sin servidor. Ignóralo si usas el .json.
+  archivos/<tipo>/0001.pdf Los archivos en su formato original (PDF, imágenes, estudios). Van con nombre numerado
+                           porque el nombre de cada entrada de un ZIP cifrado no se cifra; el nombre original está en
+                           expediente.json, en la lista «archivos» («nombre_original»).
+
+
+EL ARCHIVO expediente.json
+--------------------------
+
+Es un objeto JSON. Los registros conservan los nombres de columna con los que Exclie los guarda (en inglés), para que
+se puedan cruzar con cualquier otra exportación; las fechas van como las guarda Exclie (UTC, salvo consulted_at, que es
+la hora de pared del consultorio). Los textos con formato de las notas pueden traer etiquetas HTML sencillas. Un campo
+binario va como {"codificacion": "base64", "datos": "..."}. Cada lista trae un registro por renglón.
+
+Cada referencia a un archivo es un objeto con:
+  ruta              Ruta dentro de esta copia (null si el archivo no estaba en el servidor).
+  nombre_original   Nombre con el que se subió.
+  tipo              Tipo de archivo (MIME), si se conoce.
+  bytes, sha256     Tamaño y huella para comprobar el archivo.
+  disponible        true si el archivo viene en la copia; false si no, con «motivo».
+  origen            Tabla e identificador del registro de donde sale («clinical_results:123»).
+
+Secciones:
+  paciente                    Datos de identificación y contacto, con «foto» si la hay.
+  historia_clinica            antecedentes, alergias, medicamentos, vacunas, procedimientos, mediciones_reportadas
+                              (las que capturó el paciente en su portal), antropometria, seguros, datos_fiscales y
+                              alertas_de_crisis.
+  consultas                   Cada consulta con signos vitales, notas (motivo, interrogatorio, exploración, análisis,
+                              plan), datos de especialidad, y dentro: diagnosticos (cie10, cie11, personalizados,
+                              catalogo), recetas, ordenes, ordenes_de_estudio, vacunas, nota_quirurgica,
+                              padecimiento_actual, informes_medicos, informes_aseguradora (con su PDF),
+                              notas_aclaratorias, versiones (el historial de cambios: cada versión anterior completa,
+                              quién la cambió y el motivo) e imagenes.
+  resultados                  Resultados de laboratorio y estudios, con su archivo (los del sistema anterior de
+                              Exclie, en «archivo_sistema_anterior», como se ven en pantalla).
+  observaciones_clinicas      Mediciones registradas en consulta.
+  archivos_de_consulta        Documentos adjuntos a consultas.
+  multimedia                  Fotos clínicas, videos y audio.
+  artefactos_visuales         Esquemas y dibujos de especialidad.
+  biosenales                  Estudios de bioseñales (ECG, EEG…) con su archivo y su procesamiento.
+  imagenologia                cargas (estudios de imagen y su archivo si está en el servidor; si las imágenes viven
+                              en un PACS, va la referencia: UID del estudio y servidor), informes (con enmiendas) e
+                              informes_ia.
+  dermatomas                  Evaluaciones de dermatomas con sus marcas e imagen.
+  documentos_emitidos         Recetas, órdenes e informes firmados con e.firma: el contenido firmado completo
+                              (snapshot, canonical_string), la firma, el certificado, la constancia NOM-151 si existe,
+                              los eventos de firma y su PDF. El PDF trae un código QR para verificar el documento.
+  consentimientos             privacidad, eventos, inteligencia_artificial y avisos_aceptados.
+  citas, recibos, pagos       Agenda y cobro del paciente.
+  cuestionarios               Cuestionarios clínicos aplicados y sus respuestas.
+  nutricion                   planes (con su PDF) y asignaciones.
+  dictados                    Sesiones de dictado: transcripción y documentos generados. El audio vive en el
+                              servicio de voz; aquí va su referencia.
+  archivos_medicos            Archivos médicos del paciente.
+  recursos_compartidos        Material que se le compartió al paciente.
+  derechos_arco               Solicitudes de acceso, rectificación, cancelación u oposición y su trámite.
+  procedencia_ia              Qué partes se confirmaron desde un borrador de inteligencia artificial, quién y cuándo.
+  psicologia                  Notas de psicología (solo las que tu cuenta puede ver).
+  bitacora                    lecturas (quién abrió el expediente y cuándo), cambios_de_acceso, acceso_actual,
+                              solicitudes_de_acceso y escrituras (quién creó o cambió registros). Sin direcciones IP
+                              ni dispositivos de otras personas.
+  archivos                    Todos los archivos del paciente en una sola lista.
+  resumen                     Cuántos registros y archivos trae este paciente.
+
+
+QUÉ SE VE SIN LA CONTRASEÑA
+---------------------------
+
+El contenido de cada archivo va cifrado con AES-256. Lo que un ZIP cifrado no oculta: el nombre de cada entrada (por eso
+son números), cuántas entradas y carpetas de paciente hay, su tamaño, su fecha y una suma de control (CRC-32) de cada
+archivo. COMO-ABRIR.txt va sin cifrar y no trae datos de nadie.
+
+
+QUÉ NO TRAE
+-----------
+
+- Pacientes o consultas que tu cuenta no ve en Exclie, ni registros borrados (no se ven en pantalla).
+- Contraseñas, llaves, tokens de acceso ni enlaces con credenciales (por ejemplo, de un PACS externo).
+- Direcciones IP ni datos del dispositivo de nadie.
+- La carpeta completa del sistema anterior: sus archivos entran solo por el resultado o la imagen que los muestra.
+- Las imágenes DICOM que viven en un PACS y no en el servidor de Exclie (va su referencia), ni el audio de los dictados.
+- Conversaciones con los asistentes de inteligencia artificial y mensajes internos: no son parte del expediente.
+- La e.firma de nadie.
+
+
+CUIDA ESTA COPIA
+----------------
+
+Contiene datos personales sensibles (salud). Guárdala cifrada, en un equipo con contraseña, y no la compartas. Si la
+pierdes o crees que alguien más la tiene, avísanos. Exclie no puede abrirla: la contraseña solo la conoces tú.

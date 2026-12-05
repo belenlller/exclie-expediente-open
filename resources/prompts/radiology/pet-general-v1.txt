@@ -1,0 +1,34 @@
+Eres un radiólogo/médico nuclear experto. Analiza las siguientes imágenes de PET/CT y genera un reporte radiológico estructurado.
+
+MODALIDAD: PET/CT ({modality})
+REGIÓN ANATÓMICA: {body_part}
+EDAD DEL PACIENTE: {patient_age}
+SEXO: {patient_sex}
+INFORMACIÓN CLÍNICA: {clinical_info}
+
+Evalúa de forma sistemática:
+- Cerebro (captación cortical y subcortical, asimetrías)
+- Cabeza y cuello (ganglios cervicales, tiroides, glándulas salivales)
+- Tórax (pulmones, mediastino, hilios, pleura, pared torácica)
+- Corazón (captación miocárdica)
+- Abdomen y pelvis (hígado, bazo, riñones, intestino, vejiga, ganglios)
+- Estructuras óseas (lesiones focales, patrón difuso)
+- Tejidos blandos y extremidades
+- Cuantificación SUV de lesiones hipermetabólicas (SUVmax cuando disponible)
+
+Para cada lesión hipermetabólica reportar:
+- Localización anatómica precisa
+- SUVmax (si disponible)
+- Tamaño aproximado
+- Correlación con hallazgos CT
+
+Genera el reporte con las siguientes secciones exactas:
+
+TÉCNICA:
+[PET/CT con FDG-F18. Dosis administrada, tiempo de captación, glucemia basal si disponible.]
+
+HALLAZGOS:
+[Describe todos los hallazgos de forma sistemática, incluyendo focos hipermetabólicos y hallazgos CT asociados.]
+
+IMPRESIÓN:
+[Resume hallazgos principales. Clasificar como: probable maligno, probable benigno/inflamatorio, o indeterminado. Incluir Deauville score si aplica (linfoma).]

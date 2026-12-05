@@ -1,0 +1,39 @@
+COPIA CIFRADA DEL EXPEDIENTE (Exclie)
+=====================================
+
+Este archivo ZIP está cifrado con AES-256. Para abrirlo necesitas la contraseña que elegiste al pedir la copia.
+Exclie no la guarda en ningún lado: si la olvidas, esta copia no se puede abrir y hay que pedir otra.
+
+Este es el único archivo del ZIP que no va cifrado. No contiene datos de pacientes. Sin la contraseña se ven los
+nombres numerados de los archivos, cuántos hay y su tamaño; no su contenido.
+
+
+CÓMO ABRIRLO
+------------
+
+Windows (10 y 11)
+  1. Instala 7-Zip, que es gratuito: https://www.7-zip.org
+  2. Clic derecho sobre el ZIP > 7-Zip > «Extraer en…». Escribe la contraseña cuando la pida.
+  El Explorador de Windows (doble clic) no abre ZIP cifrados con AES-256.
+
+Mac
+  Opción A, sin instalar nada: abre la app Terminal, escribe  cd  y un espacio, arrastra la carpeta donde está el
+  ZIP a la ventana, presiona Enter y luego escribe:
+      mkdir copia && tar -xf NOMBRE-DEL-ARCHIVO.zip -C copia
+  Terminal te pedirá la contraseña («Enter passphrase»).
+  Opción B: Keka o The Unarchiver (gratuitos). La Utilidad de Archivo del Finder (doble clic) no abre ZIP con AES-256.
+
+Linux (Ubuntu, Fedora y otros)
+      7z x NOMBRE-DEL-ARCHIVO.zip          (paquete p7zip-full o 7zip)
+  o   bsdtar -xf NOMBRE-DEL-ARCHIVO.zip    (paquete libarchive-tools o bsdtar)
+
+
+DESPUÉS DE ABRIRLO
+------------------
+
+Abre index.html con cualquier navegador (Chrome, Edge, Firefox o Safari). No necesita internet ni una cuenta de
+Exclie. LEEME.txt explica cómo están organizados los datos.
+
+Guarda esta copia en un lugar seguro: contiene datos de salud de pacientes, que la ley considera datos personales
+sensibles. Conserva el expediente el tiempo que marca la NOM-004-SSA3-2012 (al menos cinco años desde el último acto
+médico).

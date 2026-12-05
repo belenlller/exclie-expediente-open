@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <!-- Pruebas vivas de IA (red y costo): solo a mano, ver tests/Feature/Ai/VertexLiveTest.php -->
+    <groups>
+        <exclude>
+            <group>ai-live</group>
+        </exclude>
+    </groups>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <ini name="memory_limit" value="1G"/>
+        <env name="APP_ENV" value="testing"/>
+        <!-- SGSI A.8.31/A.8.29: la app guarda en UTC (config/app.php:68) y cada
+             organización tiene su zona (orgTimezone()). Sin esto, un .env en hora
+             local (.env.example trae America/Chihuahua) pinta de rojo las pruebas
+             de «hoy» cuando la suite corre de madrugada (RESPUESTA 2026-11-24 §6).
+             Prueba: tests/Unit/Seguridad/ZonaHorariaDePruebasTest.php -->
+        <env name="APP_TIMEZONE" value="UTC" force="true"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_DATABASE" value="testing"/>
+        <!-- Formatos ficticios de aseguradora (tests/fixtures/informes/LEEME.md): el repositorio no trae los reales. -->
+        <env name="INSURANCE_FORMS_PATH" value="tests/fixtures/informes" force="true"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <!-- SGSI A.8.31: ninguna prueba sale a internet. libcurl (Guzzle, cliente de
+             Google, curl_init) manda todo a un proxy cerrado en 127.0.0.1:9 y la
+             conexión falla de inmediato; lo local (BD, Redis) no pasa por proxy.
+             Prueba: tests/Unit/Seguridad/SinRedEnPruebasTest.php -->
+        <env name="HTTPS_PROXY" value="http://127.0.0.1:9" force="true"/>
+        <env name="https_proxy" value="http://127.0.0.1:9" force="true"/>
+        <env name="HTTP_PROXY" value="http://127.0.0.1:9" force="true"/>
+        <env name="http_proxy" value="http://127.0.0.1:9" force="true"/>
+        <env name="ALL_PROXY" value="http://127.0.0.1:9" force="true"/>
+        <env name="all_proxy" value="http://127.0.0.1:9" force="true"/>
+        <env name="NO_PROXY" value="127.0.0.1,localhost,::1" force="true"/>
+        <env name="no_proxy" value="127.0.0.1,localhost,::1" force="true"/>
+    </php>
+</phpunit>

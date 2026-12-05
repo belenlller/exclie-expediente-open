@@ -1,0 +1,1541 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   VARIABLES CSS BASE PARA TEMA DINÁMICO
+   ============================================ */
+
+/* Tema Claro (Default) */
+:root {
+    /* Surface Colors - Slate */
+    --surface-0: #ffffff;
+    --surface-50: #f8fafc;
+    --surface-100: #f1f5f9;
+    --surface-200: #e2e8f0;
+    --surface-300: #cbd5e1;
+    --surface-400: #94a3b8;
+    --surface-500: #64748b;
+    --surface-600: #475569;
+    --surface-700: #334155;
+    --surface-800: #1e293b;
+    --surface-900: #0f172a;
+    --surface-950: #020617;
+
+    /* Primary Colors - Blue (Default) */
+    --primary-50: #eff6ff;
+    --primary-100: #dbeafe;
+    --primary-200: #bfdbfe;
+    --primary-300: #93c5fd;
+    --primary-400: #60a5fa;
+    --primary-500: #3b82f6;
+    --primary-600: #2563eb;
+    --primary-700: #1d4ed8;
+    --primary-800: #1e40af;
+    --primary-900: #1e3a8a;
+    --primary-950: #172554;
+
+    /* Variables de aplicación */
+    --surface-ground: #f8fafc;
+    --surface-card: #ffffff;
+    --surface-section: #f1f5f9;
+    --surface-overlay: #ffffff;
+    --surface-border: #e2e8f0;
+    --surface-hover: #f1f5f9;
+
+    --text-color: #334155;
+    --text-color-secondary: #64748b;
+    --text-color-muted: #94a3b8;
+
+    --primary-color: #3b82f6;
+    --primary-color-text: #ffffff;
+
+    --content-bg: #ffffff;
+    --content-padding: 1.5rem;
+
+    /* Transiciones suaves */
+    --transition-duration: 0.2s;
+}
+
+/* ----------------------------------------------------------- */
+/* UI v2 (clinical, clean, dynamic)                             */
+/* Toggle with `document.documentElement.classList.add('ui-v2')` */
+/* ----------------------------------------------------------- */
+:root.ui-v2 {
+    /*
+     * NOTE: PrimeVue/useLayout may set these CSS variables inline on <html>.
+     * For v2 we intentionally force the clinical palette to make the change visible.
+     */
+    --primary-50: #ecfeff !important;
+    --primary-100: #cffafe !important;
+    --primary-200: #a5f3fc !important;
+    --primary-300: #67e8f9 !important;
+    --primary-400: #22d3ee !important;
+    --primary-500: #06b6d4 !important;
+    --primary-600: #0891b2 !important;
+    --primary-700: #0e7490 !important;
+    --primary-800: #155e75 !important;
+    --primary-900: #164e63 !important;
+    --primary-950: #083344 !important;
+
+    --surface-ground: #f7fafc !important;
+    --surface-section: #f3f7fb !important;
+    --surface-card: #ffffff !important;
+    --surface-border: #e5edf5 !important;
+    --surface-hover: #eef5fb !important;
+
+    --text-color: #0f172a !important;
+    --text-color-secondary: #475569 !important;
+    --text-color-muted: #64748b !important;
+
+    --primary-color: #0891b2 !important;
+    --primary-color-text: #ffffff !important;
+
+    --transition-duration: 0.18s;
+
+    /* Keep the numeric surface scale in sync for Tailwind overrides */
+    --surface-0: #ffffff !important;
+    --surface-50: #f7fafc !important;
+    --surface-100: #f3f7fb !important;
+    --surface-200: #e5edf5 !important;
+    --surface-300: #d3e0ec !important;
+    --surface-400: #9fb3c8 !important;
+    --surface-500: #64748b !important;
+    --surface-600: #475569 !important;
+    --surface-700: #334155 !important;
+    --surface-800: #1e293b !important;
+    --surface-900: #0f172a !important;
+    --surface-950: #020617 !important;
+}
+
+/* Tailwind palette overrides (make v2 visible without rewriting every template) */
+:root.ui-v2 .bg-primary-50 { background-color: var(--primary-50) !important; }
+:root.ui-v2 .bg-primary-100 { background-color: var(--primary-100) !important; }
+:root.ui-v2 .bg-primary-200 { background-color: var(--primary-200) !important; }
+:root.ui-v2 .bg-primary-300 { background-color: var(--primary-300) !important; }
+:root.ui-v2 .bg-primary-400 { background-color: var(--primary-400) !important; }
+:root.ui-v2 .bg-primary-500 { background-color: var(--primary-500) !important; }
+:root.ui-v2 .bg-primary-600 { background-color: var(--primary-600) !important; }
+:root.ui-v2 .bg-primary-700 { background-color: var(--primary-700) !important; }
+:root.ui-v2 .bg-primary-800 { background-color: var(--primary-800) !important; }
+:root.ui-v2 .bg-primary-900 { background-color: var(--primary-900) !important; }
+
+:root.ui-v2 .text-primary-400 { color: var(--primary-400) !important; }
+:root.ui-v2 .text-primary-500 { color: var(--primary-500) !important; }
+:root.ui-v2 .text-primary-600 { color: var(--primary-600) !important; }
+:root.ui-v2 .text-primary-700 { color: var(--primary-700) !important; }
+
+:root.ui-v2 .border-primary-200 { border-color: var(--primary-200) !important; }
+:root.ui-v2 .border-primary-300 { border-color: var(--primary-300) !important; }
+:root.ui-v2 .border-primary-500 { border-color: var(--primary-500) !important; }
+
+:root.ui-v2 .bg-surface-0 { background-color: var(--surface-0) !important; }
+:root.ui-v2 .bg-surface-50 { background-color: var(--surface-50) !important; }
+:root.ui-v2 .bg-surface-100 { background-color: var(--surface-100) !important; }
+:root.ui-v2 .bg-surface-200 { background-color: var(--surface-200) !important; }
+:root.ui-v2 .bg-surface-700 { background-color: var(--surface-700) !important; }
+:root.ui-v2 .bg-surface-800 { background-color: var(--surface-800) !important; }
+:root.ui-v2 .bg-surface-900 { background-color: var(--surface-900) !important; }
+
+:root.ui-v2 .text-surface-400 { color: var(--surface-400) !important; }
+:root.ui-v2 .text-surface-500 { color: var(--surface-500) !important; }
+:root.ui-v2 .text-surface-600 { color: var(--surface-600) !important; }
+:root.ui-v2 .text-surface-700 { color: var(--surface-700) !important; }
+:root.ui-v2 .text-surface-900 { color: var(--surface-900) !important; }
+
+:root.ui-v2 .border-surface-200 { border-color: var(--surface-200) !important; }
+:root.ui-v2 .border-surface-700 { border-color: rgba(229, 237, 245, 0.22) !important; }
+
+/* Make the app feel less "flat" in v2 */
+:root.ui-v2 .app-shell {
+    background:
+        radial-gradient(900px 500px at 12% 0%, rgba(34, 211, 238, 0.20), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(99, 102, 241, 0.10), transparent 60%),
+        linear-gradient(180deg, var(--surface-section) 0%, var(--surface-ground) 100%) !important;
+}
+
+:root.ui-v2 .card {
+    border-color: var(--surface-border) !important;
+    box-shadow: 0 1px 0 rgba(2, 6, 23, 0.03), 0 14px 40px rgba(2, 6, 23, 0.06);
+}
+
+:root.ui-v2 .card:hover {
+    box-shadow: 0 1px 0 rgba(2, 6, 23, 0.04), 0 18px 55px rgba(2, 6, 23, 0.10);
+    transform: translateY(-1px);
+    transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+/* Page transitions for Inertia navigation */
+@media (prefers-reduced-motion: reduce) {
+    .page-enter-active,
+    .page-leave-active {
+        transition: none !important;
+    }
+}
+
+.page-enter-active,
+.page-leave-active {
+    transition: opacity 180ms ease, transform 220ms ease, filter 220ms ease;
+}
+
+.page-enter-from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(6px);
+}
+
+.page-leave-to {
+    opacity: 0;
+    transform: translateY(-6px);
+    filter: blur(4px);
+}
+
+.page-enter-to,
+.page-leave-from {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* ----------------------------------------------------------- */
+/* SOBRESCRITURA FORZADA DE PRIMEVUE MATERIAL THEME */
+/* Esto anula completamente los estilos oscuros del preset Material */
+/* ----------------------------------------------------------- */
+
+/* FORZAR ESTILOS DIRECTOS EN COMPONENTES PRIMEVUE (Sin variables) */
+/* DataTable - Forzar fondos blancos en modo claro */
+.p-datatable .p-datatable-header,
+.p-datatable .p-datatable-thead > tr > th {
+    background-color: var(--surface-section) !important;
+    color: var(--text-color) !important;
+    border-color: var(--surface-border) !important;
+}
+
+.p-datatable .p-datatable-tbody > tr {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+    border-color: var(--surface-border) !important;
+}
+
+.p-datatable .p-datatable-tbody > tr:nth-child(even) {
+    background-color: var(--surface-section) !important;
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+    background-color: var(--surface-hover) !important;
+}
+
+/* Paginator - Forzar fondo blanco */
+.p-paginator {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+    border-color: var(--surface-border) !important;
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page,
+.p-paginator button {
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+}
+
+.p-paginator button:hover {
+    background-color: var(--surface-hover) !important;
+}
+
+/* InputText - Forzar fondo blanco */
+.p-inputtext,
+.p-inputtext:enabled {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+    border-color: var(--surface-border) !important;
+}
+
+/* Dropdown y Select - Forzar fondo blanco en modo claro */
+.p-dropdown,
+.p-select,
+.p-dropdown .p-dropdown-label,
+.p-select .p-select-label {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+    border-color: var(--surface-border) !important;
+}
+
+.p-dropdown-panel,
+.p-select-overlay {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+    border-color: var(--surface-border) !important;
+}
+
+.p-dropdown-item,
+.p-select-option {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+}
+
+.p-dropdown-item:hover,
+.p-select-option:hover {
+    background-color: var(--surface-hover) !important;
+}
+
+.p-dropdown-item.p-focus,
+.p-select-option.p-focus {
+    background-color: var(--surface-hover) !important;
+}
+
+.p-dropdown-item.p-selected,
+.p-select-option.p-selected {
+    background-color: var(--primary-100) !important;
+    color: var(--primary-700) !important;
+}
+
+/* Calendar/DatePicker - Forzar fondo blanco en modo claro */
+.p-datepicker,
+.p-datepicker-panel {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+    border-color: var(--surface-border) !important;
+}
+
+.p-datepicker .p-datepicker-header {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+    border-bottom-color: var(--surface-border) !important;
+}
+
+.p-datepicker table td {
+    color: var(--text-color) !important;
+}
+
+.p-datepicker table td > span {
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+}
+
+.p-datepicker table td > span:hover {
+    background-color: var(--surface-hover) !important;
+}
+
+.p-datepicker table td.p-datepicker-today > span {
+    background-color: var(--primary-100) !important;
+    color: var(--primary-700) !important;
+}
+
+.p-datepicker .p-monthpicker .p-monthpicker-month,
+.p-datepicker .p-yearpicker .p-yearpicker-year {
+    color: var(--text-color) !important;
+}
+
+.p-datepicker .p-monthpicker .p-monthpicker-month:hover,
+.p-datepicker .p-yearpicker .p-yearpicker-year:hover {
+    background-color: var(--surface-hover) !important;
+}
+
+/* Dialog - Forzar fondos blancos */
+.p-dialog,
+.p-dialog-header,
+.p-dialog-content,
+.p-dialog-footer {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+    border-color: var(--surface-border) !important;
+}
+
+.p-dialog-header {
+    border-bottom: 1px solid var(--surface-border) !important;
+}
+
+.p-dialog-footer {
+    border-top: 1px solid var(--surface-border) !important;
+}
+
+/* Card - Forzar fondos blancos en modo claro */
+.p-card,
+.p-card-header,
+.p-card-body,
+.p-card-content,
+.p-card-footer {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+    border-color: var(--surface-border) !important;
+}
+
+/* TabView - Forzar fondos blancos */
+.p-tabview,
+.p-tabview-nav,
+.p-tabview-panels,
+.p-tabview-tablist {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+}
+
+.p-tabview-nav,
+.p-tabview-tablist {
+    border-bottom-color: var(--surface-border) !important;
+}
+
+.p-tabview-tab-header,
+.p-tabview-nav-link {
+    color: var(--text-color-secondary) !important;
+    background-color: transparent !important;
+}
+
+.p-tabview-tab-header:hover,
+.p-tabview-nav-link:hover {
+    color: var(--text-color) !important;
+    background-color: var(--surface-hover) !important;
+}
+
+.p-tabview-tablist-item-active .p-tabview-tab-header,
+.p-tabview-nav li.p-highlight .p-tabview-nav-link {
+    color: var(--primary-500) !important;
+    border-bottom-color: var(--primary-500) !important;
+}
+
+.p-tabview-ink-bar {
+    background-color: var(--primary-500) !important;
+}
+
+/* InputMask y Textarea */
+.p-inputmask,
+.p-textarea {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+    border-color: var(--surface-border) !important;
+}
+
+/* Buttons - Todos los tipos */
+.p-button {
+    transition: all 0.2s ease !important;
+}
+
+.p-button:not(.p-button-text):not(.p-button-outlined) {
+    background-color: var(--primary-500) !important;
+    border-color: var(--primary-500) !important;
+    color: white !important;
+}
+
+.p-button:not(.p-button-text):not(.p-button-outlined):hover {
+    background-color: var(--primary-600) !important;
+    border-color: var(--primary-600) !important;
+}
+
+.p-button.p-button-text {
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+}
+
+.p-button.p-button-text:hover {
+    background-color: var(--surface-hover) !important;
+}
+
+/* Autocomplete */
+.p-autocomplete-panel {
+    background-color: var(--surface-card) !important;
+    border-color: var(--surface-border) !important;
+}
+
+.p-autocomplete-item {
+    color: var(--text-color) !important;
+}
+
+.p-autocomplete-item:hover {
+    background-color: var(--surface-hover) !important;
+}
+
+/* Multiselect */
+.p-multiselect {
+    background-color: var(--surface-card) !important;
+    border-color: var(--surface-border) !important;
+    color: var(--text-color) !important;
+}
+
+.p-multiselect-panel {
+    background-color: var(--surface-card) !important;
+    border-color: var(--surface-border) !important;
+}
+
+.p-multiselect-item {
+    color: var(--text-color) !important;
+}
+
+.p-multiselect-item:hover {
+    background-color: var(--surface-hover) !important;
+}
+
+/* Checkbox y Radio */
+.p-checkbox .p-checkbox-box,
+.p-radiobutton .p-radiobutton-box {
+    background-color: var(--surface-card) !important;
+    border-color: var(--surface-border) !important;
+}
+
+.p-checkbox .p-checkbox-box.p-highlight,
+.p-radiobutton .p-radiobutton-box.p-highlight {
+    background-color: var(--primary-500) !important;
+    border-color: var(--primary-500) !important;
+}
+
+/* Toast */
+.p-toast {
+    opacity: 1 !important;
+}
+
+.p-toast .p-toast-message {
+    background-color: var(--surface-card) !important;
+    border-color: var(--surface-border) !important;
+    color: var(--text-color) !important;
+}
+
+/* Confirm Dialog */
+.p-confirm-dialog {
+    background-color: var(--surface-card) !important;
+    color: var(--text-color) !important;
+}
+
+.p-confirm-dialog-message {
+    color: var(--text-color) !important;
+}
+
+/* ----------------------------------------------------------- */
+/* FIX: Ícono de búsqueda empalmado con placeholder */
+/* ----------------------------------------------------------- */
+.pi-search.absolute {
+    z-index: 1 !important;
+    pointer-events: none !important;
+}
+
+/* Asegurar que el input esté por encima */
+.p-inputtext {
+    position: relative;
+    z-index: 2;
+}
+
+/* Tema Oscuro (.app-dark en html) - Premium/SaaS Style */
+:root[class="app-dark"] {
+    /* Fondo General (No negro puro, sino gris muy oscuro) */
+    --surface-ground: #09090b !important;
+
+    /* Tarjetas y Secciones (Un tono más claro para elevar) */
+    --surface-card: #18181b !important;
+    --surface-section: #18181b !important;
+    --surface-overlay: #18181b !important;
+
+    /* Bordes (Sutiles, no blancos) */
+    --surface-border: #27272a !important;
+    --surface-hover: #27272a !important;
+
+    /* Textos (Blanco suave y gris claro, no blanco óptico) */
+    --text-color: #f4f4f5 !important;      /* Zinc-100 */
+    --text-color-secondary: #a1a1aa !important; /* Zinc-400 */
+    --text-color-muted: #71717a !important;     /* Zinc-500 */
+
+    /* Ajuste de Inputs para que no sean negros */
+    --input-bg: #18181b !important;
+    --content-bg: #18181b !important;
+
+    /* Primary Colors - Lighter for dark mode */
+    --primary-50: #172554;
+    --primary-100: #1e3a8a;
+    --primary-200: #1e40af;
+    --primary-300: #1d4ed8;
+    --primary-400: #2563eb;
+    --primary-500: #3b82f6;
+    --primary-600: #60a5fa;
+    --primary-700: #93c5fd;
+    --primary-800: #bfdbfe;
+    --primary-900: #dbeafe;
+    --primary-950: #eff6ff;
+
+    --primary-color: #60a5fa;
+    --primary-color-text: #09090b;
+}
+
+/* ============================================
+   REGLAS ADICIONALES PARA COMPONENTES EN DARK MODE
+   ============================================ */
+
+/* 1. Suavizar Bordes de Tablas */
+.app-dark .p-datatable .p-datatable-thead > tr > th {
+    background-color: #18181b !important;
+    color: #e4e4e7 !important;
+    border-color: #27272a !important;
+}
+.app-dark .p-datatable .p-datatable-tbody > tr {
+    background-color: #09090b !important; /* Alternancia sutil */
+    color: #d4d4d8 !important;
+}
+.app-dark .p-datatable .p-datatable-tbody > tr:nth-child(even) {
+    background-color: #18181b !important;
+}
+.app-dark .p-datatable .p-datatable-tbody > tr > td {
+    border-color: #27272a !important;
+}
+
+/* 2. Paginador Dark Integrado */
+.app-dark .p-paginator {
+    background-color: #18181b !important;
+    border-color: #27272a !important;
+}
+.app-dark .p-paginator button {
+    color: #a1a1aa !important;
+}
+.app-dark .p-paginator button:hover {
+    background-color: #27272a !important;
+}
+
+/* 3. Inputs más elegantes */
+.app-dark .p-inputtext {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+    color: #f4f4f5 !important;
+}
+
+/* 4. Dropdowns y Overlays en Dark */
+.app-dark .p-dropdown,
+.app-dark .p-select,
+.app-dark .p-dropdown .p-dropdown-label,
+.app-dark .p-select .p-select-label {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+    color: #f4f4f5 !important;
+}
+
+.app-dark .p-dropdown-panel,
+.app-dark .p-select-overlay,
+.app-dark .p-multiselect-panel,
+.app-dark .p-calendar-panel,
+.app-dark .p-autocomplete-panel {
+    background-color: #18181b !important;
+    border-color: #27272a !important;
+}
+
+.app-dark .p-dropdown-items,
+.app-dark .p-multiselect-items {
+    background-color: #18181b !important;
+}
+
+.app-dark .p-dropdown-item,
+.app-dark .p-select-option,
+.app-dark .p-multiselect-item {
+    color: #d4d4d8 !important;
+    background-color: transparent !important;
+}
+
+.app-dark .p-dropdown-item:hover,
+.app-dark .p-select-option:hover,
+.app-dark .p-multiselect-item:hover {
+    background-color: #27272a !important;
+}
+
+.app-dark .p-dropdown-item.p-focus,
+.app-dark .p-select-option.p-focus {
+    background-color: #27272a !important;
+}
+
+.app-dark .p-dropdown-item.p-selected,
+.app-dark .p-select-option.p-selected {
+    background-color: #172554 !important;
+    color: #60a5fa !important;
+}
+
+/* 5. Dialogs, Sidebars y Cards en Dark */
+.app-dark .p-dialog,
+.app-dark .p-dialog-header,
+.app-dark .p-dialog-content,
+.app-dark .p-dialog-footer {
+    background-color: #18181b !important;
+    color: #f4f4f5 !important;
+}
+
+.app-dark .p-sidebar,
+.app-dark .p-sidebar-header,
+.app-dark .p-sidebar-content {
+    background-color: #18181b !important;
+    color: #f4f4f5 !important;
+}
+
+.app-dark .p-card,
+.app-dark .p-card-header,
+.app-dark .p-card-body,
+.app-dark .p-card-content,
+.app-dark .p-card-footer {
+    background-color: #18181b !important;
+    color: #f4f4f5 !important;
+    border-color: #27272a !important;
+}
+
+.app-dark .p-tabview,
+.app-dark .p-tabview-nav,
+.app-dark .p-tabview-panels,
+.app-dark .p-tabview-tablist {
+    background-color: #18181b !important;
+    color: #f4f4f5 !important;
+}
+
+.app-dark .p-tabview-nav,
+.app-dark .p-tabview-tablist {
+    border-bottom-color: #27272a !important;
+}
+
+.app-dark .p-tabview-tab-header,
+.app-dark .p-tabview-nav-link {
+    color: #a1a1aa !important;
+    background-color: transparent !important;
+}
+
+.app-dark .p-tabview-tab-header:hover,
+.app-dark .p-tabview-nav-link:hover {
+    color: #f4f4f5 !important;
+    background-color: #27272a !important;
+}
+
+.app-dark .p-tabview-tablist-item-active .p-tabview-tab-header,
+.app-dark .p-tabview-nav li.p-highlight .p-tabview-nav-link {
+    color: #60a5fa !important;
+    border-bottom-color: #60a5fa !important;
+}
+
+.app-dark .p-tabview-ink-bar {
+    background-color: #60a5fa !important;
+}
+
+/* 6. Botones en Dark */
+.app-dark .p-button:not(.p-button-text):not(.p-button-outlined) {
+    background-color: #3b82f6 !important;
+    border-color: #3b82f6 !important;
+    color: white !important;
+}
+
+.app-dark .p-button:not(.p-button-text):not(.p-button-outlined):hover {
+    background-color: #2563eb !important;
+    border-color: #2563eb !important;
+}
+
+.app-dark .p-button.p-button-outlined {
+    border-color: #3b82f6 !important;
+    color: #60a5fa !important;
+    background-color: transparent !important;
+}
+
+.app-dark .p-button.p-button-outlined:hover {
+    background-color: #172554 !important;
+}
+
+.app-dark .p-button.p-button-text {
+    background-color: transparent !important;
+    color: #f4f4f5 !important;
+}
+
+.app-dark .p-button.p-button-text:hover {
+    background-color: #27272a !important;
+}
+
+/* 6b. Dialogs con bordes en Dark */
+.app-dark .p-dialog-header {
+    border-bottom-color: #27272a !important;
+}
+
+.app-dark .p-dialog-footer {
+    border-top-color: #27272a !important;
+}
+
+/* 6c. InputMask y Textarea en Dark */
+.app-dark .p-inputmask,
+.app-dark .p-textarea {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+    color: #f4f4f5 !important;
+}
+
+/* 6d. Checkbox y Radio en Dark */
+.app-dark .p-checkbox .p-checkbox-box,
+.app-dark .p-radiobutton .p-radiobutton-box {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+}
+
+.app-dark .p-checkbox .p-checkbox-box.p-highlight,
+.app-dark .p-radiobutton .p-radiobutton-box.p-highlight {
+    background-color: #3b82f6 !important;
+    border-color: #3b82f6 !important;
+}
+
+/* 6e. Toast en Dark */
+.app-dark .p-toast .p-toast-message {
+    background-color: #18181b !important;
+    border-color: #27272a !important;
+    color: #f4f4f5 !important;
+}
+
+/* 6f. Confirm Dialog en Dark */
+.app-dark .p-confirm-dialog {
+    background-color: #18181b !important;
+    color: #f4f4f5 !important;
+}
+
+.app-dark .p-confirm-dialog-message {
+    color: #f4f4f5 !important;
+}
+
+/* 6g. DatePicker en Dark */
+.app-dark .p-datepicker,
+.app-dark .p-datepicker-panel {
+    background-color: #18181b !important;
+    border-color: #27272a !important;
+}
+
+.app-dark .p-datepicker .p-datepicker-header {
+    background-color: #18181b !important;
+    color: #f4f4f5 !important;
+    border-bottom-color: #27272a !important;
+}
+
+.app-dark .p-datepicker table td {
+    color: #d4d4d8 !important;
+}
+
+.app-dark .p-datepicker table td > span {
+    color: #d4d4d8 !important;
+}
+
+.app-dark .p-datepicker table td > span:hover {
+    background-color: #27272a !important;
+}
+
+.app-dark .p-datepicker table td.p-datepicker-today > span {
+    background-color: #172554 !important;
+    color: #60a5fa !important;
+}
+
+.app-dark .p-datepicker .p-monthpicker .p-monthpicker-month,
+.app-dark .p-datepicker .p-yearpicker .p-yearpicker-year {
+    color: #d4d4d8 !important;
+}
+
+.app-dark .p-datepicker .p-monthpicker .p-monthpicker-month:hover,
+.app-dark .p-datepicker .p-yearpicker .p-yearpicker-year:hover {
+    background-color: #27272a !important;
+}
+
+/* 7. FullCalendar en Dark */
+.app-dark .fc {
+    --fc-page-bg-color: #09090b !important;
+    --fc-neutral-bg-color: #18181b !important;
+    --fc-list-event-hover-bg-color: #27272a !important;
+    --fc-border-color: #27272a !important;
+    --fc-button-text-color: #f4f4f5 !important;
+    --fc-button-bg-color: #18181b !important;
+    --fc-button-border-color: #27272a !important;
+    --fc-button-hover-bg-color: #27272a !important;
+    --fc-button-hover-border-color: #27272a !important;
+    --fc-button-active-bg-color: #172554 !important;
+    --fc-button-active-border-color: #3b82f6 !important;
+    --fc-button-active-text-color: #60a5fa !important;
+    --fc-today-bg-color: #172554 !important;
+}
+
+.app-dark .fc .fc-toolbar-title {
+    color: #f4f4f5 !important;
+}
+
+.app-dark .fc .fc-button {
+    background-color: #18181b !important;
+    border-color: #27272a !important;
+    color: #f4f4f5 !important;
+}
+
+.app-dark .fc .fc-button:hover {
+    background-color: #27272a !important;
+}
+
+.app-dark .fc .fc-col-header-cell-cushion {
+    color: #a1a1aa !important;
+}
+
+/* ============================================
+   CLASES UTILITARIAS DE TEXTO (Theme-Aware)
+   ============================================ */
+
+.text-color {
+    color: var(--text-color) !important;
+}
+
+.text-muted-color {
+    color: var(--text-color-muted) !important;
+}
+
+.text-secondary-color {
+    color: var(--text-color-secondary) !important;
+}
+
+.text-primary-color {
+    color: var(--primary-color) !important;
+}
+
+/* ============================================
+   CLASES UTILITARIAS DE FONDO (Theme-Aware)
+   ============================================ */
+
+.bg-surface-card {
+    background-color: var(--surface-card) !important;
+}
+
+.bg-surface-ground {
+    background-color: var(--surface-ground) !important;
+}
+
+.bg-surface-hover {
+    background-color: var(--surface-hover) !important;
+}
+
+.hover\:bg-surface-hover:hover {
+    background-color: var(--surface-hover) !important;
+}
+
+/* ============================================
+   ESTILOS BASE
+   ============================================ */
+
+body {
+    background-color: var(--surface-ground);
+    color: var(--text-color);
+    transition: background-color var(--transition-duration), color var(--transition-duration);
+}
+
+/* Card estilo Sakai */
+.card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--surface-border);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: background-color var(--transition-duration), border-color var(--transition-duration);
+}
+
+/* ============================================
+   PRIMEVUE COMPONENTS - DARK MODE SUPPORT
+   ============================================ */
+
+/* DataTables */
+.p-datatable .p-datatable-thead > tr > th {
+    background-color: var(--surface-section);
+    color: var(--text-color);
+    border-color: var(--surface-border);
+}
+
+.p-datatable .p-datatable-tbody > tr {
+    background-color: var(--surface-card);
+    color: var(--text-color);
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+    border-color: var(--surface-border);
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+    background-color: var(--surface-hover);
+}
+
+/* Paginator */
+.p-paginator {
+    background-color: var(--surface-card);
+    border-top: 1px solid var(--surface-border);
+    color: var(--text-color);
+    padding: 0.5rem;
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page,
+.p-paginator .p-paginator-first,
+.p-paginator .p-paginator-prev,
+.p-paginator .p-paginator-next,
+.p-paginator .p-paginator-last {
+    background-color: transparent;
+    color: var(--text-color-secondary);
+    border: none;
+    transition: background-color var(--transition-duration);
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0 0.1rem;
+}
+
+.p-paginator button:not(.p-disabled):not(.p-highlight):hover {
+    background-color: var(--surface-hover);
+    color: var(--text-color);
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+    background-color: var(--primary-100);
+    color: var(--primary-700);
+    font-weight: bold;
+}
+
+:root.app-dark .p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+    background-color: var(--primary-900);
+    color: var(--primary-300);
+}
+
+/* Inputs */
+.p-inputtext {
+    background-color: var(--surface-card);
+    border-color: var(--surface-300);
+    color: var(--text-color);
+}
+
+.p-inputtext:enabled:hover {
+    border-color: var(--primary-400);
+}
+
+.p-inputtext:enabled:focus {
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 0.2rem var(--primary-100);
+}
+
+/* Dropdowns y Overlays */
+.p-dropdown-panel,
+.p-multiselect-panel,
+.p-calendar-panel,
+.p-autocomplete-panel {
+    background-color: var(--surface-overlay);
+    border-color: var(--surface-border);
+}
+
+.p-dropdown-items,
+.p-multiselect-items {
+    background-color: var(--surface-overlay);
+}
+
+.p-dropdown-item,
+.p-multiselect-item {
+    color: var(--text-color);
+}
+
+.p-dropdown-item:hover,
+.p-multiselect-item:hover {
+    background-color: var(--surface-hover);
+}
+
+/* Buttons */
+.p-button {
+    transition: background-color var(--transition-duration), border-color var(--transition-duration), color var(--transition-duration);
+}
+
+.p-button.p-button-outlined {
+    background-color: transparent;
+    border-color: var(--primary-500);
+    color: var(--primary-500);
+}
+
+.p-button.p-button-outlined:hover {
+    background-color: var(--primary-50);
+}
+
+:root.app-dark .p-button.p-button-outlined:hover {
+    background-color: var(--primary-900);
+}
+
+/* Botones secundarios - Modo claro */
+.p-button.p-button-secondary {
+    background-color: var(--surface-100) !important;
+    border-color: var(--surface-300) !important;
+    color: var(--text-color) !important;
+}
+
+.p-button.p-button-secondary:hover {
+    background-color: var(--surface-200) !important;
+    border-color: var(--surface-400) !important;
+}
+
+/* Botones secundarios - Modo oscuro */
+.app-dark .p-button.p-button-secondary {
+    background-color: #27272a !important;
+    border-color: #3f3f46 !important;
+    color: #f4f4f5 !important;
+}
+
+.app-dark .p-button.p-button-secondary:hover {
+    background-color: #3f3f46 !important;
+    border-color: #52525b !important;
+}
+
+/* Dialogs */
+.p-dialog {
+    background-color: var(--surface-card);
+    color: var(--text-color);
+}
+
+.p-dialog-header {
+    background-color: var(--surface-card);
+    color: var(--text-color);
+    border-bottom-color: var(--surface-border);
+}
+
+.p-dialog-content {
+    background-color: var(--surface-card);
+    color: var(--text-color);
+}
+
+.p-dialog-footer {
+    background-color: var(--surface-card);
+    border-top-color: var(--surface-border);
+}
+
+/* Sidebar */
+.p-sidebar {
+    background-color: var(--surface-card);
+    color: var(--text-color);
+}
+
+.p-sidebar-header {
+    background-color: var(--surface-card);
+    color: var(--text-color);
+}
+
+.p-sidebar-content {
+    background-color: var(--surface-card);
+    color: var(--text-color);
+}
+
+/* ============================================
+   FULLCALENDAR (Agenda)
+   ============================================ */
+
+.fc {
+    --fc-page-bg-color: var(--surface-card);
+    --fc-neutral-bg-color: var(--surface-section);
+    --fc-list-event-hover-bg-color: var(--surface-hover);
+    --fc-border-color: var(--surface-border);
+    --fc-button-text-color: var(--text-color);
+    --fc-button-bg-color: var(--surface-card);
+    --fc-button-border-color: var(--surface-border);
+    --fc-button-hover-bg-color: var(--surface-hover);
+    --fc-button-hover-border-color: var(--surface-border);
+    --fc-button-active-bg-color: var(--primary-100);
+    --fc-button-active-border-color: var(--primary-500);
+    --fc-button-active-text-color: var(--primary-700);
+    --fc-event-bg-color: var(--primary-500);
+    --fc-event-border-color: var(--primary-500);
+    --fc-event-text-color: var(--primary-color-text);
+    --fc-today-bg-color: var(--primary-50);
+    color: var(--text-color);
+}
+
+.fc .fc-toolbar-title {
+    color: var(--text-color);
+}
+
+.fc .fc-button {
+    background-color: var(--surface-card);
+    border-color: var(--surface-border);
+    color: var(--text-color);
+    box-shadow: none;
+    text-transform: capitalize;
+}
+
+.fc .fc-button:hover {
+    background-color: var(--surface-hover);
+    color: var(--text-color);
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+    background-color: var(--primary-100);
+    border-color: var(--primary-500);
+    color: var(--primary-700);
+}
+
+.fc .fc-col-header-cell-cushion {
+    color: var(--text-color-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+.fc-theme-standard td,
+.fc-theme-standard th {
+    border-color: var(--surface-border);
+}
+
+:root.app-dark .fc .fc-button-primary:not(:disabled).fc-button-active,
+:root.app-dark .fc .fc-button-primary:not(:disabled):active {
+    background-color: var(--primary-900);
+    border-color: var(--primary-500);
+    color: var(--primary-300);
+}
+
+:root.app-dark .fc {
+    --fc-today-bg-color: var(--primary-900);
+}
+
+/* ============================================
+   UTILIDADES
+   ============================================ */
+
+/* Transiciones globales */
+.transition-theme {
+    transition: background-color var(--transition-duration),
+                border-color var(--transition-duration),
+                color var(--transition-duration);
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--surface-100);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--surface-400);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--surface-500);
+}
+
+/* ============================================
+   FIX DATEPICKER (AGENDA) - INLINE DATEPICKER STYLES
+   ============================================ */
+
+/* Forzar ancho completo del DatePicker inline */
+.p-datepicker {
+    width: 100% !important;
+    min-width: auto !important;
+    background: var(--surface-card) !important;
+    border: 1px solid var(--surface-border) !important;
+}
+
+/* Forzar colores de texto correctos en cabeceras (Días de la semana) */
+.p-datepicker table th,
+.p-datepicker .p-datepicker-header .p-datepicker-title {
+    color: var(--text-color) !important;
+}
+
+/* Días del mes */
+.p-datepicker table td > span {
+    color: var(--text-color) !important;
+}
+
+/* Días de otro mes (más tenues) */
+.p-datepicker table td > span.p-datepicker-other-month {
+    color: var(--text-color-secondary) !important;
+    opacity: 0.6;
+}
+
+/* Hover y Selección */
+.p-datepicker table td > span:not(.p-highlight):not(.p-disabled):hover {
+    background: var(--surface-hover) !important;
+}
+
+.p-datepicker table td > span.p-highlight {
+    background: var(--primary-color) !important;
+    color: #ffffff !important; /* Texto blanco siempre al estar seleccionado */
+}
+
+/* Asegurar que el DatePicker inline ocupe todo el ancho disponible */
+.p-datepicker-inline {
+    width: 100% !important;
+}
+
+.p-datepicker-inline .p-datepicker-group {
+    width: 100% !important;
+}
+
+/* Fix para tabla del calendario */
+.p-datepicker table {
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+
+/* Botones de navegación del DatePicker */
+.p-datepicker .p-datepicker-header button {
+    color: var(--text-color) !important;
+}
+
+.p-datepicker .p-datepicker-header button:hover {
+    background: var(--surface-hover) !important;
+}
+
+/* ============================================
+   FIX DATEPICKER AGENDA - TAMAÑO Y ESPACIADO
+   ============================================ */
+
+/* DatePicker específico para la agenda */
+.agenda-datepicker.p-datepicker-inline {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Aumentar el tamaño de las celdas del calendario */
+.agenda-datepicker.p-datepicker table td {
+    padding: 0.25rem !important;
+}
+
+.agenda-datepicker.p-datepicker table td > span {
+    width: 2.2rem !important;
+    height: 2.2rem !important;
+    font-size: 0.95rem !important;
+}
+
+/* Aumentar espacio en cabecera de días */
+.agenda-datepicker.p-datepicker table th {
+    padding: 0.5rem 0.25rem !important;
+    font-size: 0.85rem !important;
+}
+
+/* Ajustar header del datepicker */
+.agenda-datepicker.p-datepicker .p-datepicker-header {
+    padding: 0.75rem !important;
+}
+
+.agenda-datepicker.p-datepicker .p-datepicker-title {
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+}
+
+/* Asegurar que el contenedor del datepicker no tenga overflow */
+.agenda-datepicker.p-datepicker .p-datepicker-group-container {
+    width: 100% !important;
+}
+
+/* Responsive: ajustar tamaño en pantallas pequeñas */
+@media (max-width: 1024px) {
+    .agenda-datepicker.p-datepicker table td > span {
+        width: 2rem !important;
+        height: 2rem !important;
+        font-size: 0.9rem !important;
+    }
+}
+
+/* ============================================
+   FIX DATEPICKER AGENDA - DIMENSIONES AMPLIADAS
+   ============================================ */
+
+/* Celdas del calendario más grandes */
+.agenda-datepicker.p-datepicker table td {
+    padding: 0.35rem !important;
+}
+
+.agenda-datepicker.p-datepicker table td > span {
+    width: 2.8rem !important;
+    height: 2.8rem !important;
+    font-size: 1.1rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Cabecera de días más espaciosa */
+.agenda-datepicker.p-datepicker table th {
+    padding: 0.75rem 0.35rem !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+}
+
+/* Header del datepicker más grande */
+.agenda-datepicker.p-datepicker .p-datepicker-header {
+    padding: 1rem !important;
+}
+
+.agenda-datepicker.p-datepicker .p-datepicker-title {
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+}
+
+/* Botones de navegación más grandes */
+.agenda-datepicker.p-datepicker .p-datepicker-header button {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+}
+
+/* Tabla del calendario con más espacio */
+.agenda-datepicker.p-datepicker table {
+    margin: 0.5rem 0 !important;
+}
+
+/* Responsive para pantallas grandes */
+@media (min-width: 1280px) {
+    .agenda-datepicker.p-datepicker table td > span {
+        width: 3rem !important;
+        height: 3rem !important;
+        font-size: 1.15rem !important;
+    }
+}
+
+/* --- FIX CALENDARIO AGENDA V2 --- */
+.agenda-datepicker {
+    width: 100% !important;
+    border: none !important;
+}
+
+.agenda-datepicker .p-datepicker-panel {
+    min-width: 100% !important;
+}
+
+/* Tabla al 100% y celdas cuadradas grandes */
+.agenda-datepicker table {
+    width: 100% !important;
+    margin: 0 !important;
+    border-collapse: collapse;
+}
+
+.agenda-datepicker table th {
+    padding: 0.5rem 0 !important;
+}
+
+.agenda-datepicker table td {
+    padding: 0 !important;
+}
+
+/* Hacemos los días grandes y rectangulares para llenar huecos */
+.agenda-datepicker table td > span {
+    width: 100% !important;     /* Llenar celda horizontalmente */
+    height: 3.5rem !important;  /* Altura generosa */
+    border-radius: 0 !important; /* Cuadrados (opcional, o redondeado suave) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem !important;
+}
+
+/* Ajuste visual selección */
+.agenda-datepicker table td > span.p-highlight {
+    background-color: var(--primary-color) !important;
+    border-radius: 0.5rem !important; /* Un poco de radio al seleccionar */
+    width: 90% !important; /* Pequeño margen visual */
+    margin: 0 auto !important;
+}
+
+/* Colores de texto */
+.agenda-datepicker thead th span {
+    color: var(--text-color) !important;
+    font-weight: 600;
+}
+
+.agenda-datepicker tbody td > span {
+    color: var(--text-color) !important;
+}
+
+.agenda-datepicker tbody td > span.p-datepicker-other-month {
+    color: var(--text-color-secondary) !important;
+    opacity: 0.5;
+}
+
+.agenda-datepicker tbody td > span:not(.p-highlight):not(.p-disabled):hover {
+    background-color: var(--surface-hover) !important;
+}
+
+/* --- FIX HEADER CALENDARIO (MICRO-ESPACIO) --- */
+
+/* --- FIX HEADER CALENDARIO (OPTIMIZADO SEPTIEMBRE) --- */
+.agenda-datepicker .p-datepicker-header {
+    padding: 0.5rem !important;
+    height: 3rem !important;
+    background-color: var(--surface-0) !important;
+    border-bottom: 1px solid var(--surface-border) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+}
+
+.agenda-datepicker .p-datepicker-title {
+    margin: 0 2.5rem !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 1rem !important; /* Aumentado a 1rem (16px) para mayor separación */
+    flex-grow: 1 !important;
+    width: auto !important;
+    order: 0 !important;
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+}
+
+/* Reducción de fuente para que quepa "Septiembre" en sidebars angostos */
+.agenda-datepicker .p-datepicker-title button,
+.agenda-datepicker .p-datepicker-title span {
+    color: var(--text-color) !important;
+    font-weight: 600 !important;
+    font-size: 0.75rem !important; /* Reducido a 12px para más espacio */
+    padding: 0.2rem 0.25rem !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+}
+
+/* Espacio entre mes y año - MÁXIMA SEPARACIÓN */
+.agenda-datepicker .p-datepicker-title button:first-child {
+    margin-right: 1rem !important; /* Aumentado a 1rem (16px) */
+}
+
+.agenda-datepicker .p-datepicker-title button:hover {
+    background-color: var(--surface-hover) !important;
+    border-radius: 4px;
+}
+
+/* Mantener flechas en su lugar */
+.agenda-datepicker .p-datepicker-prev-button,
+.agenda-datepicker .p-datepicker-next-button {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 1.8rem !important;
+    height: 1.8rem !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: var(--text-color-secondary) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid transparent !important;
+}
+
+.agenda-datepicker .p-datepicker-prev-button { left: 0.25rem !important; }
+.agenda-datepicker .p-datepicker-next-button { right: 0.25rem !important; }
+
+/* Hover Flechas */
+.agenda-datepicker .p-datepicker-prev-button:hover,
+.agenda-datepicker .p-datepicker-next-button:hover {
+    background-color: var(--surface-100) !important;
+    color: var(--primary-color) !important;
+    border-color: var(--surface-200) !important;
+}
+
+/* RESPONSIVIDAD PARA "SEPTIEMBRE" */
+/* Si el espacio es muy pequeño, reducimos un poco el padding */
+.agenda-datepicker table th {
+    font-size: 0.8rem !important; /* Días de la semana un poco más chicos */
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* Asegurar que las celdas llenen el 100% */
+.agenda-datepicker table {
+    margin-top: 0.5rem !important;
+}
+
+/* Ocultar barra de desplazamiento del calendario */
+.agenda-datepicker::-webkit-scrollbar {
+    display: none !important;
+}
+
+.agenda-datepicker {
+    -ms-overflow-style: none !important;  /* IE and Edge */
+    scrollbar-width: none !important;  /* Firefox */
+    overflow: hidden !important;
+}

@@ -1,0 +1,40 @@
+{
+    "name": "exclie/laravel-data-export",
+    "description": "Exportación de datos por titular para aplicaciones Laravel: el dueño de los datos pide su copia completa y la recibe en archivos abiertos, con manifiesto verificable y bitácora.",
+    "keywords": ["laravel", "data-export", "portability", "backup", "gdpr", "lfpdppp"],
+    "license": "proprietary",
+    "type": "library",
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "illuminate/database": "^11.0|^12.0|^13.0",
+        "illuminate/queue": "^11.0|^12.0|^13.0",
+        "maennchen/zipstream-php": "^3.1"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Exclie\\DataExport\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Exclie\\DataExport\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Exclie\\DataExport\\DataExportServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

@@ -1,0 +1,62 @@
+# ─── Dependencias ───
+/node_modules
+/vendor
+/voice-microservice/.venv
+__pycache__/
+*.pyc
+
+# ─── Entorno y secretos (nunca se versionan) ───
+.env
+.env.*
+!.env.example
+env.production
+env.*
+*credentials*.json
+gcs-credentials.json
+/storage/app/google-credentials.json
+/storage/app/google-calendar/
+.mcp.json
+.user.ini
+public/.user.ini
+
+# ─── Volcados de base (pueden llevar datos de pacientes) ───
+*.sql
+*.sqlite
+*.sqlite-journal
+
+# ─── Compilados ───
+/public/build/
+/public/hot
+/public/storage
+/public/ohif/*
+!/public/ohif/index.html
+!/public/ohif/app-config.js
+auto-imports.d.ts
+
+# ─── Archivos de la instalación (pacientes, sesiones, cachés, registros) ───
+# Cada carpeta de storage/ trae su propio .gitignore que deja fuera todo su contenido.
+/storage/*.key
+
+# ─── Catálogos con licencia de terceros: cada instalación los descarga (ver README) ───
+/database/data/cie10.*
+/database/data/cie11.*
+
+# ─── Desarrollo ───
+/.idea
+/.vscode
+.phpunit.result.cache
+.phpunit.cache/
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+*.orig
+*.bak
+*.bak_*
+
+# ─── Binarios clínicos que no deben quedar en git ───
+*.eeg
+*.dcm
+*.dicom
+*.tar.gz
+*.rpm

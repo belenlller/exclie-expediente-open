@@ -1,0 +1,297 @@
+/*
+ * Exclie: estilos globales del tema sereno (28-nov-2026).
+ *
+ * Solo lo que el tema de Vuetify (resources/js/plugins/vuetify/theme.js) y sus valores por omisión (defaults.js) no
+ * pueden expresar. Los colores salen siempre de las variables del tema (--v-theme-*), así funcionan igual en claro y en
+ * oscuro.
+ *
+ * Reglas de cascada: este archivo se carga después de los estilos de Vuetify, así que a igual especificidad gana. Las
+ * clases de utilidad de Vuetify (rounded-*, border-*, text-*, elevation-*) llevan !important y siguen mandando: si una
+ * página pidió `rounded="lg"` o `class="text-uppercase"`, se respeta.
+ */
+
+:root {
+  /* Pila de fuentes del sistema de la muestra; Inter ya se carga en app-v2.blade.php y queda como respaldo. */
+  --exclie-fuente: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif;
+  --exclie-radio: 16px;
+  --exclie-radio-chico: 10px;
+  --exclie-radio-campo: 12px;
+  --exclie-radio-dialogo: 20px;
+  --exclie-curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --exclie-mov: 200ms var(--exclie-curva);
+  /* Ancho máximo del contenido de las vistas (29-nov-2026, decisión de producto). La muestra lo tenía en 1180 px y en pantallas
+     anchas dejaba franjas vacías grandes a los lados. Con 1760 px el contenido llena el área de trabajo a 1920 px
+     con el menú expandido (1624 px útiles) y contraído (1800 px útiles); arriba de eso se centra. */
+  --exclie-ancho-vista: 1760px;
+}
+
+/* ─── Tipografía ─────────────────────────────────────────────────────────────────────────────────────────────── */
+
+/* app-v2.blade.php pone Inter con `*`; esta regla va después y deja la pila del sistema. `code`, `pre` y `kbd`
+   conservan su monoespaciada porque su regla es más específica que `*`. */
+* {
+  font-family: var(--exclie-fuente);
+}
+
+/* Las clases de tipografía de Vuetify traen Roboto fijo. */
+[class*="text-h"],
+[class*="text-subtitle-"],
+[class*="text-body-"],
+[class*="text-caption"],
+[class*="text-overline"],
+[class*="text-button"] {
+  font-family: var(--exclie-fuente);
+}
+
+.text-h4,
+.text-h5,
+.text-h6 {
+  letter-spacing: -0.01em !important;
+}
+
+.v-application {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgb(var(--v-theme-primary-container));
+  color: rgb(var(--v-theme-on-primary-container));
+}
+
+/* ─── Botones: sin mayúsculas forzadas, redondeados y planos ─────────────────────────────────────────────────── */
+
+.v-btn {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 600;
+  /* Píldora, como la muestra. Dentro de un grupo de botones (.v-btn-group .v-btn) y en pestañas (.v-tab.v-tab.v-btn)
+     manda la regla de Vuetify, que es más específica. */
+  border-radius: 9999px;
+  transition-duration: 200ms;
+  transition-timing-function: var(--exclie-curva);
+}
+
+.v-btn.v-btn--stacked {
+  border-radius: var(--exclie-radio-campo);
+}
+
+.v-btn:not(.v-btn--disabled):not(.v-btn--loading):active {
+  transform: scale(0.98);
+}
+
+.v-btn-group--horizontal:not(.v-btn-group--tile) {
+  border-radius: 9999px;
+}
+
+/* ─── Tarjetas: borde fino, radio amplio, sin sombra ─────────────────────────────────────────────────────────── */
+
+.v-card {
+  border-radius: var(--exclie-radio);
+  transition-duration: 200ms;
+  transition-timing-function: var(--exclie-curva);
+}
+
+/* El borde va solo en las variantes con fondo; `text` y `plain` siguen siendo contenedores invisibles y `outlined`
+   conserva el suyo. `border="0"` en la página lo quita. */
+.v-card--variant-elevated,
+.v-card--variant-flat {
+  border-width: thin;
+}
+
+.v-card--variant-outlined {
+  border-color: rgba(var(--v-border-color), calc(var(--v-border-opacity) * 2));
+}
+
+.v-card--variant-outlined[class*="text-"] {
+  border-color: currentColor;
+}
+
+/* Diálogos: radio amplio (no en pantalla completa). */
+.v-dialog:not(.v-dialog--fullscreen) > .v-overlay__content > .v-card,
+.v-dialog:not(.v-dialog--fullscreen) > .v-overlay__content > .v-sheet,
+.v-dialog:not(.v-dialog--fullscreen) > .v-overlay__content > form > .v-card,
+.v-dialog:not(.v-dialog--fullscreen) > .v-overlay__content > form > .v-sheet {
+  border-radius: var(--exclie-radio-dialogo);
+}
+
+/* Menús desplegables: borde fino y sombra suave, como el menú de la muestra. */
+.v-menu > .v-overlay__content {
+  border-radius: 14px;
+}
+
+.v-menu > .v-overlay__content > .v-card,
+.v-menu > .v-overlay__content > .v-sheet,
+.v-menu > .v-overlay__content > .v-list {
+  border-radius: 14px;
+  border: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+
+/* ─── Campos de formulario ───────────────────────────────────────────────────────────────────────────────────── */
+
+.v-field--variant-outlined:not(.v-field--rounded),
+.v-field--variant-solo:not(.v-field--rounded),
+.v-field--variant-solo-filled:not(.v-field--rounded),
+.v-field--variant-solo-inverted:not(.v-field--rounded) {
+  border-radius: var(--exclie-radio-campo);
+}
+
+/* Contorno: en reposo se queda el de Vuetify (on-surface al 38 %: 2.31:1 en claro y 3.16:1 en oscuro), porque más
+   claro se pierde el campo. Al pasar el ratón se marca un poco (0.55: 3.70:1 y 5.25:1), menos que el negro pleno de
+   Vuetify. El foco y el error se reafirman DESPUÉS del hover, aquí mismo: a igual especificidad gana la regla que va
+   después, así el ratón encima nunca les quita fuerza (revisión N-2). El foco toma el color del campo a 2 px y el
+   error su rojo; eso sigue siendo de Vuetify. */
+@media (hover: hover) {
+  .v-field:hover .v-field__outline {
+    --v-field-border-opacity: 0.55;
+  }
+}
+
+.v-field.v-field--focused .v-field__outline,
+.v-field.v-field--error .v-field__outline,
+.v-input.v-input--error .v-field__outline {
+  --v-field-border-opacity: 1;
+}
+
+/* ─── Interruptores (v-switch) ───────────────────────────────────────────────────────────────────────────────── */
+
+/* Vuetify 3.11.8 pinta la pista con surface-variant al 60 % y la perilla con surface-bright (VSwitch.css:41-58): con
+   este tema el interruptor apagado no se veía (1.05:1 en claro, 1.08:1 en oscuro; revisión B-2). Se corrige solo
+   aquí, sin cambiar esos tonos, que también usan chips, campos, deslizadores, avisos, el selector de fecha y más:
+   - pista al 80 %: encendida, el color del interruptor (primary: 3.59:1 en claro, 5.15:1 en oscuro);
+   - apagada, pista on-surface-variant al 80 % (3.57:1 y 5.94:1) y perilla del color del fondo con un aro de
+     on-surface-variant (5.41:1 y 8.64:1), que se distingue de la pista (3.57:1 y 5.94:1);
+   - encendida, la perilla es el color lleno, como en Vuetify (primary: 5.21:1 y 7.38:1).
+   Deshabilitado, Vuetify le quita el color también encendido (por ejemplo, el «Estado» de la propia cuenta en
+   Usuarios): lleva la pista gris y la perilla con aro, así se ve de qué lado está, atenuado como todo lo deshabilitado.
+   Si la página pide `base-color` manda su clase bg-* (lleva !important), y el error sigue con la regla de Vuetify
+   (por eso se excluye --error). Medido en tests/js/temaExclie.test.mjs. */
+.v-switch .v-switch__track {
+  opacity: 0.8;
+}
+
+.v-switch :where(.v-selection-control:not(.v-selection-control--dirty, .v-selection-control--error), .v-selection-control--disabled) .v-switch__track {
+  background-color: rgb(var(--v-theme-on-surface-variant));
+}
+
+/* .v-switch.v-input iguala la especificidad de la sombra de Vuetify (.v-switch:not(.v-switch--inset) .v-switch__thumb)
+   y, por ir después, la sustituye por el aro. */
+.v-switch.v-input :where(.v-selection-control:not(.v-selection-control--dirty, .v-selection-control--error), .v-selection-control--disabled) .v-switch__thumb {
+  background-color: rgb(var(--v-theme-surface));
+  color: rgb(var(--v-theme-on-surface));
+  box-shadow: inset 0 0 0 2px rgb(var(--v-theme-on-surface-variant));
+}
+
+/* ─── Chips discretos ───────────────────────────────────────────────────────────────────────────────────────── */
+
+.v-chip {
+  letter-spacing: normal;
+  transition-property: box-shadow, opacity, background-color, color, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: var(--exclie-curva);
+}
+
+.v-chip.v-chip--label {
+  border-radius: 8px;
+}
+
+/* ─── Pestañas: sin mayúsculas (heredan de .v-btn), la elegida en negritas con la línea del acento ─────────────── */
+
+.v-tab.v-tab--selected {
+  font-weight: 600;
+}
+
+/* Sin `color` en <v-tabs>, la línea toma el acento claro en vez de la tinta. Con color, manda el de la página. */
+.v-tab--selected:not([class*="text-"]) .v-tab__slider {
+  background: rgb(var(--v-theme-accent));
+}
+
+/* ─── Tablas ligeras ─────────────────────────────────────────────────────────────────────────────────────────── */
+
+.v-table > .v-table__wrapper > table > thead > tr > th {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+
+/* ─── Avisos emergentes (tooltip): superficie inversa, legible sobre cualquier fondo ─────────────────────────── */
+
+.v-tooltip > .v-overlay__content {
+  background: rgb(var(--v-theme-on-surface));
+  color: rgb(var(--v-theme-surface));
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  padding: 6px 10px;
+}
+
+/* ─── Colores del tema usados donde no van ───────────────────────────────────────────────────────────────────── */
+
+/* `surface-variant` es un color de fondo, pero varias páginas lo usan como color «neutro» de chips, iconos y tarjetas
+   tonales (por ejemplo, el estado de una cita sin color propio). Como texto quedaba casi invisible (gris muy claro
+   sobre blanco); aquí se pinta con su color de texto, on-surface-variant, y el fondo tonal sale gris suave. */
+.text-surface-variant.text-surface-variant {
+  color: rgb(var(--v-theme-on-surface-variant)) !important;
+}
+
+/* Modo oscuro: algunas páginas fijan grises claros de la paleta (bg-grey-lighten-3/4/5). Sin esto, en oscuro quedan
+   cajas claras con texto oscuro encima de piezas oscuras. Se leen como la superficie clara del tema. `bg-white` no se
+   toca: se usa para hojas de impresión y lienzos que deben verse blancos. */
+.v-theme--dark .bg-grey-lighten-3,
+.v-theme--dark .bg-grey-lighten-4,
+.v-theme--dark .bg-grey-lighten-5 {
+  background-color: rgb(var(--v-theme-surface-light)) !important;
+  color: rgb(var(--v-theme-on-surface)) !important;
+}
+
+/* ─── Foco visible: anillo del acento, como en la muestra ────────────────────────────────────────────────────── */
+
+.v-btn:focus-visible,
+.v-chip:focus-visible,
+.v-card--link:focus-visible,
+.v-application a:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-accent));
+  outline-offset: 2px;
+}
+
+.v-list-item:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-accent));
+  outline-offset: -2px;
+}
+
+/* ─── Entrada de cada vista: aparece suave (solo opacidad, para no mover elementos fijos) ─────────────────────── */
+
+@keyframes exclie-entrar {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.exclie-vista {
+  animation: exclie-entrar 200ms var(--exclie-curva);
+}
+
+/* ─── Movimiento reducido ────────────────────────────────────────────────────────────────────────────────────── */
+
+/* Quien pide menos movimiento en su sistema no ve animaciones ni transiciones. Los indicadores de carga y de
+   grabación siguen moviéndose: son información (la pantalla está trabajando, el micrófono está abierto), no adorno.
+   Excepciones (revisión N-4): las barras de progreso de Vuetify; mdi-spin (icono «procesando», p. ej.
+   Patients/Show.vue); .spin (portal del paciente); .wave-bar (ondas de VoicePlayer.vue y del dictado);
+   .residente-mic-rec (micrófono del Residente grabando); .panel-skeleton (carga del panel del paciente). Un indicador
+   nuevo con animación propia se agrega a esta lista. */
+@media (prefers-reduced-motion: reduce) {
+  :where(*:not(.v-progress-circular *, .v-progress-linear *, .mdi-spin, .spin, .wave-bar, .residente-mic-rec, .panel-skeleton)),
+  :where(*:not(.v-progress-circular *, .v-progress-linear *, .mdi-spin, .spin, .wave-bar, .residente-mic-rec, .panel-skeleton))::before,
+  :where(*:not(.v-progress-circular *, .v-progress-linear *, .mdi-spin, .spin, .wave-bar, .residente-mic-rec, .panel-skeleton))::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .v-btn:active {
+    transform: none !important;
+  }
+
+  .bg-animation-container {
+    display: none !important;
+  }
+}

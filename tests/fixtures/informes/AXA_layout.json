@@ -1,0 +1,82 @@
+{
+  "_paginas": [
+    [
+      612,
+      792
+    ]
+  ],
+  "campos": {
+    "Lugar": {
+      "type": "text",
+      "page": 1,
+      "rect": [
+        36,
+        700,
+        300,
+        712
+      ],
+      "label": "Lugar y fecha (ejemplo)"
+    },
+    "S1": {
+      "type": "checkbox",
+      "page": 1,
+      "rect": [
+        274,
+        650,
+        283,
+        660
+      ],
+      "label": "Sexo (ejemplo)",
+      "on": [
+        "S"
+      ],
+      "opciones": [
+        {
+          "valor": "S",
+          "label": "Sexo (ejemplo)",
+          "rect": [
+            274,
+            650,
+            283,
+            660
+          ]
+        },
+        {
+          "valor": "N",
+          "label": "Sexo (ejemplo)",
+          "rect": [
+            334,
+            650,
+            343,
+            660
+          ]
+        }
+      ]
+    },
+    "ANP": {
+      "type": "checkbox",
+      "page": 1,
+      "rect": [
+        36,
+        600,
+        45,
+        609
+      ],
+      "label": "Casilla de ejemplo",
+      "on": [
+        "AM"
+      ]
+    },
+    "Código ICD": {
+      "type": "text",
+      "page": 1,
+      "rect": [
+        90,
+        560,
+        280,
+        571
+      ],
+      "label": "Código del diagnóstico (ejemplo)"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+Aviso de vulneración de seguridad de datos personales
+
+Para: responsable del tratamiento de datos personales de {establecimiento}
+De: Exclie S.A. de C.V., encargado del tratamiento de los expedientes que su establecimiento lleva en Exclie
+Folio: {folio}
+
+Le informamos de un incidente de seguridad que afecta datos personales de los que su establecimiento es responsable. Le avisamos de inmediato para que pueda decidir y actuar.
+
+Qué pasó
+{resumen}
+
+Tipo de incidente
+{tipo}
+
+Cuándo
+{cuando}
+
+A quiénes afecta en su establecimiento
+{alcance}
+
+Qué datos están involucrados
+{categorias}
+
+Qué hicimos
+{medidas}
+
+Nuestra valoración
+{valoracion}
+
+Qué le corresponde hacer
+El artículo 19 de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares pide que, cuando una vulneración afecta de forma significativa los derechos patrimoniales o morales de las personas, el responsable se los informe de forma inmediata, para que puedan tomar medidas en defensa de sus derechos. Como responsable del expediente, esa decisión y ese aviso le corresponden a su establecimiento. Le preparamos un aviso para sus pacientes con la información de este incidente; podemos ayudarle a revisarlo y, si nos lo indica por escrito, a enviarlo.
+
+Le mantendremos al tanto conforme avance la investigación y le daremos el informe técnico si lo solicita.
+
+Contacto
+{contacto}, indicando el folio {folio}.
+
+Atentamente,
+Exclie S.A. de C.V.

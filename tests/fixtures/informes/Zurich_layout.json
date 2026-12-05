@@ -1,0 +1,77 @@
+{
+  "_paginas": [
+    [
+      612,
+      792
+    ]
+  ],
+  "campos": {
+    "Text1": {
+      "type": "text",
+      "page": 1,
+      "rect": [
+        72,
+        700,
+        350,
+        712
+      ],
+      "label": "Nombre (ejemplo)"
+    },
+    "Group104": {
+      "type": "checkbox",
+      "page": 1,
+      "rect": [
+        73,
+        640,
+        83,
+        650
+      ],
+      "label": "Opción de ejemplo",
+      "on": [
+        "0"
+      ],
+      "opciones": [
+        {
+          "valor": "0",
+          "label": "Opción A",
+          "rect": [
+            73,
+            640,
+            83,
+            650
+          ]
+        },
+        {
+          "valor": "1",
+          "label": "Opción B",
+          "rect": [
+            101,
+            640,
+            111,
+            650
+          ]
+        },
+        {
+          "valor": "2",
+          "label": "Opción C",
+          "rect": [
+            241,
+            600,
+            252,
+            611
+          ]
+        },
+        {
+          "valor": "3",
+          "label": "Opción D",
+          "rect": [
+            473,
+            600,
+            485,
+            611
+          ]
+        }
+      ]
+    }
+  }
+}

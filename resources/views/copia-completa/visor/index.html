@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Sin scripts en línea ni conexiones: el visor solo carga sus propios archivos de esta carpeta. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; media-src 'self' file:; font-src 'self' file:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Copia del expediente · Exclie</title>
+  <link rel="stylesheet" href="visor/visor.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca"><span class="logo">E</span><span>Copia del expediente</span></div>
+    <div class="barra-datos" id="barra-datos"></div>
+    <button type="button" class="boton-sec solo-pantalla" id="boton-imprimir">Imprimir</button>
+  </header>
+
+  <div class="marco">
+    <aside class="lateral solo-pantalla" id="lateral">
+      <label class="buscador">
+        <span class="oculto">Buscar paciente</span>
+        <input type="search" id="buscar" placeholder="Buscar por nombre o CURP" autocomplete="off">
+      </label>
+      <p class="contador" id="contador"></p>
+      <ul class="lista" id="lista" aria-label="Pacientes"></ul>
+    </aside>
+
+    <main class="contenido" id="contenido">
+      <section class="vacio" id="bienvenida">
+        <h1>Tu copia, sin necesidad de Exclie</h1>
+        <p>Elige un paciente de la lista para ver su expediente completo. Todo lo que ves está en esta carpeta: los datos en
+          <code>pacientes/&lt;número&gt;/expediente.json</code> y los archivos en su carpeta <code>archivos</code>.
+          El archivo <code>LEEME.txt</code> explica el formato.</p>
+        <p class="aviso" id="aviso-extraer" hidden>No se pudo leer el índice de pacientes. Descomprime (extrae) toda la
+          copia en una carpeta de tu equipo y abre <code>index.html</code> desde ahí; no funciona abierto dentro del ZIP.</p>
+      </section>
+      <section id="paciente" hidden></section>
+    </main>
+  </div>
+
+  <noscript><p class="aviso">El visor necesita JavaScript. Los datos siguen disponibles en los archivos <code>.json</code> de cada paciente.</p></noscript>
+  <script src="visor/visor.js"></script>
+  <script src="visor/indice.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+{
+  "instrument": {
+    "code": "demo_adaptativo",
+    "name": "Cuestionario adaptativo de demostración",
+    "short_name": "Demostración",
+    "version": "1",
+    "form": "caregiver",
+    "language": "es-MX",
+    "source": "Instrumento ficticio escrito para este repositorio. No es ni reproduce ningún instrumento publicado.",
+    "license_boundary": "raw_scores_only",
+    "license_note": "Instrumento de demostración del motor de cuestionarios: solo sirve para probar la captura y el puntaje bruto. Para usar un instrumento real, cárguelo con un JSON propio y con la licencia de su titular.",
+    "scoring": {
+      "basal_pre_start_value": 2,
+      "basal_pre_start_pending_validation": true,
+      "basal_pre_start_note": "Los reactivos anteriores al punto de inicio se asumen dominados (=2). Configurable por instrumento.",
+      "ceiling_consecutive_zeros": 5,
+      "ceiling_note": "Se continúa dentro del subdominio hasta otorgar 0 en 5 reactivos consecutivos; los posteriores valen 0.",
+      "raw_formula": "raw = (basal_pre_start_value * n_items_antes_del_start) + suma(respuestas_administradas_hasta_techo) + 0 * n_items_tras_techo",
+      "scales": {
+        "standard": {
+          "values": [
+            2,
+            1,
+            0
+          ],
+          "labels": {
+            "2": "Generalmente",
+            "1": "A veces",
+            "0": "Nunca"
+          }
+        },
+        "yes_no": {
+          "values": [
+            2,
+            0
+          ],
+          "no_value_1": true,
+          "labels": {
+            "2": "Sí",
+            "0": "No"
+          },
+          "note": "No admite el valor 1."
+        }
+      }
+    },
+    "domains": [
+      {
+        "code": "COM",
+        "name": "Comunicación",
+        "subdomains": [
+          {
+            "code": "REC",
+            "name": "Receptivo",
+            "label": "Comprender",
+            "item_count": 10,
+            "start_points": [
+              {
+                "age_min": 0,
+                "age_max": 2,
+                "start_item": 1
+              },
+              {
+                "age_min": 3,
+                "age_max": null,
+                "start_item": 3
+              }
+            ],
+            "items": [
+              {
+                "number": 1,
+                "text": "Reactivo de demostración REC-1.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 2,
+                "text": "Reactivo de demostración REC-2.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 3,
+                "text": "Reactivo de demostración REC-3.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 4,
+                "text": "Reactivo de demostración REC-4.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 5,
+                "text": "Reactivo de demostración REC-5.",
+                "scale": "yes_no",
+                "help": null
+              },
+              {
+                "number": 6,
+                "text": "Reactivo de demostración REC-6.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 7,
+                "text": "Reactivo de demostración REC-7.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 8,
+                "text": "Reactivo de demostración REC-8.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 9,
+                "text": "Reactivo de demostración REC-9.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 10,
+                "text": "Reactivo de demostración REC-10.",
+                "scale": "standard",
+                "help": null
+              }
+            ]
+          },
+          {
+            "code": "EXP",
+            "name": "Expresivo",
+            "label": "Expresarse",
+            "item_count": 6,
+            "start_points": [
+              {
+                "age_min": 0,
+                "age_max": null,
+                "start_item": 1
+              }
+            ],
+            "items": [
+              {
+                "number": 1,
+                "text": "Reactivo de demostración EXP-1.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 2,
+                "text": "Reactivo de demostración EXP-2.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 3,
+                "text": "Reactivo de demostración EXP-3.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 4,
+                "text": "Reactivo de demostración EXP-4.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 5,
+                "text": "Reactivo de demostración EXP-5.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 6,
+                "text": "Reactivo de demostración EXP-6.",
+                "scale": "standard",
+                "help": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "VD",
+        "name": "Vida diaria",
+        "subdomains": [
+          {
+            "code": "PER",
+            "name": "Personal",
+            "label": "Cuidado personal",
+            "item_count": 6,
+            "start_points": [
+              {
+                "age_min": 0,
+                "age_max": null,
+                "start_item": 1
+              }
+            ],
+            "items": [
+              {
+                "number": 1,
+                "text": "Reactivo de demostración PER-1.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 2,
+                "text": "Reactivo de demostración PER-2.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 3,
+                "text": "Reactivo de demostración PER-3.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 4,
+                "text": "Reactivo de demostración PER-4.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 5,
+                "text": "Reactivo de demostración PER-5.",
+                "scale": "standard",
+                "help": null
+              },
+              {
+                "number": 6,
+                "text": "Reactivo de demostración PER-6.",
+                "scale": "standard",
+                "help": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "problem_behavior": {
+      "separate_index": true,
+      "reverse_meaning": true,
+      "excluded_from_adaptive": true,
+      "excluded_from_abc": true,
+      "scale": {
+        "values": [
+          2,
+          1,
+          0
+        ],
+        "labels": {
+          "2": "Frecuentemente",
+          "1": "A veces",
+          "0": "Nunca"
+        },
+        "note": "Un puntaje más alto significa una conducta más problemática. No suma al adaptativo."
+      },
+      "start_points": [
+        {
+          "age_min": 0,
+          "age_max": null,
+          "start_item": 1
+        }
+      ],
+      "sections": [
+        {
+          "code": "A",
+          "name": "Sección A de demostración",
+          "item_count": 4,
+          "items": [
+            {
+              "number": 1,
+              "text": "Conducta de demostración A-1.",
+              "scale": "problem",
+              "help": null
+            },
+            {
+              "number": 2,
+              "text": "Conducta de demostración A-2.",
+              "scale": "problem",
+              "help": null
+            },
+            {
+              "number": 3,
+              "text": "Conducta de demostración A-3.",
+              "scale": "problem",
+              "help": null
+            },
+            {
+              "number": 4,
+              "text": "Conducta de demostración A-4.",
+              "scale": "problem",
+              "help": null
+            }
+          ]
+        },
+        {
+          "code": "B",
+          "name": "Sección B de demostración",
+          "item_count": 3,
+          "items": [
+            {
+              "number": 1,
+              "text": "Conducta de demostración B-1.",
+              "scale": "problem",
+              "help": null
+            },
+            {
+              "number": 2,
+              "text": "Conducta de demostración B-2.",
+              "scale": "problem",
+              "help": null
+            },
+            {
+              "number": 3,
+              "text": "Conducta de demostración B-3.",
+              "scale": "problem",
+              "help": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

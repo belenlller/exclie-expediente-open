@@ -1,0 +1,97 @@
+{
+    "_fuente": "Decreto que reforma la Ley General de Salud, DOF 15-ene-2026: art. 245 y transitorio segundo (vigencia 180 días naturales después: 14-jul-2026). Recetas: arts. 226, 241, 250, 251 y 252 LGS. Tramadol: decisión de producto (28-nov-2026) de seguir el comunicado de COFEPRIS al sector regulado «Medidas de control sanitario para medicamentos que contienen Tramadol» (se prescribe y dispensa conforme al art. 226 fr. III: receta con cédula, surtible hasta tres veces). Esa regla es solo del tramadol. Lo lee app/Domain/Clinical/Services/ControlledSubstances.php en tiempo de ejecución y resources/js/Utils/sustanciasControladas.js al compilar. Vive en resources/views porque el despliegue del EMR copia esa carpeta al servidor (resources/js solo se compila). Si cambias este archivo, actualiza la huella en sustanciasControladas.js (la prueba SinLecturaDeResourcesJsTest lo exige): así el despliegue también recompila el frontend.",
+    "_grupo": "grupo = grupo de la receta que Exclie propone (columna controlled_group, fracciones del art. 226). Solo el tramadol propone grupo (decisión de producto, 28-nov-2026). Las otras nueve quedan en null: solo se avisa que están en el art. 245 y el médico revisa el grupo; qué grupo proponer lo decide el dueño (una propuesta automática al grupo I bloquearía la receta con e.firma). fraccion_245 = clasificación del psicotrópico en el art. 245.",
+    "vigente_desde": "2026-07-14",
+    "sustancias": [
+        {
+            "clave": "tramadol",
+            "nombre": "Tramadol",
+            "terminos": ["tramadol"],
+            "fraccion_245": "III",
+            "grupo": "III",
+            "regla_corta": "Receta médica con cédula profesional, surtible hasta tres veces (art. 226, fracción III, según el comunicado de COFEPRIS al sector regulado).",
+            "leyenda": "Tramadol: psicotrópico de la fracción III del artículo 245 de la Ley General de Salud desde el 14 de julio de 2026. Se prescribe y se dispensa conforme a la fracción III del artículo 226 (comunicado de COFEPRIS al sector regulado sobre medicamentos con tramadol): receta médica con la cédula profesional del médico, que se puede surtir hasta tres veces; se sella y se registra cada vez, y la farmacia la retiene en la tercera ocasión."
+        },
+        {
+            "clave": "anfebutamona",
+            "nombre": "Anfebutamona (bupropión)",
+            "terminos": ["anfebutamona", "bupropion"],
+            "fraccion_245": "III",
+            "grupo": null,
+            "regla_corta": null,
+            "leyenda": null
+        },
+        {
+            "clave": "catina",
+            "nombre": "Catina",
+            "terminos": ["catina"],
+            "fraccion_245": "II",
+            "grupo": null,
+            "regla_corta": null,
+            "leyenda": null
+        },
+        {
+            "clave": "dihidroergocristina",
+            "nombre": "Dihidroergocristina",
+            "terminos": ["dihidroergocristina"],
+            "fraccion_245": "II",
+            "grupo": null,
+            "regla_corta": null,
+            "leyenda": null
+        },
+        {
+            "clave": "nicergolina",
+            "nombre": "Nicergolina",
+            "terminos": ["nicergolina"],
+            "fraccion_245": "II",
+            "grupo": null,
+            "regla_corta": null,
+            "leyenda": null
+        },
+        {
+            "clave": "norpseudoefedrina",
+            "nombre": "Norpseudoefedrina",
+            "terminos": ["norpseudoefedrina"],
+            "fraccion_245": "II",
+            "grupo": null,
+            "regla_corta": null,
+            "leyenda": null
+        },
+        {
+            "clave": "pseudoefedrina",
+            "nombre": "Pseudoefedrina",
+            "terminos": ["pseudoefedrina"],
+            "fraccion_245": "II",
+            "grupo": null,
+            "regla_corta": null,
+            "leyenda": null
+        },
+        {
+            "clave": "ghb",
+            "nombre": "Ácido gamma hidroxibutírico (GHB)",
+            "terminos": ["acido gamma hidroxibutirico", "gamma hidroxibutirico", "ghb", "oxibato"],
+            "fraccion_245": "IV",
+            "grupo": null,
+            "regla_corta": null,
+            "leyenda": null
+        },
+        {
+            "clave": "benzquinamida",
+            "nombre": "Benzquinamida",
+            "terminos": ["benzquinamida"],
+            "fraccion_245": "IV",
+            "grupo": null,
+            "regla_corta": null,
+            "leyenda": null
+        },
+        {
+            "clave": "gbl",
+            "nombre": "Gamma butirolactona (GBL)",
+            "terminos": ["gamma butirolactona", "gbl"],
+            "fraccion_245": "IV",
+            "grupo": null,
+            "regla_corta": null,
+            "leyenda": null
+        }
+    ]
+}

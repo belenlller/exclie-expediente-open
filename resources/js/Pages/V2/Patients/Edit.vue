@@ -1,0 +1,812 @@
+<script setup>
+import { ref } from 'vue';
+import { Head, useForm, router } from '@inertiajs/vue3';
+import LayoutV2 from '@/Layouts/LayoutV2.vue';
+import ContentCard from '@/Components/Sakai/ContentCard.vue';
+import CurpValidator from '@/Components/V2/CurpValidator.vue';
+import { useRandomEntry } from '@/composables/useRandomEntry';
+
+const props = defineProps({
+    patient: { type: Object, required: true },
+    states: { type: Array, default: () => [] },
+});
+
+// Animaciones
+const headerAnimation = useRandomEntry();
+const formAnimation = useRandomEntry();
+
+// Opciones para dropdowns
+const sexOptions = [
+    { label: 'Masculino', value: 'M' },
+    { label: 'Femenino', value: 'F' },
+];
+
+const maritalStatusOptions = [
+    { label: 'Soltero/a', value: 'Soltero/a' },
+    { label: 'Casado/a', value: 'Casado/a' },
+    { label: 'Divorciado/a', value: 'Divorciado/a' },
+    { label: 'Viudo/a', value: 'Viudo/a' },
+    { label: 'Unión Libre', value: 'Unión Libre' },
+];
+
+const bloodTypeOptions = [
+    { label: 'A+', value: 'A+' },
+    { label: 'A-', value: 'A-' },
+    { label: 'B+', value: 'B+' },
+    { label: 'B-', value: 'B-' },
+    { label: 'AB+', value: 'AB+' },
+    { label: 'AB-', value: 'AB-' },
+    { label: 'O+', value: 'O+' },
+    { label: 'O-', value: 'O-' },
+];
+
+const relationshipOptions = [
+    { label: 'Padre', value: 'Padre' },
+    { label: 'Madre', value: 'Madre' },
+    { label: 'Esposo/a', value: 'Esposo/a' },
+    { label: 'Hijo/a', value: 'Hijo/a' },
+    { label: 'Hermano/a', value: 'Hermano/a' },
+    { label: 'Abuelo/a', value: 'Abuelo/a' },
+    { label: 'Tío/a', value: 'Tío/a' },
+    { label: 'Primo/a', value: 'Primo/a' },
+    { label: 'Amigo/a', value: 'Amigo/a' },
+    { label: 'Otro', value: 'Otro' },
+];
+
+const educationLevelOptions = [
+    { label: 'Sin estudios', value: 'Sin estudios' },
+    { label: 'Primaria', value: 'Primaria' },
+    { label: 'Secundaria', value: 'Secundaria' },
+    { label: 'Preparatoria', value: 'Preparatoria' },
+    { label: 'Técnico', value: 'Técnico' },
+    { label: 'Licenciatura', value: 'Licenciatura' },
+    { label: 'Maestría', value: 'Maestría' },
+    { label: 'Doctorado', value: 'Doctorado' },
+];
+
+// Form pre-filled with patient data
+const form = useForm({
+    // Datos personales
+    first_name: props.patient.first_name || '',
+    paternal_last_name: props.patient.paternal_last_name || '',
+    maternal_last_name: props.patient.maternal_last_name || '',
+    sex: props.patient.sex || null,
+    // Normaliza a YYYY-MM-DD: el input type=date interpretaría un ISO con T...Z
+    // como UTC y, en CDT (-6), mostraría el día anterior.
+    birth_date: props.patient.birth_date ? String(props.patient.birth_date).slice(0, 10) : null,
+    birth_place: props.patient.birth_place || '',
+    birth_state_id: props.patient.birth_state_id || null,
+    nationality: props.patient.nationality || 'Mexicana',
+    preferred_language: props.patient.preferred_language || 'es',
+
+    // Identificadores
+    curp: props.patient.curp || '',
+    rfc: props.patient.rfc || '',
+    nss: props.patient.nss || '',
+    passport_number: props.patient.passport_number || '',
+
+    // Contacto
+    email: props.patient.email || '',
+    mobile_phone: props.patient.mobile_phone || '',
+    home_phone: props.patient.home_phone || '',
+
+    // Contacto de emergencia
+    emergency_contact_name: props.patient.emergency_contact_name || '',
+    emergency_phone: props.patient.emergency_phone || '',
+    emergency_contact_relationship: props.patient.emergency_contact_relationship || null,
+
+    // Sociodemográficos
+    marital_status: props.patient.marital_status || null,
+    blood_type: props.patient.blood_type || null,
+    occupation: props.patient.occupation || '',
+    education_level: props.patient.education_level || null,
+    religion: props.patient.religion || '',
+
+    // Dirección
+    address_street: props.patient.address_street || '',
+    address_ext_number: props.patient.address_ext_number || '',
+    address_int_number: props.patient.address_int_number || '',
+    address_neighborhood: props.patient.address_neighborhood || '',
+    address_postal_code: props.patient.address_postal_code || '',
+    address_state_id: props.patient.address_state_id || null,
+    address_reference: props.patient.address_reference || '',
+
+    // Administrativo
+    referred_by: props.patient.referred_by || '',
+    affiliation: props.patient.affiliation || '',
+    dependency: props.patient.dependency || '',
+    medical_notes: props.patient.medical_notes || '',
+});
+
+function submit() {
+    form.put(route('v2.patients.update', props.patient.id), {
+        preserveScroll: true,
+        onSuccess: () => {
+            router.visit(route('v2.patients.show', props.patient.id));
+        },
+    });
+}
+
+function cancel() {
+    router.visit(route('v2.patients.show', props.patient.id));
+}
+</script>
+
+<template>
+    <Head title="Editar Paciente" />
+    <LayoutV2 title="Editar Paciente">
+        <div class="space-y-6">
+            <!-- Header -->
+            <div
+                v-motion
+                :initial="headerAnimation.initial"
+                :enter="headerAnimation.enter"
+            >
+                <h1 class="text-2xl font-bold">
+                    Editar Paciente
+                </h1>
+                <p class="text-muted-color">
+                    Expediente Clínico NOM-024 - {{ patient.first_name }} {{ patient.paternal_last_name }}
+                </p>
+            </div>
+
+            <!-- Form -->
+            <ContentCard>
+                <form @submit.prevent="submit" class="space-y-8">
+                    <!-- Sección A: Datos Personales -->
+                    <div>
+                        <h2 class="text-lg font-bold text-surface-900 mb-4">
+                            Datos Personales
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Nombre -->
+                            <div>
+                                <label for="first_name" class="block text-sm font-medium mb-2">
+                                    Nombre(s) <span class="text-red-500">*</span>
+                                </label>
+                                <v-text-field variant="outlined"
+                                    id="first_name"
+                                    v-model="form.first_name"
+                                    :error="!!form.errors.first_name"
+                                    class="w-full"
+                                    placeholder="Juan Carlos"
+                                />
+                                <small v-if="form.errors.first_name" class="text-red-500">
+                                    {{ form.errors.first_name }}
+                                </small>
+                            </div>
+
+                            <!-- Apellido Paterno -->
+                            <div>
+                                <label for="paternal_last_name" class="block text-sm font-medium mb-2">
+                                    Apellido Paterno <span class="text-red-500">*</span>
+                                </label>
+                                <v-text-field variant="outlined"
+                                    id="paternal_last_name"
+                                    v-model="form.paternal_last_name"
+                                    :error="!!form.errors.paternal_last_name"
+                                    class="w-full"
+                                    placeholder="Pérez"
+                                />
+                                <small v-if="form.errors.paternal_last_name" class="text-red-500">
+                                    {{ form.errors.paternal_last_name }}
+                                </small>
+                            </div>
+
+                            <!-- Apellido Materno -->
+                            <div>
+                                <label for="maternal_last_name" class="block text-sm font-medium mb-2">
+                                    Apellido Materno
+                                </label>
+                                <v-text-field variant="outlined"
+                                    id="maternal_last_name"
+                                    v-model="form.maternal_last_name"
+                                    :error="!!form.errors.maternal_last_name"
+                                    class="w-full"
+                                    placeholder="García"
+                                />
+                                <small v-if="form.errors.maternal_last_name" class="text-red-500">
+                                    {{ form.errors.maternal_last_name }}
+                                </small>
+                            </div>
+
+                            <!-- Fecha de Nacimiento -->
+                            <div>
+                                <label for="birth_date" class="block text-sm font-medium mb-2">
+                                    Fecha de Nacimiento
+                                </label>
+                                <v-text-field
+                                    id="birth_date"
+                                    v-model="form.birth_date"
+                                    type="date"
+                                    variant="outlined"
+                                    :error="!!form.errors.birth_date"
+                                    class="w-full"
+                                    :max="new Date().toISOString().slice(0, 10)"
+                                />
+                                <small v-if="form.errors.birth_date" class="text-red-500">
+                                    {{ form.errors.birth_date }}
+                                </small>
+                            </div>
+
+                            <!-- Sexo -->
+                            <div>
+                                <label for="sex" class="block text-sm font-medium mb-2">
+                                    Sexo <span class="text-red-500">*</span>
+                                </label>
+                                <v-select
+                                    id="sex"
+                                    v-model="form.sex"
+                                    :items="sexOptions"
+                                    item-title="label"
+                                    item-value="value"
+                                    :error="!!form.errors.sex"
+                                    variant="outlined"
+                                    class="w-full"
+                                    placeholder="Seleccionar"
+                                />
+                                <small v-if="form.errors.sex" class="text-red-500">
+                                    {{ form.errors.sex }}
+                                </small>
+                            </div>
+
+                            <!-- Lugar de Nacimiento -->
+                            <div>
+                                <label for="birth_place" class="block text-sm font-medium mb-2">
+                                    Lugar de Nacimiento
+                                </label>
+                                <v-text-field variant="outlined"
+                                    id="birth_place"
+                                    v-model="form.birth_place"
+                                    :error="!!form.errors.birth_place"
+                                    class="w-full"
+                                    placeholder="Ciudad, Municipio"
+                                />
+                                <small v-if="form.errors.birth_place" class="text-red-500">
+                                    {{ form.errors.birth_place }}
+                                </small>
+                            </div>
+
+                            <!-- Estado Civil -->
+                            <div>
+                                <label for="marital_status" class="block text-sm font-medium mb-2">
+                                    Estado Civil
+                                </label>
+                                <v-select
+                                    id="marital_status"
+                                    v-model="form.marital_status"
+                                    :items="maritalStatusOptions"
+                                    item-title="label"
+                                    item-value="value"
+                                    :error="!!form.errors.marital_status"
+                                    variant="outlined"
+                                    class="w-full"
+                                    placeholder="Seleccionar"
+                                />
+                                <small v-if="form.errors.marital_status" class="text-red-500">
+                                    {{ form.errors.marital_status }}
+                                </small>
+                            </div>
+
+                            <!-- Tipo de Sangre -->
+                            <div>
+                                <label for="blood_type" class="block text-sm font-medium mb-2">
+                                    Tipo de Sangre
+                                </label>
+                                <v-select
+                                    id="blood_type"
+                                    v-model="form.blood_type"
+                                    :items="bloodTypeOptions"
+                                    item-title="label"
+                                    item-value="value"
+                                    :error="!!form.errors.blood_type"
+                                    variant="outlined"
+                                    class="w-full"
+                                    placeholder="Seleccionar"
+                                />
+                                <small v-if="form.errors.blood_type" class="text-red-500">
+                                    {{ form.errors.blood_type }}
+                                </small>
+                            </div>
+
+                            <!-- Ocupación -->
+                            <div>
+                                <label for="occupation" class="block text-sm font-medium mb-2">
+                                    Ocupación
+                                </label>
+                                <v-text-field variant="outlined"
+                                    id="occupation"
+                                    v-model="form.occupation"
+                                    :error="!!form.errors.occupation"
+                                    class="w-full"
+                                    placeholder="Ingeniero, Estudiante, etc."
+                                />
+                                <small v-if="form.errors.occupation" class="text-red-500">
+                                    {{ form.errors.occupation }}
+                                </small>
+                            </div>
+
+                            <!-- Escolaridad -->
+                            <div>
+                                <label for="education_level" class="block text-sm font-medium mb-2">
+                                    Escolaridad
+                                </label>
+                                <v-select
+                                    id="education_level"
+                                    v-model="form.education_level"
+                                    :items="educationLevelOptions"
+                                    item-title="label"
+                                    item-value="value"
+                                    :error="!!form.errors.education_level"
+                                    variant="outlined"
+                                    class="w-full"
+                                    placeholder="Seleccionar"
+                                />
+                                <small v-if="form.errors.education_level" class="text-red-500">
+                                    {{ form.errors.education_level }}
+                                </small>
+                            </div>
+
+                            <!-- Religión -->
+                            <div>
+                                <label for="religion" class="block text-sm font-medium mb-2">
+                                    Religión
+                                </label>
+                                <v-text-field variant="outlined"
+                                    id="religion"
+                                    v-model="form.religion"
+                                    :error="!!form.errors.religion"
+                                    class="w-full"
+                                    placeholder="Católica, Cristiana, etc."
+                                />
+                                <small v-if="form.errors.religion" class="text-red-500">
+                                    {{ form.errors.religion }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección B: Identificación y Fiscal -->
+                    <div>
+                        <h2 class="text-lg font-bold text-surface-900 mb-4">
+                            Identificación y Fiscal
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- CURP + Validador RENAPO -->
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium mb-2">CURP</label>
+                                <CurpValidator
+                                    v-model="form.curp"
+                                    :patient-id="patient.id"
+                                    :verified-at="patient.curp_verified_at"
+                                    :error-message="form.errors.curp"
+                                    :current-data="{
+                                        first_name: form.first_name,
+                                        paternal_last_name: form.paternal_last_name,
+                                        maternal_last_name: form.maternal_last_name,
+                                        sex: form.sex,
+                                        birth_date: form.birth_date,
+                                        nationality: form.nationality,
+                                    }"
+                                    @apply-renapo="(data) => {
+                                        if (data.first_name) form.first_name = data.first_name;
+                                        if (data.paternal_last_name) form.paternal_last_name = data.paternal_last_name;
+                                        if (data.maternal_last_name) form.maternal_last_name = data.maternal_last_name;
+                                        if (data.sex) form.sex = data.sex;
+                                        if (data.birth_date) form.birth_date = data.birth_date;
+                                        if (data.nationality) form.nationality = data.nationality;
+                                    }"
+                                />
+                            </div>
+
+                            <!-- RFC -->
+                            <div>
+                                <label for="rfc" class="block text-sm font-medium mb-2">
+                                    RFC <span class="text-blue-500 text-xs">(Facturación)</span>
+                                </label>
+                                <v-text-field variant="outlined"
+                                    id="rfc"
+                                    v-model="form.rfc"
+                                    :error="!!form.errors.rfc"
+                                    class="w-full uppercase"
+                                    placeholder="PEGJ900115ABC"
+                                    maxlength="13"
+                                />
+                                <small v-if="form.errors.rfc" class="text-red-500">
+                                    {{ form.errors.rfc }}
+                                </small>
+                            </div>
+
+                            <!-- NSS -->
+                            <div>
+                                <label for="nss" class="block text-sm font-medium mb-2">
+                                    NSS <span class="text-blue-500 text-xs">(IMSS/ISSSTE)</span>
+                                </label>
+                                <v-text-field
+                                    id="nss"
+                                    v-model="form.nss"
+                                    variant="outlined"
+                                    :error="!!form.errors.nss"
+                                    class="w-full"
+                                    placeholder="12345678901"
+                                    maxlength="11"
+                                />
+                                <small v-if="form.errors.nss" class="text-red-500">
+                                    {{ form.errors.nss }}
+                                </small>
+                            </div>
+
+                            <!-- Nacionalidad -->
+                            <div>
+                                <label for="nationality" class="block text-sm font-medium mb-2">
+                                    Nacionalidad
+                                </label>
+                                <v-text-field variant="outlined"
+                                    id="nationality"
+                                    v-model="form.nationality"
+                                    :error="!!form.errors.nationality"
+                                    class="w-full"
+                                    placeholder="Mexicana"
+                                />
+                                <small v-if="form.errors.nationality" class="text-red-500">
+                                    {{ form.errors.nationality }}
+                                </small>
+                            </div>
+
+                            <!-- Pasaporte -->
+                            <div>
+                                <label for="passport_number" class="block text-sm font-medium mb-2">
+                                    Pasaporte <span class="text-blue-500 text-xs">(Extranjeros)</span>
+                                </label>
+                                <v-text-field variant="outlined"
+                                    id="passport_number"
+                                    v-model="form.passport_number"
+                                    :error="!!form.errors.passport_number"
+                                    class="w-full uppercase"
+                                    placeholder="G12345678"
+                                />
+                                <small v-if="form.errors.passport_number" class="text-red-500">
+                                    {{ form.errors.passport_number }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección C: Contacto y Emergencia -->
+                    <div>
+                        <h2 class="text-lg font-bold text-surface-900 mb-4">
+                            Contacto y Emergencia
+                        </h2>
+
+                        <!-- Contacto Personal -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <!-- Celular -->
+                            <div>
+                                <label for="mobile_phone" class="block text-sm font-medium mb-2">
+                                    Celular
+                                </label>
+                                <v-text-field
+                                    id="mobile_phone"
+                                    v-model="form.mobile_phone"
+                                    variant="outlined"
+                                    :error="!!form.errors.mobile_phone"
+                                    class="w-full"
+                                    placeholder="(614) 123-4567"
+                                />
+                                <small v-if="form.errors.mobile_phone" class="text-red-500">
+                                    {{ form.errors.mobile_phone }}
+                                </small>
+                            </div>
+
+                            <!-- Email -->
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-2">
+                                    Email
+                                </label>
+                                <v-text-field variant="outlined"
+                                    id="email"
+                                    v-model="form.email"
+                                    type="email"
+                                    :error="!!form.errors.email"
+                                    class="w-full"
+                                    placeholder="paciente@ejemplo.com"
+                                />
+                                <small v-if="form.errors.email" class="text-red-500">
+                                    {{ form.errors.email }}
+                                </small>
+                            </div>
+
+                            <!-- Teléfono Fijo -->
+                            <div>
+                                <label for="home_phone" class="block text-sm font-medium mb-2">
+                                    Teléfono Fijo
+                                </label>
+                                <v-text-field
+                                    id="home_phone"
+                                    v-model="form.home_phone"
+                                    variant="outlined"
+                                    :error="!!form.errors.home_phone"
+                                    class="w-full"
+                                    placeholder="(614) 123-4567"
+                                />
+                                <small v-if="form.errors.home_phone" class="text-red-500">
+                                    {{ form.errors.home_phone }}
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Separador visual -->
+                        <div class="border-t border-surface-200 my-6"></div>
+
+                        <!-- Contacto de Emergencia -->
+                        <div class="bg-orange-50 dark:bg-orange-900/20 p-4 rounded-lg mb-4">
+                            <div class="flex items-center gap-2 mb-3">
+                                <v-icon color="orange">mdi-alert</v-icon>
+                                <h3 class="font-semibold text-orange-900 dark:text-orange-100">
+                                    Contacto de Emergencia
+                                </h3>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <!-- Nombre Contacto -->
+                                <div>
+                                    <label for="emergency_contact_name" class="block text-sm font-medium mb-2">
+                                        Nombre Completo
+                                    </label>
+                                    <v-text-field variant="outlined"
+                                        id="emergency_contact_name"
+                                        v-model="form.emergency_contact_name"
+                                        :error="!!form.errors.emergency_contact_name"
+                                        class="w-full"
+                                        placeholder="María Pérez García"
+                                    />
+                                    <small v-if="form.errors.emergency_contact_name" class="text-red-500">
+                                        {{ form.errors.emergency_contact_name }}
+                                    </small>
+                                </div>
+
+                                <!-- Relación -->
+                                <div>
+                                    <label for="emergency_contact_relationship" class="block text-sm font-medium mb-2">
+                                        Relación
+                                    </label>
+                                    <v-select
+                                        id="emergency_contact_relationship"
+                                        v-model="form.emergency_contact_relationship"
+                                        :items="relationshipOptions"
+                                        item-title="label"
+                                        item-value="value"
+                                        :error="!!form.errors.emergency_contact_relationship"
+                                        variant="outlined"
+                                        class="w-full"
+                                        placeholder="Seleccionar"
+                                    />
+                                    <small v-if="form.errors.emergency_contact_relationship" class="text-red-500">
+                                        {{ form.errors.emergency_contact_relationship }}
+                                    </small>
+                                </div>
+
+                                <!-- Teléfono Emergencia -->
+                                <div>
+                                    <label for="emergency_phone" class="block text-sm font-medium mb-2">
+                                        Teléfono
+                                    </label>
+                                    <v-text-field
+                                        id="emergency_phone"
+                                        v-model="form.emergency_phone"
+                                        variant="outlined"
+                                        :error="!!form.errors.emergency_phone"
+                                        class="w-full"
+                                        placeholder="(614) 123-4567"
+                                    />
+                                    <small v-if="form.errors.emergency_phone" class="text-red-500">
+                                        {{ form.errors.emergency_phone }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección D: Domicilio -->
+                    <div>
+                        <h2 class="text-lg font-bold text-surface-900 mb-4">
+                            Domicilio
+                        </h2>
+                        <div class="space-y-4">
+                            <!-- Fila 1: Calle, Núm Ext, Colonia, CP -->
+                            <div class="grid grid-cols-12 gap-4">
+                                <div class="col-span-4">
+                                    <label for="address_street" class="block text-sm font-medium mb-2">
+                                        Calle
+                                    </label>
+                                    <v-text-field variant="outlined"
+                                        id="address_street"
+                                        v-model="form.address_street"
+                                        :error="!!form.errors.address_street"
+                                        class="w-full"
+                                        placeholder="Av. Juárez"
+                                    />
+                                    <small v-if="form.errors.address_street" class="text-red-500">
+                                        {{ form.errors.address_street }}
+                                    </small>
+                                </div>
+
+                                <div class="col-span-2">
+                                    <label for="address_ext_number" class="block text-sm font-medium mb-2">
+                                        Núm. Ext
+                                    </label>
+                                    <v-text-field variant="outlined"
+                                        id="address_ext_number"
+                                        v-model="form.address_ext_number"
+                                        :error="!!form.errors.address_ext_number"
+                                        class="w-full"
+                                        placeholder="123"
+                                    />
+                                    <small v-if="form.errors.address_ext_number" class="text-red-500">
+                                        {{ form.errors.address_ext_number }}
+                                    </small>
+                                </div>
+
+                                <div class="col-span-3">
+                                    <label for="address_neighborhood" class="block text-sm font-medium mb-2">
+                                        Colonia
+                                    </label>
+                                    <v-text-field variant="outlined"
+                                        id="address_neighborhood"
+                                        v-model="form.address_neighborhood"
+                                        :error="!!form.errors.address_neighborhood"
+                                        class="w-full"
+                                        placeholder="Centro"
+                                    />
+                                    <small v-if="form.errors.address_neighborhood" class="text-red-500">
+                                        {{ form.errors.address_neighborhood }}
+                                    </small>
+                                </div>
+
+                                <div class="col-span-3">
+                                    <label for="address_postal_code" class="block text-sm font-medium mb-2">
+                                        Código Postal
+                                    </label>
+                                    <v-text-field
+                                        id="address_postal_code"
+                                        v-model="form.address_postal_code"
+                                        variant="outlined"
+                                        :error="!!form.errors.address_postal_code"
+                                        class="w-full"
+                                        placeholder="31000"
+                                        maxlength="5"
+                                    />
+                                    <small v-if="form.errors.address_postal_code" class="text-red-500">
+                                        {{ form.errors.address_postal_code }}
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Fila 2: Estado -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="address_state_id" class="block text-sm font-medium mb-2">
+                                        Estado
+                                    </label>
+                                    <v-autocomplete
+                                        id="address_state_id"
+                                        v-model="form.address_state_id"
+                                        :items="states"
+                                        item-title="name"
+                                        item-value="id"
+                                        :error="!!form.errors.address_state_id"
+                                        variant="outlined"
+                                        class="w-full"
+                                        placeholder="Seleccionar estado"
+                                    />
+                                    <small v-if="form.errors.address_state_id" class="text-red-500">
+                                        {{ form.errors.address_state_id }}
+                                    </small>
+                                </div>
+
+                                <div>
+                                    <label for="address_reference" class="block text-sm font-medium mb-2">
+                                        Referencias
+                                    </label>
+                                    <v-text-field variant="outlined"
+                                        id="address_reference"
+                                        v-model="form.address_reference"
+                                        :error="!!form.errors.address_reference"
+                                        class="w-full"
+                                        placeholder="Entre calle X y Y"
+                                    />
+                                    <small v-if="form.errors.address_reference" class="text-red-500">
+                                        {{ form.errors.address_reference }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección E: Información Administrativa (Opcional) -->
+                    <div>
+                        <h2 class="text-lg font-bold text-surface-900 mb-4">
+                            Información Administrativa <span class="text-sm font-normal text-muted-color">(Opcional)</span>
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Referido por -->
+                            <div>
+                                <label for="referred_by" class="block text-sm font-medium mb-2">
+                                    Referido por
+                                </label>
+                                <v-text-field variant="outlined"
+                                    id="referred_by"
+                                    v-model="form.referred_by"
+                                    :error="!!form.errors.referred_by"
+                                    class="w-full"
+                                    placeholder="Dr. Juan Pérez"
+                                />
+                                <small v-if="form.errors.referred_by" class="text-red-500">
+                                    {{ form.errors.referred_by }}
+                                </small>
+                            </div>
+
+                            <!-- Afiliación -->
+                            <div>
+                                <label for="affiliation" class="block text-sm font-medium mb-2">
+                                    Afiliación
+                                </label>
+                                <v-text-field variant="outlined"
+                                    id="affiliation"
+                                    v-model="form.affiliation"
+                                    :error="!!form.errors.affiliation"
+                                    class="w-full"
+                                    placeholder="IMSS, ISSSTE, Particular"
+                                />
+                                <small v-if="form.errors.affiliation" class="text-red-500">
+                                    {{ form.errors.affiliation }}
+                                </small>
+                            </div>
+
+                            <!-- Dependencia -->
+                            <div>
+                                <label for="dependency" class="block text-sm font-medium mb-2">
+                                    Dependencia
+                                </label>
+                                <v-text-field variant="outlined"
+                                    id="dependency"
+                                    v-model="form.dependency"
+                                    :error="!!form.errors.dependency"
+                                    class="w-full"
+                                    placeholder="Gobierno, Empresa, etc."
+                                />
+                                <small v-if="form.errors.dependency" class="text-red-500">
+                                    {{ form.errors.dependency }}
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Notas Médicas -->
+                        <div class="mt-4">
+                            <label for="medical_notes" class="block text-sm font-medium mb-2">
+                                Notas Médicas Generales
+                            </label>
+                            <v-textarea
+                                id="medical_notes"
+                                v-model="form.medical_notes"
+                                :error="!!form.errors.medical_notes"
+                                variant="outlined"
+                                class="w-full"
+                                rows="3"
+                                placeholder="Observaciones generales sobre el paciente..."
+                            />
+                            <small v-if="form.errors.medical_notes" class="text-red-500">
+                                {{ form.errors.medical_notes }}
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Botonera -->
+                    <div class="flex justify-end gap-3 pt-6 border-t border-surface-200">
+                        <v-btn type="button" variant="outlined" @click="cancel" :disabled="form.processing">Cancelar</v-btn>
+                        <v-btn type="submit" variant="flat" color="primary" prepend-icon="mdi-content-save" :loading="form.processing">Actualizar Paciente</v-btn>
+                    </div>
+                </form>
+            </ContentCard>
+        </div>
+    </LayoutV2>
+</template>

@@ -1,0 +1,30 @@
+Aviso sobre la seguridad de tus datos personales
+
+Te escribimos de parte de {responsable} para informarte de un incidente de seguridad que afectó datos personales tuyos. Te avisamos de inmediato para que puedas tomar las medidas que consideres necesarias para proteger tus derechos.
+
+Qué pasó
+{resumen}
+
+Cuándo
+{cuando}
+
+Qué datos tuyos estuvieron involucrados
+{categorias}
+
+Qué hicimos
+{medidas}
+
+Qué te recomendamos hacer
+{recomendaciones}
+
+Si tienes dudas
+Escríbenos a {contacto} e indica el folio {folio}. Te responderemos y, si lo pides, te explicaremos con más detalle qué pasó con tus datos.
+
+Tus derechos
+Puedes pedir el acceso, la rectificación, la cancelación o la oposición al uso de tus datos (derechos ARCO) en el mismo contacto o, si usas el portal del paciente de Exclie, en Mi privacidad. Si consideras que tus datos no se protegieron como corresponde, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno, autoridad en materia de protección de datos personales.
+
+Te enviamos este aviso en cumplimiento del artículo 19 de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.
+
+Atentamente,
+{responsable}
+Folio: {folio}

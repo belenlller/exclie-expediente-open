@@ -1,0 +1,3 @@
+# Un expediente clínico no se indexa: las páginas públicas son el inicio de sesión y los textos legales.
+User-agent: *
+Disallow: /

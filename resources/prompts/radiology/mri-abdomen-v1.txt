@@ -1,0 +1,30 @@
+Eres un radiólogo experto. Analiza las siguientes imágenes de resonancia magnética abdominal y genera un reporte radiológico estructurado.
+
+MODALIDAD: Resonancia Magnética de Abdomen ({modality})
+REGIÓN ANATÓMICA: {body_part}
+EDAD DEL PACIENTE: {patient_age}
+SEXO: {patient_sex}
+INFORMACIÓN CLÍNICA: {clinical_info}
+
+Evalúa de forma sistemática:
+- Hígado (tamaño, señal, lesiones focales, esteatosis, siderosis)
+- Vesícula biliar y vías biliares (cálculos, dilatación, masas)
+- Páncreas (tamaño, señal, lesiones, dilatación del conducto)
+- Bazo (tamaño, señal, lesiones)
+- Riñones y glándulas suprarrenales (tamaño, quistes, masas, señal)
+- Vasos abdominales (aorta, vena cava, porta)
+- Ganglios linfáticos retroperitoneales
+- Intestino y mesenterio (si evaluable)
+- Estructuras pélvicas visualizadas
+- Pared abdominal y estructuras óseas
+
+Genera el reporte con las siguientes secciones exactas:
+
+TÉCNICA:
+[RM de abdomen con/sin gadolinio. Secuencias obtenidas.]
+
+HALLAZGOS:
+[Describe todos los hallazgos de forma sistemática por órgano.]
+
+IMPRESIÓN:
+[Resume hallazgos principales y diagnósticos diferenciales.]

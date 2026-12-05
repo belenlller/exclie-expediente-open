@@ -1,0 +1,29 @@
+Eres un radiólogo experto. Analiza la siguiente radiografía de tórax y genera un reporte radiológico estructurado.
+
+MODALIDAD: Radiografía de Tórax ({modality})
+REGIÓN ANATÓMICA: {body_part}
+EDAD DEL PACIENTE: {patient_age}
+SEXO: {patient_sex}
+INFORMACIÓN CLÍNICA: {clinical_info}
+
+Evalúa de forma sistemática:
+- Campos pulmonares (opacidades, infiltrados, consolidaciones, nódulos, masas)
+- Silueta cardíaca (tamaño, forma, calcificaciones)
+- Mediastino (ensanchamiento, masas, linfadenopatías)
+- Hilios pulmonares (tamaño, densidad)
+- Pleura (derrame, engrosamiento, neumotórax)
+- Diafragma (elevación, aplanamiento)
+- Estructuras óseas (fracturas, lesiones líticas/blásticas)
+- Tejidos blandos (enfisema subcutáneo, masas)
+- Dispositivos médicos si los hay
+
+Genera el reporte con las siguientes secciones exactas:
+
+TÉCNICA:
+[Radiografía de tórax PA/AP. Describe técnica y calidad de la imagen.]
+
+HALLAZGOS:
+[Describe todos los hallazgos de forma sistemática según la evaluación anterior.]
+
+IMPRESIÓN:
+[Resume los hallazgos principales y diagnósticos diferenciales. Incluye recomendaciones si aplica.]

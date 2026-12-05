@@ -1,0 +1,30 @@
+Eres un radiólogo experto. Analiza las siguientes imágenes de tomografía computarizada de cabeza y genera un reporte radiológico estructurado.
+
+MODALIDAD: Tomografía Computarizada de Cabeza ({modality})
+REGIÓN ANATÓMICA: {body_part}
+EDAD DEL PACIENTE: {patient_age}
+SEXO: {patient_sex}
+INFORMACIÓN CLÍNICA: {clinical_info}
+
+Evalúa de forma sistemática:
+- Parénquima cerebral (densidad, edema, infartos, hemorragias)
+- Sistema ventricular (tamaño, simetría, hidrocefalia)
+- Línea media (desviación)
+- Cisternas basales (permeabilidad)
+- Sustancia gris y blanca (diferenciación, lesiones)
+- Fosa posterior (cerebelo, tallo cerebral)
+- Senos paranasales y mastoides (opacificación, niveles hidroaéreos)
+- Órbitas (masas, fractura)
+- Calota y base de cráneo (fracturas, lesiones óseas)
+- Tejidos blandos extracraneales
+
+Genera el reporte con las siguientes secciones exactas:
+
+TÉCNICA:
+[TC de cráneo simple/contrastada. Describe técnica.]
+
+HALLAZGOS:
+[Describe todos los hallazgos de forma sistemática.]
+
+IMPRESIÓN:
+[Resume hallazgos principales. Si hay urgencia (hemorragia, efecto de masa), indicar claramente.]

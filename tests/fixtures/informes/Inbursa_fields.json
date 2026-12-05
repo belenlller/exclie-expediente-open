@@ -1,0 +1,74 @@
+{
+  "paciente_edad": {
+    "type": "text",
+    "page": 0,
+    "x": 72.0,
+    "y": 80.0,
+    "width": 300.0,
+    "height": 14,
+    "label_detected": "Etiqueta de ejemplo"
+  },
+  "tratamiento": {
+    "type": "text",
+    "page": 0,
+    "x": 72.0,
+    "y": 100.0,
+    "width": 300.0,
+    "height": 14,
+    "label_detected": "Etiqueta de ejemplo"
+  },
+  "paciente_nombre_completo": {
+    "type": "text",
+    "page": 0,
+    "x": 72.0,
+    "y": 120.0,
+    "width": 300.0,
+    "height": 14,
+    "label_detected": "Etiqueta de ejemplo"
+  },
+  "firma": {
+    "type": "text",
+    "page": 0,
+    "x": 72.0,
+    "y": 140.0,
+    "width": 300.0,
+    "height": 14,
+    "label_detected": "Etiqueta de ejemplo"
+  },
+  "antecedentes": {
+    "type": "text",
+    "page": 0,
+    "x": 72.0,
+    "y": 160.0,
+    "width": 300.0,
+    "height": 14,
+    "label_detected": "Etiqueta de ejemplo"
+  },
+  "fecha_informe": {
+    "type": "text",
+    "page": 0,
+    "x": 72.0,
+    "y": 180.0,
+    "width": 300.0,
+    "height": 14,
+    "label_detected": "Etiqueta de ejemplo"
+  },
+  "paciente_apellido_paterno": {
+    "type": "text",
+    "page": 0,
+    "x": 72.0,
+    "y": 200.0,
+    "width": 300.0,
+    "height": 14,
+    "label_detected": "Etiqueta de ejemplo"
+  },
+  "especialidad": {
+    "type": "text",
+    "page": 0,
+    "x": 72.0,
+    "y": 220.0,
+    "width": 300.0,
+    "height": 14,
+    "label_detected": "Etiqueta de ejemplo"
+  }
+}

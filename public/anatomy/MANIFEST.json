@@ -1,0 +1,29 @@
+{
+    "version": "0e0975829b42",
+    "generated_at": "2026-07-25T02:31:07+00:00",
+    "model": "gemini-3-pro-image-preview",
+    "figures": {
+        "male-anterior": {
+            "iou": 0.9369,
+            "intento": 2,
+            "bytes": 945335
+        },
+        "male-posterior": {
+            "iou": 0.8914,
+            "intento": 2,
+            "bytes": 1001300
+        },
+        "female-anterior": {
+            "iou": 0.9331,
+            "intento": 1,
+            "bytes": 984724
+        },
+        "female-posterior": {
+            "iou": 0.9528,
+            "intento": 1,
+            "bytes": 912717
+        }
+    },
+    "attribution": "Figuras generadas por IA (Gemini 3 Pro Image) a partir de la silueta paramétrica propia de tools/dermatomes/build_dermatome_svg.py. No son fotografías de pacientes.",
+    "format": "webp"
+}
