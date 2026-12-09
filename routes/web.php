@@ -1186,10 +1186,14 @@ Route::middleware(['auth'])->group(function () {
         return app(\App\Http\Controllers\Auth\OnboardingController::class)->store($request);
     })->name('v2.onboarding.store');
 
-    // Validación CURP vs RENAPO (Verificamex)
+    // Validación CURP vs RENAPO (Verificamex, cada consulta cobra). Sin estos candados bastaba la sesión para gastar
+    // consultas y para reescribir la identidad de pacientes con valores del navegador. Ahora: acceso clínico, límite
+    // por minuto en la consulta, y la Policy del paciente + la validación guardada en los FormRequest.
     Route::post('/v2/identity/validate-curp', [\App\Http\Controllers\V2\Identity\CurpValidationController::class, 'validateCurp'])
+        ->middleware(['verified', 'can:access-clinical', 'throttle:10,1,renapo-curp'])
         ->name('v2.identity.validate-curp');
     Route::post('/v2/identity/apply-renapo', [\App\Http\Controllers\V2\Identity\CurpValidationController::class, 'applyRenapoData'])
+        ->middleware(['verified', 'can:access-clinical'])
         ->name('v2.identity.apply-renapo');
 
     // IA: extracción de datos desde foto de INE para prellenar ficha de paciente

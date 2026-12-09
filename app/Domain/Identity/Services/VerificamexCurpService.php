@@ -2,6 +2,7 @@
 
 namespace App\Domain\Identity\Services;
 
+use App\Models\CurpValidation;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -78,23 +79,9 @@ class VerificamexCurpService
                 ];
             }
 
-            $r = $data['registros'][0];
-
             return [
                 'status' => 'valid',
-                'citizen' => [
-                    'curp' => $r['curp'] ?? $curp,
-                    'first_name' => $r['nombres'] ?? null,
-                    'paternal_last_name' => $r['primerApellido'] ?? null,
-                    'maternal_last_name' => $r['segundoApellido'] ?? null,
-                    'sex' => $this->mapSex($r['sexo'] ?? null),
-                    'birth_date' => $r['fechaNacimiento'] ?? null,
-                    'nationality' => $r['nacionalidad'] ?? null,
-                    'birth_state' => $r['entidad'] ?? null,
-                    'birth_state_code' => $r['claveEntidad'] ?? null,
-                    'status_curp' => $r['statusCurp'] ?? null,
-                    'status_curp_desc' => $r['statusCurpDesc'] ?? null,
-                ],
+                'citizen' => $this->citizenFromRecord($data['registros'][0], $curp),
                 'message' => $data['mensaje'] ?? 'CURP válida',
                 'raw' => $raw,
             ];
@@ -111,6 +98,45 @@ class VerificamexCurpService
                 'raw' => null,
             ];
         }
+    }
+
+    /**
+     * Datos oficiales de una validación ya guardada en `curp_validations`, para aplicarlos al expediente sin tomar nada
+     * del navegador. Salen de la respuesta de Verificamex que quedó como evidencia; se leen igual
+     * que en validate(). Sin respuesta guardada o sin registro válido no hay datos que aplicar.
+     *
+     * @return array<string,mixed>|null
+     */
+    public function citizenFromValidation(CurpValidation $validation): ?array
+    {
+        if ($validation->status !== 'valid' || ! is_array($validation->response)) {
+            return null;
+        }
+
+        $data = $validation->response['data']['citizen'] ?? null;
+        if (! is_array($data) || ($data['status'] ?? false) !== true || ! is_array($data['registros'][0] ?? null)) {
+            return null;
+        }
+
+        return $this->citizenFromRecord($data['registros'][0], strtoupper((string) $validation->curp));
+    }
+
+    /** @return array<string,mixed> */
+    private function citizenFromRecord(array $r, string $curp): array
+    {
+        return [
+            'curp' => $r['curp'] ?? $curp,
+            'first_name' => $r['nombres'] ?? null,
+            'paternal_last_name' => $r['primerApellido'] ?? null,
+            'maternal_last_name' => $r['segundoApellido'] ?? null,
+            'sex' => $this->mapSex($r['sexo'] ?? null),
+            'birth_date' => $r['fechaNacimiento'] ?? null,
+            'nationality' => $r['nacionalidad'] ?? null,
+            'birth_state' => $r['entidad'] ?? null,
+            'birth_state_code' => $r['claveEntidad'] ?? null,
+            'status_curp' => $r['statusCurp'] ?? null,
+            'status_curp_desc' => $r['statusCurpDesc'] ?? null,
+        ];
     }
 
     private function mapSex(?string $sexo): ?string

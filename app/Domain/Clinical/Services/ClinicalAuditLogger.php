@@ -13,7 +13,9 @@ use Illuminate\Support\Facades\Log;
  * trazabilidad y no repudio). Complementa a PatientAccessLogger (lecturas).
  *
  * Guarda qué se hizo y sobre qué (acción, entidad, ids, nombres de campos, vía y herramienta), nunca el dato
- * clínico. Un renglón por acción, con cadena de huellas (CadenaDeHuellas), escrito al confirmarse la transacción.
+ * clínico. Excepción: los datos de identidad (nombre, fecha de nacimiento, CURP) se guardan con su valor anterior y
+ * nuevo cuando la acción los reescribe (p. ej. `patient.renapo_applied`), para poder deshacer una aplicación
+ * equivocada. El contenido clínico nunca entra en la bitácora. Un renglón por acción, con cadena de huellas (CadenaDeHuellas), escrito al confirmarse la transacción.
  *
  * Fail-safe: nunca debe tumbar la operación clínica por un fallo de bitácora; el fallo queda en el log del servidor.
  */

@@ -100,6 +100,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(DoctorResource::class, DoctorResourcePolicy::class);
         Gate::policy(DermatomeAssessment::class, DermatomeAssessmentPolicy::class);
         Gate::policy(\App\Models\SecurityIncident::class, \App\Policies\SecurityIncidentPolicy::class);
+        Gate::policy(\App\Models\Patient::class, \App\Policies\PatientPolicy::class);
 
         // Claude vía Vertex AI Model Garden (billing de Google Cloud).
         // Reusa el provider/gateway oficial de Anthropic con transporte Vertex.

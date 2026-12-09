@@ -2,30 +2,32 @@
 
 namespace App\Http\Controllers\V2\Identity;
 
+use App\Domain\Identity\Actions\ApplyRenapoDataAction;
+use App\Domain\Identity\DTOs\ApplyRenapoDataDTO;
 use App\Domain\Identity\Services\VerificamexCurpService;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Identity\ApplyRenapoDataRequest;
+use App\Http\Requests\Identity\ValidateCurpRequest;
 use App\Models\CurpValidation;
 use App\Models\Patient;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class CurpValidationController extends Controller
 {
-    public function validateCurp(Request $request, VerificamexCurpService $verificamex): JsonResponse
+    /**
+     * Cada consulta que no esté en caché cobra en Verificamex. Quién puede consultar y sobre qué paciente lo decide
+     * ValidateCurpRequest; la ruta pone acceso clínico y un límite por minuto.
+     */
+    public function validateCurp(ValidateCurpRequest $request, VerificamexCurpService $verificamex): JsonResponse
     {
-        $data = $request->validate([
-            'curp' => 'required|string|size:18',
-            'patient_id' => 'nullable|integer|exists:patients,id',
-            'user_id' => 'nullable|integer|exists:users,id',
-        ]);
+        $data = $request->validated();
 
         $curp = strtoupper($data['curp']);
 
         // Si ya está verificado para este paciente/usuario con este mismo CURP, evitar re-consulta
         if (! empty($data['patient_id'])) {
-            $patient = Patient::find($data['patient_id']);
+            $patient = Patient::withoutGlobalScopes()->find($data['patient_id']);
             if ($patient && $patient->curp === $curp && $patient->curp_verified_at) {
                 return response()->json([
                     'status' => 'valid',
@@ -62,7 +64,7 @@ class CurpValidationController extends Controller
 
         $diff = [];
         if ($result['status'] === 'valid' && ! empty($data['patient_id'])) {
-            $diff = $this->computePatientDiff(Patient::find($data['patient_id']), $result['citizen']);
+            $diff = $this->computePatientDiff(Patient::withoutGlobalScopes()->find($data['patient_id']), $result['citizen']);
         }
 
         return response()->json([
@@ -74,35 +76,13 @@ class CurpValidationController extends Controller
         ]);
     }
 
-    public function applyRenapoData(Request $request): JsonResponse
+    /**
+     * Aplica los datos oficiales de RENAPO. Los valores salen de la validación guardada, no del navegador
+     * (ApplyRenapoDataAction); quién puede aplicar lo decide ApplyRenapoDataRequest.
+     */
+    public function applyRenapoData(ApplyRenapoDataRequest $request, ApplyRenapoDataAction $action): JsonResponse
     {
-        $data = $request->validate([
-            'patient_id' => 'nullable|integer|exists:patients,id',
-            'user_id' => 'nullable|integer|exists:users,id',
-            'curp' => 'required|string|size:18',
-            'fields' => 'required|array',
-        ]);
-
-        DB::transaction(function () use ($data) {
-            if (! empty($data['patient_id'])) {
-                $patient = Patient::findOrFail($data['patient_id']);
-                $allowed = array_intersect_key($data['fields'], array_flip([
-                    'first_name', 'paternal_last_name', 'maternal_last_name',
-                    'sex', 'birth_date', 'nationality',
-                ]));
-                $patient->fill($allowed);
-                $patient->curp = $data['curp'];
-                $patient->curp_verified_at = now();
-                $patient->save();
-            }
-
-            if (! empty($data['user_id'])) {
-                $user = User::findOrFail($data['user_id']);
-                $user->curp = $data['curp'];
-                $user->curp_verified_at = now();
-                $user->save();
-            }
-        }, attempts: 3);
+        $action->execute($request->user(), ApplyRenapoDataDTO::fromRequest($request), $request);
 
         return response()->json(['success' => true]);
     }
