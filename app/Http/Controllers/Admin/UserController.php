@@ -34,8 +34,12 @@ class UserController extends Controller
         $query = User::with(['roles', 'subscriptions', 'assignedDoctor:id,name,email', 'customization:id,user_id', 'aiWallet:id,user_id,balance,grace_limit'])
             ->orderBy('created_at', 'desc');
 
-        if ($orgId && ! $isCurrentSuperAdmin) {
-            $query->where('current_organization_id', $orgId);
+        if (! $isCurrentSuperAdmin) {
+            // Sin establecimiento actual no se filtraba nada y un Administrador listaba a los usuarios de todos los
+            // establecimientos. Ahora solo se ve a sí mismo.
+            $orgId
+                ? $query->where('current_organization_id', $orgId)
+                : $query->where('users.id', $currentUser?->id ?? 0);
         }
 
         if (! $isCurrentSuperAdmin) {
@@ -71,7 +75,7 @@ class UserController extends Controller
             $doctorsQuery->whereKey($currentUser->id);
         } else {
             $doctorsQuery
-                ->when($orgId && ! $isCurrentSuperAdmin, fn ($q) => $q->where('current_organization_id', $orgId))
+                ->when(! $isCurrentSuperAdmin, fn ($q) => $q->where('current_organization_id', $orgId ?: 0))
                 ->whereHas('roles', fn ($q) => $q->whereIn('name', self::MEDICO_ROLES))
                 ->when(! $isCurrentSuperAdmin, fn ($q) => $q->whereDoesntHave('roles', fn ($r) => $r->where('name', 'Super Admin')))
                 ->orderBy('name');
@@ -99,6 +103,14 @@ class UserController extends Controller
         $creator = $request->user();
         $allowedRoleNames = $this->allowedRoleNamesFor($creator);
         abort_if(empty($allowedRoleNames), 403, 'No tienes permisos para crear usuarios.');
+
+        // La cuenta nueva nace en el establecimiento actual de quien la crea; sin uno propio, solo Super Admin.
+        $creatorOrgId = (int) ($creator->current_organization_id ?? 0);
+        abort_unless(
+            $creator->hasRole('Super Admin') || $creator->belongsToOrganization($creatorOrgId),
+            403,
+            'Necesitas un establecimiento para crear usuarios.'
+        );
 
         $request->merge(['_allowed_role_names' => $allowedRoleNames]);
 
@@ -191,7 +203,18 @@ class UserController extends Controller
             abort(403);
         }
 
-        if ($actor->hasRole('Super Admin') || $actor->hasAnyRole(['Administrador', 'admin'])) {
+        if ($actor->hasRole('Super Admin')) {
+            return;
+        }
+
+        // El Administrador gestiona solo a los usuarios de su(s) propio(s) establecimiento(s), y nunca a un Super Admin. Antes salía aquí sin mirar nada y desactivaba o cambiaba el rol
+        // de cualquier cuenta de cualquier establecimiento. 404 para no confirmar que la cuenta existe.
+        if ($actor->hasAnyRole(['Administrador', 'admin'])) {
+            abort_unless(
+                ! $target->hasRole('Super Admin') && $this->sharesOrganization($actor, $target),
+                404
+            );
+
             return;
         }
 
@@ -205,6 +228,18 @@ class UserController extends Controller
         }
 
         abort_unless((int) $target->id === (int) $actor->id, 403, 'No autorizado para gestionar este usuario.');
+    }
+
+    /** ¿El usuario es miembro (o tiene como actual) alguno de los establecimientos a los que pertenece el actor? */
+    private function sharesOrganization(User $actor, User $target): bool
+    {
+        $actorOrgIds = $actor->organizations()->pluck('organizations.id')->map(fn ($id) => (int) $id)->all();
+        if ($actorOrgIds === []) {
+            return false;
+        }
+
+        return in_array((int) $target->current_organization_id, $actorOrgIds, true)
+            || $target->organizations()->whereIn('organizations.id', $actorOrgIds)->exists();
     }
 
     private function isMedico(?User $user): bool
