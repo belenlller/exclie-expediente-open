@@ -16,7 +16,8 @@ class EnsureOnboardingIsComplete
     {
         $user = Auth::user();
 
-        if ($user && ! $user->is_onboarding_complete && ! $user->hasRole('Paciente')) {
+        // El personal con rol propio (Asistente, Enfermería, Administrador...) no pasa por el alta de médico.
+        if ($user && ! $user->is_onboarding_complete && ! $user->hasRole('Paciente') && ! $user->skipsDoctorOnboarding()) {
             // Allow access to onboarding routes and logout
             if ($request->routeIs('onboarding.*') || $request->routeIs('v2.onboarding.*') || $request->routeIs('logout')) {
                 return $next($request);

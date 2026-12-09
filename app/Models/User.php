@@ -34,6 +34,9 @@ class User extends Authenticatable
     /** Roles con acceso al entorno clínico (para distinguir al paciente "puro"). */
     public const CLINICAL_ROLES = ['Super Admin', 'Administrador', 'Médico', 'Medico', 'Asistente', 'Enfermería', 'Enfermeria', 'Recepción', 'Recepcion'];
 
+    /** Roles para los que es el alta inicial de médico (cédula, especialidad, institución). */
+    public const DOCTOR_ONBOARDING_ROLES = ['Médico', 'Medico', 'Super Admin'];
+
     /**
      * The attributes that are mass assignable.
      *
@@ -259,6 +262,16 @@ class User extends Authenticatable
     public function isPatientOnly(): bool
     {
         return $this->hasRole('Paciente') && ! $this->hasAnyRole(self::CLINICAL_ROLES);
+    }
+
+    /**
+     * ¿La cuenta ya tiene un rol que no es de médico (Asistente, Enfermería, Recepción, Administrador, Paciente...)?
+     * Entonces el alta inicial de médico no le toca: antes la mandaba ahí el middleware y al terminarla le asignaba el
+     * rol Médico. Una cuenta sin ningún rol sigue yendo al alta, como antes.
+     */
+    public function skipsDoctorOnboarding(): bool
+    {
+        return $this->getRoleNames()->isNotEmpty() && ! $this->hasAnyRole(self::DOCTOR_ONBOARDING_ROLES);
     }
 
     /**

@@ -24,7 +24,7 @@ class OnboardingController extends Controller
 
         // If already completed (o es paciente: su onboarding es el cuestionario
         // de entrada del portal), redirect to dashboard
-        if ($user->is_onboarding_complete || $user->isPatientOnly()) {
+        if ($user->is_onboarding_complete || $user->isPatientOnly() || $user->skipsDoctorOnboarding()) {
             return redirect()->route('dashboard');
         }
 
@@ -55,6 +55,12 @@ class OnboardingController extends Controller
         // en Médico por pasar por aquí.
         if ($user->isPatientOnly()) {
             return redirect()->route('v2.portal.index');
+        }
+
+        // Tampoco el personal que ya tiene su rol (Asistente, Enfermería, Administrador...): antes terminaba aquí y se
+        // le sumaba el rol Médico, con sus permisos clínicos. No se toca nada de su cuenta.
+        if ($user->skipsDoctorOnboarding()) {
+            return redirect()->route('v2.dashboard');
         }
 
         // Antes: `?? 1` mandaba a cualquier cuenta sin organización a la org 1

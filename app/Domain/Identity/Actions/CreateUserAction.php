@@ -56,7 +56,13 @@ final class CreateUserAction
 
             // email_verified_at no es fillable: con create() se descartaba en
             // silencio en PROD y el usuario quedaba bloqueado por 'verified'.
-            $user->forceFill(['email_verified_at' => now()])->save();
+            // El alta inicial (cédula, especialidad) es solo del médico: el personal creado aquí con otro rol nace con
+            // ella completa. Si naciera pendiente, el middleware lo mandaría al alta y al terminarla quedaría como Médico,
+            // con los permisos clínicos de ese rol.
+            $user->forceFill([
+                'email_verified_at' => now(),
+                'is_onboarding_complete' => ! in_array($validated['role'], User::DOCTOR_ONBOARDING_ROLES, true),
+            ])->save();
 
             $user->assignRole($validated['role']);
 

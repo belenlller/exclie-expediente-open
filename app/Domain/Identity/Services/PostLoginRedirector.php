@@ -22,7 +22,7 @@ final class PostLoginRedirector
                 : redirect()->route('v2.portal.index');
         }
 
-        if (! $user->is_onboarding_complete) {
+        if (! $user->is_onboarding_complete && ! $user->skipsDoctorOnboarding()) {
             return redirect()->route('v2.onboarding.index');
         }
 
