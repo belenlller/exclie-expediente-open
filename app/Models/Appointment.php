@@ -221,7 +221,9 @@ class Appointment extends Model
         if ($isAdminLike && $user->currentOrganization) {
             $orgUserIds = $user->currentOrganization->users()->pluck('users.id')->toArray();
 
-            return $query->whereIn('appointments.user_id', $orgUserIds);
+            $query->whereIn('appointments.user_id', $orgUserIds);
+
+            return $this->limitToPolicyEstablishment($query, $user);
         }
 
         $teamPrincipals = \DB::table('doctor_team_members')
@@ -236,11 +238,62 @@ class Appointment extends Model
             ->pluck('id')
             ->all();
 
-        return $query->where(function ($q) use ($authorizedUserIds, $authorizedDoctorIds) {
+        $query->where(function ($q) use ($authorizedUserIds, $authorizedDoctorIds) {
             $q->whereIn('appointments.user_id', $authorizedUserIds);
             if (! empty($authorizedDoctorIds)) {
                 $q->orWhereIn('appointments.doctor_id', $authorizedDoctorIds);
             }
+        });
+
+        return $this->limitToPolicyEstablishment($query, $user);
+    }
+
+    /**
+     * La agenda no lista lo que AppointmentPolicy niega al abrir: para
+     * Administrador, Asistente, Recepción y Enfermería, una cita que no crearon ni atienden solo aparece si es de su
+     * establecimiento actual, con la misma regla que AppointmentPolicy::isInCurrentOrganization (paciente; sin paciente,
+     * médico; sin ninguno, que el creador pertenezca). Super Admin y los médicos quedan como estaban.
+     */
+    private function limitToPolicyEstablishment($query, User $user)
+    {
+        if ($user->hasRole('Super Admin') || ! $user->hasAnyRole([
+            'Administrador', 'Asistente', 'Recepción', 'Recepcion', 'Enfermería', 'Enfermeria',
+        ])) {
+            return $query;
+        }
+
+        $orgId = (int) $user->current_organization_id;
+        if ($orgId > 0 && ! $user->belongsToOrganization($orgId)) {
+            $orgId = 0;
+        }
+        $ownDoctorIds = Doctor::query()->where('user_id', $user->id)->pluck('id')->all();
+
+        return $query->where(function ($q) use ($user, $orgId, $ownDoctorIds) {
+            $q->where('appointments.user_id', $user->id);
+            if (! empty($ownDoctorIds)) {
+                $q->orWhereIn('appointments.doctor_id', $ownDoctorIds);
+            }
+            if ($orgId <= 0) {
+                return;
+            }
+            $q->orWhere(function ($w) use ($orgId) {
+                $w->whereNotNull('appointments.patient_id')
+                  ->whereExists(fn ($e) => $e->selectRaw('1')->from('patients')
+                      ->whereColumn('patients.id', 'appointments.patient_id')
+                      ->where('patients.organization_id', $orgId));
+            })->orWhere(function ($w) use ($orgId) {
+                $w->whereNull('appointments.patient_id')
+                  ->whereNotNull('appointments.doctor_id')
+                  ->whereExists(fn ($e) => $e->selectRaw('1')->from('doctors')
+                      ->whereColumn('doctors.id', 'appointments.doctor_id')
+                      ->where('doctors.organization_id', $orgId));
+            })->orWhere(function ($w) use ($orgId) {
+                $w->whereNull('appointments.patient_id')
+                  ->whereNull('appointments.doctor_id')
+                  ->whereExists(fn ($e) => $e->selectRaw('1')->from('organization_user')
+                      ->whereColumn('organization_user.user_id', 'appointments.user_id')
+                      ->where('organization_user.organization_id', $orgId));
+            });
         });
     }
 

@@ -247,6 +247,8 @@ class AppointmentController extends Controller
         if (! $this->canUpdateAppointmentStatus($request->user(), $appointment)) {
             abort(403, 'No autorizado para actualizar esta cita');
         }
+        // Y la misma regla de establecimiento que ver, editar y borrar la cita.
+        $this->authorize('updateStatus', $appointment);
 
         $validated = $request->validate([
             'status' => [
