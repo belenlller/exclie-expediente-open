@@ -208,6 +208,10 @@ class RevisionAccesoUrgenteTest extends TestCase
     public function test_b12_quitar_y_volver_a_agregar_miembro(): void
     {
         $this->actingAs($this->medicaA)->post(route('v2.team.store'), ['email' => $this->medicoA2->email])->assertSessionHasNoErrors();
+        // El invitado acepta antes de recibir acceso.
+        $invitacion = DB::table('doctor_team_members')
+            ->where('principal_user_id', $this->medicaA->id)->where('member_user_id', $this->medicoA2->id)->value('id');
+        $this->actingAs($this->medicoA2)->post(route('v2.team.accept', $invitacion))->assertSessionHasNoErrors();
         $this->assertTrue($this->pivote($this->pacA, $this->medicoA2));
         $this->actingAs($this->medicaA)->delete(route('v2.team.destroy', $this->medicoA2))->assertSessionHasNoErrors();
         $r = $this->actingAs($this->medicaA)->post(route('v2.team.store'), ['email' => $this->medicoA2->email]);

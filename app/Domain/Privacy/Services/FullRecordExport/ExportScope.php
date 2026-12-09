@@ -102,7 +102,9 @@ final class ExportScope
         if ($this->kind === self::MEDICO) {
             $userId = (int) $this->user->id;
             $myDoctors = DB::table('doctors')->where('user_id', $userId)->select('id');
-            $myTeam = DB::table('doctor_team_members')->where('principal_user_id', $userId)->select('member_user_id');
+            // Equipo actual o pasado; una invitación pendiente o rechazada nunca fue equipo.
+            $myTeam = DB::table('doctor_team_members')->where('principal_user_id', $userId)
+                ->whereIn('status', ['active', 'removed'])->select('member_user_id');
             $query->where(function (Builder $own) use ($userId, $myDoctors, $myTeam) {
                 $own->where('patients.created_by_user_id', $userId)
                     // Titular «por alta o por atención propia» (H7, 2026-11-29). Ser titular no basta: cuando alguien

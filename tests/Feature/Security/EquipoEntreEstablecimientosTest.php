@@ -168,6 +168,14 @@ class EquipoEntreEstablecimientosTest extends TestCase
             ->assertSessionHasNoErrors()
             ->assertRedirect(route('v2.team.index'));
 
+        // La invitación queda pendiente y no da acceso hasta que el colega acepta.
+        $fila = DB::table('doctor_team_members')
+            ->where('principal_user_id', $this->medicaA->id)->where('member_user_id', $colega->id)->first();
+        $this->assertSame('pending', $fila->status);
+        $this->assertFalse($this->pivote($this->pacienteA, $colega));
+
+        $this->actingAs($colega)->post(route('v2.team.accept', $fila->id))->assertSessionHasNoErrors();
+
         $this->assertDatabaseHas('doctor_team_members', [
             'principal_user_id' => $this->medicaA->id, 'member_user_id' => $colega->id, 'status' => 'active',
         ]);

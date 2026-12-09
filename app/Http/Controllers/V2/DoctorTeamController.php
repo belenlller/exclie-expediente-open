@@ -16,9 +16,15 @@ class DoctorTeamController extends Controller
     public function index(): Response
     {
         $user = auth()->user();
-        $members = app(DoctorTeamService::class)->getActiveMembers($user);
+        $service = app(DoctorTeamService::class);
 
-        $mapped = $members->map(fn ($m) => [
+        $person = fn (?User $u) => $u ? [
+            'id'    => $u->id,
+            'name'  => trim((string) $u->name),
+            'email' => $u->email,
+        ] : null;
+
+        $mapped = $service->getActiveMembers($user)->map(fn ($m) => [
             'id'         => $m->id,
             'member'     => [
                 'id'    => $m->member->id,
@@ -28,9 +34,24 @@ class DoctorTeamController extends Controller
             'created_at' => $m->created_at,
         ])->values();
 
+        // Invitaciones: el vínculo no da acceso hasta que el invitado acepta.
+        $pendingSent = $service->getPendingSent($user)->map(fn ($m) => [
+            'id'         => $m->id,
+            'member'     => $person($m->member),
+            'created_at' => $m->updated_at,
+        ])->values();
+
+        $pendingReceived = $service->getPendingReceived($user)->map(fn ($m) => [
+            'id'         => $m->id,
+            'principal'  => $person($m->principal),
+            'created_at' => $m->updated_at,
+        ])->values();
+
         return Inertia::render('V2/Team/Index', [
-            'members'  => $mapped,
-            'teamSize' => $mapped->count(),
+            'members'         => $mapped,
+            'teamSize'        => $mapped->count(),
+            'pendingSent'     => $pendingSent,
+            'pendingReceived' => $pendingReceived,
         ]);
     }
 
@@ -60,33 +81,44 @@ class DoctorTeamController extends Controller
             return back()->withErrors(['email' => 'No puedes agregarte a ti mismo']);
         }
 
-        $alreadyMember = DoctorTeamMember::active()
-            ->where('principal_user_id', auth()->id())
-            ->where('member_user_id', $member->id)
-            ->exists();
-
-        if ($alreadyMember) {
-            return back()->withErrors(['email' => 'Este médico ya es miembro de tu equipo']);
-        }
-
+        // Activo o pendiente: lo resuelve el servicio con el mensaje que corresponde.
         app(DoctorTeamService::class)->addMember(auth()->user(), $member);
 
         return redirect()->route('v2.team.index')
-            ->with('success', 'Médico agregado al equipo exitosamente');
+            ->with('success', 'Invitación enviada. El médico entra a tu equipo cuando la acepte desde «Mi Equipo».');
+    }
+
+    public function accept(DoctorTeamMember $invitation): RedirectResponse
+    {
+        app(DoctorTeamService::class)->acceptInvitation(auth()->user(), $invitation);
+
+        return redirect()->route('v2.team.index')
+            ->with('success', 'Te uniste al equipo. Ya ves a los pacientes de quien te invitó.');
+    }
+
+    public function decline(DoctorTeamMember $invitation): RedirectResponse
+    {
+        app(DoctorTeamService::class)->declineInvitation(auth()->user(), $invitation);
+
+        return redirect()->route('v2.team.index')
+            ->with('success', 'Invitación rechazada.');
     }
 
     public function destroy(User $member): RedirectResponse
     {
-        $teamMember = DoctorTeamMember::active()
+        $teamMember = DoctorTeamMember::query()
             ->where('principal_user_id', auth()->id())
             ->where('member_user_id', $member->id)
+            ->whereIn('status', [DoctorTeamMember::STATUS_ACTIVE, DoctorTeamMember::STATUS_PENDING])
+            ->whereNull('removed_at')
             ->first();
 
         abort_unless($teamMember !== null, 404);
 
+        $wasPending = $teamMember->status === DoctorTeamMember::STATUS_PENDING;
         app(DoctorTeamService::class)->removeMember(auth()->user(), $member);
 
         return redirect()->route('v2.team.index')
-            ->with('success', 'Médico removido del equipo');
+            ->with('success', $wasPending ? 'Invitación cancelada' : 'Médico removido del equipo');
     }
 }

@@ -6,6 +6,8 @@ import { ref } from 'vue'
 const props = defineProps({
     members: { type: Array, default: () => [] },
     teamSize: { type: Number, default: 0 },
+    pendingSent: { type: Array, default: () => [] },
+    pendingReceived: { type: Array, default: () => [] },
 })
 
 // Form para agregar miembro
@@ -35,6 +37,22 @@ function removeMember() {
     })
 }
 
+// Invitaciones: el vínculo no da acceso hasta que el invitado acepta.
+const answering = ref(null)
+
+function answerInvitation(invitation, accept) {
+    answering.value = invitation.id
+    router.post(route(accept ? 'v2.team.accept' : 'v2.team.decline', invitation.id), {}, {
+        preserveScroll: true,
+        onFinish: () => { answering.value = null },
+    })
+}
+
+function cancelInvitation(invitation) {
+    if (!invitation.member) return
+    router.delete(route('v2.team.destroy', invitation.member.id), { preserveScroll: true })
+}
+
 function formatDate(dateStr) {
     if (!dateStr) return '—'
     return new Date(dateStr).toLocaleDateString('es-MX', { year: 'numeric', month: 'short', day: 'numeric' })
@@ -55,6 +73,64 @@ function formatDate(dateStr) {
 
         <div class="team-layout">
 
+            <!-- ─── Invitaciones recibidas ─── -->
+            <v-card v-if="pendingReceived.length" rounded="xl" elevation="0" border class="mb-6">
+                <v-card-title class="d-flex align-center ga-3 pa-4 pb-3">
+                    <v-icon icon="mdi-email-open-outline" color="primary" size="22" />
+                    <span class="text-h6">Invitaciones a un equipo</span>
+                </v-card-title>
+                <v-card-text class="pt-0 text-body-2 text-medium-emphasis">
+                    Si aceptas, verás a los pacientes de quien te invita y esa persona quedará también a cargo de los
+                    pacientes que abras.
+                </v-card-text>
+                <v-list lines="two" class="pa-2">
+                    <v-list-item
+                        v-for="inv in pendingReceived"
+                        :key="inv.id"
+                        rounded="lg"
+                        class="team-member-item mb-1"
+                    >
+                        <template #prepend>
+                            <v-avatar color="primary" variant="tonal" size="44" rounded="lg">
+                                <v-icon icon="mdi-account-group" size="24" />
+                            </v-avatar>
+                        </template>
+                        <template #title>
+                            <span class="font-weight-medium">{{ inv.principal?.name ?? '—' }}</span>
+                        </template>
+                        <template #subtitle>
+                            <span class="text-caption">
+                                {{ inv.principal?.email ?? '—' }}
+                                <span class="mx-1">·</span>
+                                Invitación del {{ formatDate(inv.created_at) }}
+                            </span>
+                        </template>
+                        <template #append>
+                            <div class="d-flex ga-2">
+                                <v-btn
+                                    variant="text"
+                                    rounded="lg"
+                                    :disabled="answering === inv.id"
+                                    @click="answerInvitation(inv, false)"
+                                >
+                                    Rechazar
+                                </v-btn>
+                                <v-btn
+                                    color="primary"
+                                    variant="flat"
+                                    rounded="lg"
+                                    prepend-icon="mdi-check"
+                                    :loading="answering === inv.id"
+                                    @click="answerInvitation(inv, true)"
+                                >
+                                    Aceptar
+                                </v-btn>
+                            </div>
+                        </template>
+                    </v-list-item>
+                </v-list>
+            </v-card>
+
             <!-- ─── Sección: Agregar médico ─── -->
             <v-card rounded="xl" elevation="0" border class="mb-6 pa-2">
                 <v-card-text>
@@ -63,8 +139,8 @@ function formatDate(dateStr) {
                             <v-icon icon="mdi-account-plus" size="20" />
                         </v-avatar>
                         <div>
-                            <div class="text-subtitle-1 font-weight-bold">Agregar médico al equipo</div>
-                            <div class="text-caption text-medium-emphasis">Ingresa el email del médico registrado en Exclie</div>
+                            <div class="text-subtitle-1 font-weight-bold">Invitar médico al equipo</div>
+                            <div class="text-caption text-medium-emphasis">Ingresa el email del médico registrado en Exclie. Entra a tu equipo cuando acepte la invitación.</div>
                         </div>
                     </div>
 
@@ -91,11 +167,50 @@ function formatDate(dateStr) {
                                 height="40"
                                 prepend-icon="mdi-account-plus"
                             >
-                                Agregar
+                                Invitar
                             </v-btn>
                         </div>
                     </v-form>
                 </v-card-text>
+            </v-card>
+
+            <!-- ─── Invitaciones enviadas ─── -->
+            <v-card v-if="pendingSent.length" rounded="xl" elevation="0" border class="mb-6">
+                <v-card-title class="d-flex align-center ga-3 pa-4 pb-3">
+                    <v-icon icon="mdi-email-fast-outline" color="primary" size="22" />
+                    <span class="text-h6">Invitaciones sin respuesta</span>
+                    <v-chip color="warning" size="small" variant="tonal" class="ml-1">{{ pendingSent.length }}</v-chip>
+                </v-card-title>
+                <v-divider />
+                <v-list lines="two" class="pa-2">
+                    <v-list-item
+                        v-for="inv in pendingSent"
+                        :key="inv.id"
+                        rounded="lg"
+                        class="team-member-item mb-1"
+                    >
+                        <template #prepend>
+                            <v-avatar color="warning" variant="tonal" size="44" rounded="lg">
+                                <v-icon icon="mdi-clock-outline" size="24" />
+                            </v-avatar>
+                        </template>
+                        <template #title>
+                            <span class="font-weight-medium">{{ inv.member?.name ?? '—' }}</span>
+                        </template>
+                        <template #subtitle>
+                            <span class="text-caption">
+                                {{ inv.member?.email ?? '—' }}
+                                <span class="mx-1">·</span>
+                                Enviada el {{ formatDate(inv.created_at) }}
+                            </span>
+                        </template>
+                        <template #append>
+                            <v-btn variant="text" color="error" rounded="lg" @click="cancelInvitation(inv)">
+                                Cancelar
+                            </v-btn>
+                        </template>
+                    </v-list-item>
+                </v-list>
             </v-card>
 
             <!-- ─── Sección: Mi equipo ─── -->
@@ -120,7 +235,7 @@ function formatDate(dateStr) {
                     <v-icon icon="mdi-account-group" size="72" color="medium-emphasis" class="mb-4" />
                     <div class="text-h6 text-medium-emphasis mb-2">Aún no tienes médicos en tu equipo</div>
                     <div class="text-body-2 text-medium-emphasis">
-                        Agrega médicos registrados en Exclie usando su correo electrónico.
+                        Invita a médicos registrados en Exclie usando su correo electrónico.
                     </div>
                 </v-card-text>
 

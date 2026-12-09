@@ -1673,6 +1673,12 @@ Route::middleware(['auth', 'verified', 'role:Médico|Super Admin'])
         Route::post('/team', [\App\Http\Controllers\V2\DoctorTeamController::class, 'store'])
             ->name('team.store');
 
+        // El invitado acepta o rechaza: el vínculo no da acceso hasta que acepta.
+        Route::post('/team/invitations/{invitation}/accept', [\App\Http\Controllers\V2\DoctorTeamController::class, 'accept'])
+            ->whereNumber('invitation')->name('team.accept');
+        Route::post('/team/invitations/{invitation}/decline', [\App\Http\Controllers\V2\DoctorTeamController::class, 'decline'])
+            ->whereNumber('invitation')->name('team.decline');
+
         Route::delete('/team/{member}', [\App\Http\Controllers\V2\DoctorTeamController::class, 'destroy'])
             ->name('team.destroy');
     });

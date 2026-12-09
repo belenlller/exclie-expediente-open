@@ -11,6 +11,16 @@ class DoctorTeamMember extends Model
 {
     use HasFactory;
 
+    /** Invitado, sin acceso todavía: espera a que el médico invitado acepte. */
+    public const STATUS_PENDING = 'pending';
+
+    public const STATUS_ACTIVE = 'active';
+
+    public const STATUS_REMOVED = 'removed';
+
+    /** El invitado rechazó la invitación. */
+    public const STATUS_DECLINED = 'declined';
+
     protected $fillable = [
         'organization_id',
         'principal_user_id',
@@ -57,6 +67,11 @@ class DoctorTeamMember extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('status', 'active')->whereNull('removed_at');
+    }
+
+    public function scopePending(Builder $query): Builder
+    {
+        return $query->where('status', self::STATUS_PENDING)->whereNull('removed_at');
     }
 
     public function scopeRemoved(Builder $query): Builder
