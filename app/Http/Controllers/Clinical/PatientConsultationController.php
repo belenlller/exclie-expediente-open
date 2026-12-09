@@ -6,6 +6,7 @@ use App\Domain\Clinical\Actions\CreateConsultationAction;
 use App\Domain\Clinical\Actions\DeleteConsultationAction;
 use App\Domain\Clinical\Actions\UpdateConsultationAction;
 use App\Domain\Clinical\DTOs\ConsultationDTO;
+use App\Domain\Clinical\Services\ClinicalAiAccess;
 use App\Http\Requests\Clinical\ConsultationStoreRequest;
 use App\Http\Requests\Clinical\ConsultationUpdateRequest;
 use App\Http\Requests\Clinical\DestroyConsultationRequest;
@@ -26,9 +27,15 @@ class PatientConsultationController extends ClinicalBaseController
         $orgId = $this->currentOrganizationId();
         abort_unless((int) $patient->organization_id === $orgId, 404);
 
+        // La lista mandaba todas las consultas del paciente con su contenido completo, también a un médico invitado
+        // sin view_all_consultations. Misma regla que el expediente, el Residente y el MCP: sin ese permiso, solo las
+        // consultas que él escribió.
+        $ownerId = app(ClinicalAiAccess::class)->consultationOwnerFilter($patient, auth()->user());
+
         $consultations = Consultation::query()
             ->where('organization_id', $orgId)
             ->where('patient_id', $patient->id)
+            ->when($ownerId !== null, fn ($q) => $q->where('created_by_user_id', $ownerId))
             ->with(['doctor:id,first_name,paternal_last_name,maternal_last_name'])
             ->orderByDesc('consulted_at')
             ->get();
