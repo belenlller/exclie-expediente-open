@@ -3,7 +3,7 @@
 Exclie es un expediente clínico electrónico para consultorios, clínicas y hospitales de México y Latinoamérica:
 pacientes, consultas, recetas, órdenes, agenda, portal del paciente, imágenes DICOM, bioseñales, nutrición y
 funciones de inteligencia artificial de apoyo. Está hecho con Laravel, Vue 3, Inertia y Vuetify; la interfaz está en
-español de México, con traducciones parciales al inglés, francés y japonés.
+español de México, con la mayor parte de sus pantallas también en japonés y traducciones parciales al inglés y francés.
 
 > **Aviso clínico.** Exclie es una herramienta de apoyo para el registro clínico. No sustituye el juicio del personal
 > de salud. Los textos legales que trae (aviso de privacidad, condiciones del servicio) son de ejemplo: cada
@@ -43,6 +43,26 @@ Un solo nombre para cada cosa, en todas las pantallas y en la documentación.
   bitácora de solo agregar con cadena de huellas, registro de lecturas del expediente, cabeceras de seguridad y
   política de contenido (CSP), y exportación de Consulta Externa (GIIS-B015).
 - **Asistentes de IA de apoyo** (ver abajo), servidores MCP para clientes de IA autorizados y un monedero de créditos.
+
+## Edición de Japón (en desarrollo)
+
+- **Interfaz en japonés:** cada usuario elige su idioma en «Idioma y región». La llave de cada traducción es la frase en
+  español; lo que falta se ve en español. Los diccionarios están en `resources/js/i18n/interfaz/diccionarios/` y la guía
+  para completarlos en `tools/i18n/MECANISMO.md`. Los mensajes de validación, de acceso y de contraseñas salen también en
+  japonés e inglés (`lang/`). Los textos en japonés son traducción con IA, en mejora continua.
+- **Soluciones de ejemplo:** siete páginas públicas en japonés, inglés y español, con datos ficticios y sin guardar nada:
+  identidad del paciente entre hospitales; captura única y fin de mes; mudanza de un servidor de imágenes; avisos
+  filtrados por reglas; IA con menos espera; dos pantallas de captura para comparar errores (medidas por un programa,
+  todavía no con personas); y cinco empresas ficticias que se pasan datos sin un servidor en medio (un formato propio del
+  ejemplo, probado en una sola computadora). Varias enseñan corridas grabadas; en ellas, lo que elige el visitante se
+  recalcula o se busca en la grabación. Se encienden con `DEMO_SITIO_JAPON=true` y se abren en `/demo-soluciones`;
+  apagadas, responden 404. Las piezas independientes están en
+  [exclie-japan-open](https://github.com/belenlller/exclie-japan-open).
+- **Lo que este repositorio todavía no trae:** seguro médico japonés, receta electrónica japonesa, documentos impresos en
+  japonés y pacientes de ejemplo de Japón. Los mensajes que el servidor escribe en español (avisos de «guardado» y
+  algunos rechazos) siguen en español, y las fechas de las pantallas conservan el formato de México.
+
+Esta edición no ha obtenido aprobación ni certificación en Japón y no está destinada a la atención de pacientes allá.
 
 ## Requisitos
 
@@ -183,7 +203,14 @@ Exclie is an electronic health record for practices, clinics and hospitals in Me
 Laravel, Vue 3, Inertia and Vuetify. It covers patients, SOAP consultations with specialty notes, prescriptions
 (including controlled substances and Mexican e-signature), orders, scheduling, a patient portal with privacy rights
 and full-record export, DICOM imaging, biosignals, nutrition and optional AI assistants. The user interface is in
-Mexican Spanish.
+Mexican Spanish, with most screens also available in Japanese.
+
+**Japan edition (in development).** Most of the interface is available in Japanese (AI translation, continuously
+improved), along with seven public example pages with fictitious data (`DEMO_SITIO_JAPON=true`, then
+`/demo-soluciones/en`). The standalone pieces are in
+[exclie-japan-open](https://github.com/belenlller/exclie-japan-open). Japanese insurance, e-prescriptions and printed
+forms are not included yet. It has not obtained any approval or certification in Japan and is not intended for patient
+care there.
 
 **Clinical notice.** Exclie is a support tool. Its sample privacy notice and terms must be replaced by each
 installation's own, reviewed by its lawyers. The optional AI features produce drafts that clinicians review and sign;

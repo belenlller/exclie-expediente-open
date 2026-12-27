@@ -19,8 +19,8 @@ use Tests\TestCase;
  * La lista no está aquí en claro: son huellas (Tests\Support\ClientTraces). Para agregar un término,
  * `php tools/rastros/huella.php completo "Nombre"` y pegar la huella en ClientTraces.
  *
- * Única excepción: las líneas de aviso de derechos de autor («Copyright (C) 2026 Titular»), que
- * nombran al titular a propósito. Fuera de esas líneas su nombre sigue prohibido.
+ * Dos excepciones, a propósito: las líneas de aviso de derechos de autor («Copyright (C) 2026 Titular»), que nombran al
+ * titular, y el enlace del README al repositorio de las piezas de Japón, que lleva su cuenta. Fuera de ahí sigue prohibido.
  */
 class NoClientTracesTest extends TestCase
 {
@@ -33,6 +33,9 @@ class NoClientTracesTest extends TestCase
 
     /** Línea de aviso de derechos de autor: se vacía antes de buscar (conserva la numeración). */
     private const AVISO_DE_DERECHOS = '/^Copyright \(C\) \d{4}(?:-\d{4})? [^\n]*$/m';
+
+    /** Enlace del README al repositorio hermano (solo esa dirección y solo en ese archivo). */
+    private const ENLACE_DEL_README = '#https://github\.com/[a-z0-9-]+/exclie-japan-open(?=[)\s])#';
 
     /** Binarios: solo se revisa su nombre. */
     private const BINARIOS = ['png', 'jpg', 'jpeg', 'gif', 'ico', 'webp', 'ttf', 'otf', 'woff', 'woff2', 'wasm', 'sqlite', 'zip', 'pdf', 'xlsx'];
@@ -50,6 +53,9 @@ class NoClientTracesTest extends TestCase
                 continue;
             }
             $contenido = (string) preg_replace(self::AVISO_DE_DERECHOS, '', (string) file_get_contents($ruta));
+            if ($relativo === 'README.md') {
+                $contenido = (string) preg_replace(self::ENLACE_DEL_README, '', $contenido);
+            }
             foreach (ClientTraces::find($contenido) as $h) {
                 $hallazgos[] = "{$relativo}, {$h}";
             }
