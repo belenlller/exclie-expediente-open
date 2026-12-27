@@ -86,6 +86,11 @@ class AppServiceProvider extends ServiceProvider
         // porque corre después del boot.
         \Carbon\Carbon::setLocale('es');
 
+        // Cada mensaje de validación, completo en un solo idioma (en español es el validador de Laravel tal cual).
+        $this->callAfterResolving('validator', fn (\Illuminate\Validation\Factory $fabrica) => $fabrica->resolver(
+            fn ($traductor, array $datos, array $reglas, array $mensajes, array $nombres) => new \App\Support\ValidadorEnUnIdioma($traductor, $datos, $reglas, $mensajes, $nombres),
+        ));
+
         // Fuera de producción, asignar un atributo que no está en $fillable LANZA en vez de
         // descartarse en silencio. Así cazamos en la suite los update() que responden éxito
         // sin guardar nada (familia H-012/H-013/H-014/H-015). En PROD no se lanza (no tumbar

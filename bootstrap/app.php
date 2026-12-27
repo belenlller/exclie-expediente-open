@@ -21,6 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web(
             append: [
+                // Idioma del servidor según «Idioma y región» del usuario; solo cambia algo para en y ja.
+                \App\Http\Middleware\ApplyUserLocale::class,
                 \App\Http\Middleware\HandleInertiaRequests::class,
                 \App\Http\Middleware\EnsureOnboardingIsComplete::class,
                 \App\Http\Middleware\EnsureUserIsActive::class,
