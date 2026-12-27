@@ -109,7 +109,7 @@ return [
     ],
     'capacidad' => [
         'titulo' => 'Which disk to buy, and how many nights will it take?',
-        'ayuda' => 'It uses the speed measured on this machine (:imagen s per image and :mb s per MB, with no network in between) and these assumptions: :anos years, :copias copies, :libre % free.',
+        'ayuda' => 'It uses the speed measured on this machine (:imagen s per image and :mb s per MB, with no network in between) and these assumptions: :historia years of images so far, :crecimiento% yearly growth, :anos years ahead, :copias copies, :libre % free.',
         'imagenes' => 'Images',
         'kb' => 'KB per image',
         'boton' => 'Calculate',

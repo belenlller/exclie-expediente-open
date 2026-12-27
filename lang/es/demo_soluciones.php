@@ -18,7 +18,7 @@ return [
         ],
         'cobros' => [
             'problema' => 'Cuando el mismo estudio se captura varias veces para cobrarlo, los errores pueden pasar sin verse hasta fin de mes.',
-            'resultado' => 'Se captura una vez. Un mes inventado de :n estudios cerró con lo hecho, lo cargado y lo facturado iguales.',
+            'resultado' => 'Se captura una vez. El cierre de un mes inventado de :n estudios comparó lo hecho, lo cargado y lo facturado, sin diferencias.',
         ],
         'mudanza' => [
             'problema' => 'Si se corta el paso a un sistema nuevo, puede haber estudios dobles o perdidos sin que nadie lo note.',

@@ -109,7 +109,7 @@ return [
     ],
     'capacidad' => [
         'titulo' => '¿Qué disco comprar y cuántas noches tarda?',
-        'ayuda' => 'Usa la velocidad medida en este equipo (:imagen s por imagen y :mb s por MB, sin red de por medio) y estos supuestos: :anos años, :copias copias, :libre % libre.',
+        'ayuda' => 'Usa la velocidad medida en este equipo (:imagen s por imagen y :mb s por MB, sin red de por medio) y estos supuestos: :historia años de imágenes acumuladas, :crecimiento % de crecimiento anual, :anos años por delante, :copias copias, :libre % libre.',
         'imagenes' => 'Imágenes',
         'kb' => 'KB por imagen',
         'boton' => 'Calcular',

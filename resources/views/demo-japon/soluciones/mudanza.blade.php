@@ -24,7 +24,7 @@
 @endphp
 @push('estilos')
 <style>
-    :root { --antes: #0b6b57; --despues: #3f7fd6; --roto: #c8452b; --ambar: #8a5a00; --ambar-fondo: #fff4dc; }
+    :root { --antes: #0b6b57; --despues: #2f6bc4; --roto: #c8452b; --ambar: #8a5a00; --ambar-fondo: #fff4dc; }
     @media (prefers-color-scheme: dark) { :root { --antes: #4fc3a1; --despues: #7fb0f5; --roto: #ff8a70; --ambar: #f2c56b; --ambar-fondo: #35290f; } }
     h2 .num-paso { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--acento); color: var(--hoja); font-size: .9rem; margin-right: 8px; }
     section[id] { scroll-margin-top: 12px; }
@@ -189,7 +189,7 @@
             <div><b>{{ $gb($datos['capacidad']['comprar_gb']) }}</b>{{ $t('capacidad.comprar') }}</div>
             <div><b>{{ $n($datos['capacidad']['noches']) }}</b>{{ $t('capacidad.noches', ['horas' => $sup['hours_per_night']]) }}</div>
         </div>
-        <p class="suave">{{ $t('capacidad.ayuda', ['imagen' => $n($g['capacity']['speed']['seconds_per_image'], 3), 'mb' => $n($g['capacity']['speed']['seconds_per_mb'], 3), 'anos' => $sup['years'], 'copias' => $sup['copies'], 'libre' => round($sup['free_share'] * 100)]) }}</p>
+        <p class="suave">{{ $t('capacidad.ayuda', ['imagen' => $n($g['capacity']['speed']['seconds_per_image'], 3), 'mb' => $n($g['capacity']['speed']['seconds_per_mb'], 3), 'historia' => $sup['years_of_history'], 'crecimiento' => round($sup['yearly_growth'] * 100), 'anos' => $sup['years'], 'copias' => $sup['copies'], 'libre' => round($sup['free_share'] * 100)]) }}</p>
     </section>
 
     <section>

@@ -14,7 +14,7 @@ use App\Domain\Demo\Soluciones\SolucionDeMuestra;
 final class SolucionAvisos implements SolucionDeMuestra
 {
     /** El aviso que se abre solo: nadie contesta y sube a otra persona. */
-    public const DE_EJEMPLO = 'A03';
+    public const DE_EJEMPLO = 'A04';
 
     /** @var array<string, mixed>|null */
     private ?array $guardia = null;
@@ -44,13 +44,30 @@ final class SolucionAvisos implements SolucionDeMuestra
 
         return [
             'sin_filtro' => isset($entrada['sin_filtro']),
-            'camas' => $g['beds'], 'minutos' => $g['minutes'], 'cambios' => $g['crossings'], 'avisos' => $avisos,
+            'camas' => $g['beds'], 'minutos' => $g['minutes'], 'cambios' => $g['crossings'], 'avisos' => $avisos, 'seguidos' => $this->seguidos($g['alerts']),
             'elegido' => $elegido + ['pasos' => $this->pasos($elegido), 'texto' => $elegido['text'][$idioma] ?? $elegido['text']['en']],
             'recibidos' => $g['totals']['received'], 'sonarian' => count($g['crossings']), 'enviados' => count($avisos),
             'criticas' => $g['totals']['critical_readings'], 'criticas_sin_aviso' => $g['totals']['critical_without_alert'],
             'porque' => $porque, 'caidas' => $g['outages'], 'enlaces' => $g['links'], 'reglas' => $g['rules'],
             'latencia' => $this->leer('latency'),
         ];
+    }
+
+    /**
+     * Cuántos avisos de la misma cama salieron justo antes (menos de 15 minutos entre uno y otro): sus marcas no caben en su minuto.
+     *
+     * @return array<string, int>
+     */
+    private function seguidos(array $avisos): array
+    {
+        $seguidos = $anterior = [];
+        foreach ($avisos as $a) {
+            $previo = $anterior[$a['bed']] ?? null;
+            $seguidos[$a['id']] = $previo !== null && $a['min'] - $previo['min'] < 15 ? $seguidos[$previo['id']] + 1 : 0;
+            $anterior[$a['bed']] = $a;
+        }
+
+        return $seguidos;
     }
 
     /** Minuto de la guardia (empieza a las 22:00) como hora de pared. */

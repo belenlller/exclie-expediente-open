@@ -30,7 +30,7 @@ return [
         ],
         'hallazgo' => 'Al medir apareció algo que no esperábamos: con esta configuración, si la IA todavía tiene a la mano la herramienta de búsqueda, el texto llega todo junto al final. Por eso la segunda barra escribe la respuesta en una petición aparte.',
         'costo' => 'Costo por respuesta', 'dolares' => ':n USD',
-        'hallazgo_costo' => 'Con documentos tan cortos, mandarlos junto con la pregunta fue igual de rápido que tenerlos preparados (:sin s y :con s hasta la primera palabra, medido en japonés). Los segundos se ahorran por no tener que buscar; prepararlos bajó el costo de :costo_sin a :costo_con USD por respuesta, más unos 0.02 USD cada vez que se leen.',
+        'hallazgo_costo' => 'Con documentos tan cortos, mandarlos junto con la pregunta fue igual de rápido que tenerlos preparados (:sin s y :con s hasta la primera palabra, medido en japonés). Los segundos se ahorran por no tener que buscar; prepararlos bajó el costo de :costo_sin a :costo_con USD por respuesta, más unos 0.02 USD cada vez que se leen. La pregunta en inglés se reescribió después de ver resultados. Con la primera redacción, la versión preparada acertó 1 de 10.',
         'frecuente' => 'Una persona aprobó esta respuesta. Se contesta sin IA y solo si la pregunta coincide; si el documento cambia, deja de usarse.',
         'sin_ia' => 'sin IA',
         'dos' => 'Dos conversaciones separadas usan los mismos documentos ya leídos. Cada respuesta debe traer su folio y nada de la otra.',

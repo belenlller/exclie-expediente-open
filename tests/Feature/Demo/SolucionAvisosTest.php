@@ -45,8 +45,37 @@ final class SolucionAvisosTest extends TestCase
             }
         }
         $this->get(self::RUTA)->assertSee('Nadie contestó. Sube a jefa de turno.');
-        $this->get(self::RUTA.'?aviso=A08')->assertSee('La mensajería no responde.')->assertSee('Al teléfono no llegó')->assertSee('A los 45 s.');
-        $this->get(self::RUTA.'?aviso=A07')->assertSee('la IA no contestó a tiempo');
+        $this->get(self::RUTA.'?aviso=A11')->assertSee('La mensajería no responde.')->assertSee('Al teléfono no llegó')->assertSee('A los 45 s.');
+        $this->get(self::RUTA.'?aviso=A09')->assertSee('la IA no contestó a tiempo');
+    }
+
+    public function test_la_pagina_explica_cuando_avisa_con_los_valores_de_las_reglas_grabadas(): void
+    {
+        $this->encenderSitioDemo();
+        $r = app(SolucionAvisos::class)->datos([], 'es')['reglas'];
+        $this->assertSame([120, 3, 600, 300], [$r['sustained_seconds'], $r['repeats']['times'], $r['repeats']['within_seconds'], $r['sensor_off_seconds']]);
+        foreach (['es' => 'tras 2 minutos fuera de rango o 3 salidas en 10 minutos. Un sensor suelto avisa a los 5 minutos.', 'en' => 'after 2 minutes out of range, or 3 times in 10 minutes. A loose sensor alerts after 5 minutes.',
+            'ja' => '範囲外が2分間続くか、10分間に3回繰り返した場合に通知します。センサー外れは5分後に通知します。'] as $idioma => $texto) {
+            $this->get("/demo-soluciones/avisos/{$idioma}")->assertOk()->assertSee($texto);
+        }
+    }
+
+    public function test_dos_avisos_seguidos_de_una_cama_no_quedan_encimados(): void
+    {
+        $this->encenderSitioDemo();
+        $seguidos = app(SolucionAvisos::class)->datos([], 'es')['seguidos'];
+        $this->assertSame(['A02', 'A08', 'A10'], array_keys(array_filter($seguidos)));
+        $html = (string) $this->get(self::RUTA)->assertOk()->getContent();
+        $this->assertSame([8, 3], [substr_count($html, 'margin-left: -15px'), substr_count($html, 'margin-left: 13px')]);
+    }
+
+    /** Contestar por un signo no calla a los demás de la cama: cada cambio sostenido de la noche tiene su propio aviso. */
+    public function test_ningun_cambio_de_otro_signo_quedo_tapado_por_un_aviso_ya_atendido(): void
+    {
+        $d = app(SolucionAvisos::class)->datos([], 'es');
+        $tapados = array_filter($d['cambios'], fn (array $c): bool => $c['fate'] === 'covered' && $d['avisos'][$c['alert']]['p'] !== $c['p'] && $d['avisos'][$c['alert']]['ack'] !== null);
+        $this->assertSame([], $tapados);
+        $this->assertSame([['04', 'rr'], ['02', 'rr'], ['08', 'rr']], array_values(array_map(fn (array $a): array => [$a['bed'], $a['p']], array_filter($d['avisos'], fn (array $a): bool => $a['p'] === 'rr' && $a['level'] === 'warning'))));
     }
 
     public function test_lo_que_no_es_valido_no_se_usa_ni_se_repite(): void

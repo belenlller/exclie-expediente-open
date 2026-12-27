@@ -10,6 +10,7 @@
     $quienes = fn (array $roles): string => implode($idioma === 'ja' ? '、' : ', ', array_map(fn ($r) => $t('persona.'.$r), $roles));
     $cifras = ['recibidos', 'sonarian', 'enviados'];
     $tope = max(array_merge([1], $datos['porque']));
+    $r = $datos['reglas'];
 @endphp
 @push('estilos')
 <style>
@@ -74,7 +75,8 @@
                             @if (! $sin)
                                 @foreach ($datos['avisos'] as $a)
                                     @continue($a['bed'] !== $cama)
-                                    <a class="marca {{ $a['level'] }}" href="{{ $ruta(['aviso' => $a['id']]) }}#aviso" style="left: {{ $x($a['min']) }}%" title="{{ A::hora($a['min']) }} {{ $t('nivel.'.$a['level']) }}" aria-label="{{ $t('linea.cama', ['cama' => $cama]) }}, {{ A::hora($a['min']) }}, {{ $t('nivel.'.$a['level']) }}" @if ($a['id'] === $e['id']) aria-current="true" @endif>{!! $figura[$a['level']] !!}</a>
+                                    {{-- Dos avisos seguidos de la misma cama se dibujan uno al lado del otro: encimados, uno no se podría tocar. --}}
+                                    <a class="marca {{ $a['level'] }}" href="{{ $ruta(['aviso' => $a['id']]) }}#aviso" style="left: {{ $x($a['min']) }}%; margin-left: {{ 28 * $datos['seguidos'][$a['id']] - 15 }}px" title="{{ A::hora($a['min']) }} {{ $t('nivel.'.$a['level']) }}" aria-label="{{ $t('linea.cama', ['cama' => $cama]) }}, {{ A::hora($a['min']) }}, {{ $t('nivel.'.$a['level']) }}" @if ($a['id'] === $e['id']) aria-current="true" @endif>{!! $figura[$a['level']] !!}</a>
                                 @endforeach
                             @endif
                         </div>
@@ -165,6 +167,7 @@
                 @endforeach
             </tbody>
         </table>
+        <p style="margin-top: 12px" data-prueba="cuando">{{ $t('reglas.cuando', ['sostenido' => $r['sustained_seconds'] / 60, 'veces' => $r['repeats']['times'], 'ventana' => $r['repeats']['within_seconds'] / 60, 'sensor' => $r['sensor_off_seconds'] / 60]) }}</p>
     </section>
 
     <section>

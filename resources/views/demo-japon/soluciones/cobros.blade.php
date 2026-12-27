@@ -138,11 +138,11 @@
         @endphp
         <div class="dos">
             <div class="caja"><h3>{{ $t('mes.corte') }}</h3><div class="barra" aria-hidden="true"><i class="de-hoy" style="flex: {{ $corte['saved_before_cut'] }}"></i><i class="resto" style="flex: {{ $corte['studies'] - $corte['saved_before_cut'] }}"></i></div><p>{{ $t('mes.corte_texto', ['guardados' => number_format($corte['saved_before_cut'])]) }}</p></div>
-            <div class="caja"><h3>{{ $t('mes.caja') }}</h3><p>{{ $t('mes.caja_texto', ['n' => $caja['charged_during'], 'm' => $caja['next_month']]) }}</p><p class="suave">{{ $t('mes.caja_espera', ['t' => $seg($caja['typical_ms'], 2), 'p' => $seg($caja['longest_ms'], 2), 's' => $seg($caja['alone_ms'], 2)]) }}</p></div>
+            <div class="caja"><h3>{{ $t('mes.caja') }}</h3><p>{{ $t('mes.caja_texto', ['n' => $caja['charged_during']]) }}</p><p class="suave">{{ $t('mes.caja_espera', ['t' => $seg($caja['typical_ms'], 2), 'p' => $seg($caja['longest_ms'], 2), 's' => $seg($caja['alone_ms'], 2)]) }}</p></div>
             <div class="caja"><h3>{{ $t('mes.tarifa') }}</h3><p>{{ $t('mes.tarifa_texto', ['n' => number_format($meses['new_prices']['studies'])]) }}</p></div>
             <div class="caja"><h3>{{ $t('mes.detenido') }}</h3><p>{{ $t('mes.detenido_texto') }}</p></div>
         </div>
-        <p class="suave">{{ $t('mes.medido', ['equipo' => __('demo_soluciones.equipo', [], $idioma), 'ram' => $en['memory_gb'], 'php' => $en['php'], 'sqlite' => $en['sqlite'], 'fecha' => $en['date'], 'corridas' => $mayor['runs']]) }}</p>
+        <p class="suave">{{ $t('mes.medido', ['equipo' => __('demo_soluciones.equipo', [], $idioma), 'ram' => $en['memory_gb'], 'php' => $en['php'], 'sqlite' => $en['sqlite'], 'fecha' => $en['date'], 'corridas' => $mayor['runs'], 'mensuales' => $corte['monthly_invoices']]) }}</p>
     </section>
     <p><a class="boton" href="{{ route('demo-japon.solucion', ['solucion' => 'conciliacion', 'idioma' => $idioma], false) }}">{{ $t('conciliar') }}</a></p>
     <section class="aviso" style="margin-top: 14px"><p>{{ $t('simulado') }}</p></section>

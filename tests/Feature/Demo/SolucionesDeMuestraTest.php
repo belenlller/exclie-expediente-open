@@ -64,21 +64,21 @@ final class SolucionesDeMuestraTest extends TestCase
     public function test_la_conciliacion_recalcula_con_lo_que_elige_el_visitante(): void
     {
         $this->encenderSitioDemo();
-        $this->get(self::CONCILIACION)->assertSee('Pagado ¥45,540 = cobrado ¥29,590 + no cobrado ¥15,950')->assertSee('No se encontraron diferencias.');
+        $this->get(self::CONCILIACION)->assertSee('Registrado ¥45,540 = recibido ¥29,590 + no recibido en caja ¥15,950')->assertSee('No se encontraron diferencias.');
         $this->get(self::CONCILIACION.'?alterado=1&importe_alterado=3000')->assertSee('No cuadra')->assertSee('Cobro N-06: las formas de pago no suman el total del cobro (diferencia -¥960).')
             ->assertSee('/demo-soluciones/conciliacion/ja?alterado=1&amp;importe_alterado=3000', false);
         $this->get(self::CONCILIACION.'?cierre=1')->assertSee('los totales cambiaron después del cierre (Caja, Banco (tarjeta y transferencia)).');
-        $this->get(self::CONCILIACION.'?tasa=0')->assertSee('Pagado ¥41,400');
-        $this->get(self::CONCILIACION.'?tasa=&parcial=')->assertOk()->assertSee('Pagado ¥45,540');
+        $this->get(self::CONCILIACION.'?tasa=0')->assertSee('Registrado ¥41,400');
+        $this->get(self::CONCILIACION.'?tasa=&parcial=')->assertOk()->assertSee('Registrado ¥45,540');
     }
 
     public function test_lo_que_no_es_valido_no_se_usa_ni_se_repite(): void
     {
         $this->encenderSitioDemo();
         foreach (['tasa=21', 'tasa=-1', 'tasa=1e1', 'tasa=5.5', 'tasa[]=5', 'pago_parcial=11001', 'importe_alterado=100000', 'alterado=si', 'cierre[]=1', 'alterado=1&tasa=%22%3E%3Cscript%3E'] as $q) {
-            $this->get(self::CONCILIACION.'?'.$q)->assertStatus(422)->assertSee('Algún valor estaba fuera de rango')->assertSee('Pagado ¥45,540')->assertDontSee('<script', false);
+            $this->get(self::CONCILIACION.'?'.$q)->assertStatus(422)->assertSee('Algún valor estaba fuera de rango')->assertSee('Registrado ¥45,540')->assertDontSee('<script', false);
         }
-        $this->get(self::CONCILIACION.'?otra=%3Cscript%3E&idioma=ja&solucion=avisos')->assertOk()->assertDontSee('script')->assertSee('Pagado ¥45,540');
+        $this->get(self::CONCILIACION.'?otra=%3Cscript%3E&idioma=ja&solucion=avisos')->assertOk()->assertDontSee('script')->assertSee('Registrado ¥45,540');
     }
 
     public function test_la_mudanza_se_corta_y_sigue_donde_diga_el_visitante(): void
@@ -114,6 +114,15 @@ final class SolucionesDeMuestraTest extends TestCase
         $url = '/demo-soluciones/cobros/es';
         $this->get($url)->assertOk()->assertSee('¥'.number_format(SolucionCobros::corrida()['months']['ten_times']['invoiced']))
             ->assertSeeInOrder(['Sin respuesta', 'Preguntó antes: ya existía', 'Facturas vigentes: 1'])->assertSee('¥2,750')->assertSee('¥8,251');
+        // La página dice qué se cargó antes en el servicio simulado; no presenta el cierre como comprobación ajena.
+        foreach (['es' => ['El cierre emite las 7 mensuales.', '26 cobros durante el cierre. Los guardados después'], 'en' => ['The close itself issues the 7 monthly ones.', '26 charges during the close. Those saved after'],
+            'ja' => ['締め処理で発行するのは月次請求書7通です。', '締め処理中に、26件の会計を処理しました。']] as $idioma => $textos) {
+            $this->get("/demo-soluciones/cobros/{$idioma}")->assertSee($textos[0])->assertSee($textos[1]);
+        }
+        // Y la mudanza, con qué supuestos calcula el espacio.
+        foreach (['es' => '9 años de imágenes acumuladas, 10 % de crecimiento anual, 5 años por delante', 'en' => '9 years of images so far, 10% yearly growth, 5 years ahead', 'ja' => '過去9年分の画像、年10%の増加、期間5年'] as $idioma => $texto) {
+            $this->get("/demo-soluciones/mudanza/{$idioma}")->assertSee($texto);
+        }
         $this->get($url.'?cliente=tender&momento=at_visit&paga=patient')->assertSee('data-prueba="detenido"', false)->assertDontSee('data-prueba="reparto"', false);
         $this->get($url.'?cliente=tender&momento=monthly&paga=client&importe=500')->assertSeeInOrder(['data-prueba="reparto"', '¥0', '¥500'], false);
         foreach (['cliente=otro', 'momento[]=monthly', 'paga=%3Cscript%3E', 'importe=0', 'importe=10000000', 'importe=1.5'] as $q) {
@@ -168,7 +177,7 @@ final class SolucionesDeMuestraTest extends TestCase
             }
         }
         // Las cifras son las de cada corrida grabada.
-        $this->get('/demo-soluciones/es')->assertSee('60 de 60 cargas')->assertSee('mes inventado de 50,000 estudios')->assertSee('44 posibles avisos quedaron en 8')->assertSee('De 14 errores puestos a propósito, una pantalla en blanco dejó pasar 11 y la nueva 4')
+        $this->get('/demo-soluciones/es')->assertSee('60 de 60 cargas')->assertSee('mes inventado de 50,000 estudios')->assertSee('44 posibles avisos quedaron en 11')->assertSee('De 14 errores puestos a propósito, una pantalla en blanco dejó pasar 11 y la nueva 4')
             ->assertSee('De 281 estudios inventados, 260 quedaron donde debían, 21 esperan a una persona y 0 acabaron');
     }
 

@@ -30,7 +30,7 @@ return [
         ],
         'hallazgo' => 'Measuring showed something we did not expect: in this setup, while the AI still has the search tool at hand, the text arrives all at once at the end. That is why the second bar writes the answer in a separate request.',
         'costo' => 'Cost per answer', 'dolares' => ':n USD',
-        'hallazgo_costo' => 'With documents this short, sending them along with the question was as fast as having them prepared (:sin s and :con s to the first word, measured in Japanese). The seconds are saved by not having to search; preparing them brought the cost down from :costo_sin to :costo_con USD per answer, plus about 0.02 USD each time they are read.',
+        'hallazgo_costo' => 'With documents this short, sending them along with the question was as fast as having them prepared (:sin s and :con s to the first word, measured in Japanese). The seconds are saved by not having to search; preparing them brought the cost down from :costo_sin to :costo_con USD per answer, plus about 0.02 USD each time they are read. The English question was reworded after seeing results. With the first wording, the prepared version was right 1 time in 10.',
         'frecuente' => 'A person approved this answer. It is given without AI and only when the question matches; if the document changes, it is no longer used.',
         'sin_ia' => 'no AI',
         'dos' => 'Two separate conversations use the same documents, already read. Each answer must carry its own reference and nothing from the other one.',

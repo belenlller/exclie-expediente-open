@@ -43,7 +43,7 @@ return [
     ],
     'fallas' => [
         'titulo' => 'Cuando algo sale mal',
-        'cortes' => 'Apagones al azar', 'cortes_texto' => 'Cortamos los programas :n veces, en :rondas rondas, mientras se enviaban mensajes. De :total entregas esperadas: :perdidos perdidas y :repetidos repetidas.',
+        'cortes' => 'Cortes al azar', 'cortes_texto' => 'Cortamos los programas :n veces, en :rondas rondas, mientras se enviaban mensajes. De :total entregas esperadas: :perdidos perdidas y :repetidos repetidas.',
         'congelada' => 'Una que no contesta', 'congelada_texto' => 'La :x se congeló sin apagarse. Hubo :n entregas entre las demás, que guardaron :w para la :x. Al volver, los recibió: :perdidos perdidos y :repetidos repetidos.',
         'invalido' => 'Un mensaje con error', 'invalido_texto' => 'El mensaje :numero de la :x traía la fecha 30 de febrero. Se apartó con su motivo. Lo demás que envió ese día sí llegó: :n entregas.',
         'version' => 'Versiones distintas', 'version_texto' => 'Las versiones 1.0 y 1.1 trabajan juntas: la :x no conoce el dato nuevo, lo deja fuera y lo anota. Un mensaje de la versión 2.0 se aparta, y el motivo dice en qué versión viene y cuál lee quien lo recibe. El siguiente mensaje entró.',

@@ -19,13 +19,13 @@
   "repeated": 119,
   "readings": 34560,
   "without_filter": 44,
-  "alerts": 8,
-  "messages_sent": 11,
+  "alerts": 11,
+  "messages_sent": 14,
   "critical_readings": 30,
   "critical_without_alert": 0,
   "fates": {
-   "alert": 8,
-   "covered": 3,
+   "alert": 11,
+   "covered": 0,
    "brief": 23,
    "sensor": 10
   }
@@ -102,8 +102,8 @@
    "bed": "04",
    "p": "rr",
    "min": 118,
-   "fate": "covered",
-   "alert": "A01"
+   "fate": "alert",
+   "alert": "A02"
   },
   {
    "bed": "04",
@@ -128,7 +128,7 @@
    "p": "spo2",
    "min": 170,
    "fate": "alert",
-   "alert": "A02"
+   "alert": "A03"
   },
   {
    "bed": "05",
@@ -159,7 +159,7 @@
    "p": "hr",
    "min": 232,
    "fate": "alert",
-   "alert": "A03"
+   "alert": "A04"
   },
   {
    "bed": "06",
@@ -190,21 +190,21 @@
    "p": "spo2",
    "min": 301,
    "fate": "alert",
-   "alert": "A04"
+   "alert": "A05"
   },
   {
    "bed": "07",
    "p": "hr",
    "min": 302,
    "fate": "alert",
-   "alert": "A05"
+   "alert": "A06"
   },
   {
    "bed": "02",
    "p": "spo2",
    "min": 304.67,
    "fate": "alert",
-   "alert": "A06"
+   "alert": "A07"
   },
   {
    "bed": "05",
@@ -216,8 +216,8 @@
    "bed": "02",
    "p": "rr",
    "min": 306.67,
-   "fate": "covered",
-   "alert": "A06"
+   "fate": "alert",
+   "alert": "A08"
   },
   {
    "bed": "07",
@@ -230,14 +230,14 @@
    "p": "spo2",
    "min": 329,
    "fate": "alert",
-   "alert": "A07"
+   "alert": "A09"
   },
   {
    "bed": "08",
    "p": "rr",
    "min": 330.67,
-   "fate": "covered",
-   "alert": "A07"
+   "fate": "alert",
+   "alert": "A10"
   },
   {
    "bed": "02",
@@ -268,7 +268,7 @@
    "p": "rr",
    "min": 402,
    "fate": "alert",
-   "alert": "A08"
+   "alert": "A11"
   },
   {
    "bed": "06",
@@ -338,6 +338,34 @@
   },
   {
    "id": "A02",
+   "bed": "04",
+   "level": "warning",
+   "why": "sustained",
+   "p": "rr",
+   "v": 26,
+   "min": 120,
+   "calls": [
+    {
+     "to": "nurse",
+     "result": "sent",
+     "min": 120,
+     "step": 0
+    }
+   ],
+   "text": {
+    "ja": "呼吸数 26：2分間、範囲外が続いています。直近10分の変化：呼吸数 19→26、心拍数 88→107、SpO₂ 95→89。",
+    "en": "Breathing rate 26: out of range for 2 min. Last 10 min: breathing rate 19→26, heart rate 88→107, SpO₂ 95→89.",
+    "es": "Frecuencia respiratoria 26: fuera de rango desde hace 2 min. Últimos 10 min: frecuencia respiratoria 19→26, frecuencia cardiaca 88→107, SpO₂ 95→89."
+   },
+   "by": "ai",
+   "writer_problem": null,
+   "ack": {
+    "by": "nurse",
+    "min": 121.17
+   }
+  },
+  {
+   "id": "A03",
    "bed": "07",
    "level": "technical",
    "why": "sensor_off",
@@ -365,7 +393,7 @@
    }
   },
   {
-   "id": "A03",
+   "id": "A04",
    "bed": "06",
    "level": "critical",
    "why": "limit",
@@ -405,7 +433,7 @@
    }
   },
   {
-   "id": "A04",
+   "id": "A05",
    "bed": "05",
    "level": "critical",
    "why": "limit",
@@ -439,7 +467,7 @@
    }
   },
   {
-   "id": "A05",
+   "id": "A06",
    "bed": "07",
    "level": "critical",
    "why": "monitor_alarm",
@@ -473,7 +501,7 @@
    }
   },
   {
-   "id": "A06",
+   "id": "A07",
    "bed": "02",
    "level": "warning",
    "why": "sustained",
@@ -501,7 +529,35 @@
    }
   },
   {
-   "id": "A07",
+   "id": "A08",
+   "bed": "02",
+   "level": "warning",
+   "why": "sustained",
+   "p": "rr",
+   "v": 26,
+   "min": 308.67,
+   "calls": [
+    {
+     "to": "nurse",
+     "result": "sent",
+     "min": 308.67,
+     "step": 0
+    }
+   ],
+   "text": {
+    "ja": "呼吸数 26：2分間、範囲外が続いています。直近10分の変化：呼吸数 17→26、心拍数 79→107、SpO₂ 96→88。",
+    "en": "Breathing rate 26: out of range for 2 min. Last 10 min: breathing rate 17→26, heart rate 79→107, SpO₂ 96→88.",
+    "es": "Frecuencia respiratoria 26: fuera de rango desde hace 2 min. Últimos 10 min: frecuencia respiratoria 17→26, frecuencia cardiaca 79→107, SpO₂ 96→88."
+   },
+   "by": "ai",
+   "writer_problem": null,
+   "ack": {
+    "by": "nurse",
+    "min": 309.83
+   }
+  },
+  {
+   "id": "A09",
    "bed": "08",
    "level": "warning",
    "why": "sustained",
@@ -529,7 +585,35 @@
    }
   },
   {
-   "id": "A08",
+   "id": "A10",
+   "bed": "08",
+   "level": "warning",
+   "why": "sustained",
+   "p": "rr",
+   "v": 27,
+   "min": 332.67,
+   "calls": [
+    {
+     "to": "nurse",
+     "result": "sent",
+     "min": 332.8,
+     "step": 0
+    }
+   ],
+   "text": {
+    "ja": "呼吸数 27：2分間、範囲外が続いています。",
+    "en": "Breathing rate 27: out of range for 2 min.",
+    "es": "Frecuencia respiratoria 27: fuera de rango desde hace 2 min."
+   },
+   "by": "rule",
+   "writer_problem": "timeout",
+   "ack": {
+    "by": "nurse",
+    "min": 333.97
+   }
+  },
+  {
+   "id": "A11",
    "bed": "03",
    "level": "critical",
    "why": "limit",

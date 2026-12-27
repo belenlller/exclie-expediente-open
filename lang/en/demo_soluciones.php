@@ -7,7 +7,7 @@ return [
     'intro' => 'These pages take problems that healthcare teams have described publicly and show a working example for each one. Choose a topic.',
     'inicio' => 'Overview',
     'abrir' => 'Open',
-    'ficticio' => 'Every patient, payer, amount, percentage and number shown here is fictitious.',
+    'ficticio' => 'Every patient, payer, amount, percentage and record or invoice number shown here is fictitious.',
     'uso' => 'What you enter is used only for the calculation. Do not enter information about real people.',
     'invalida' => 'Some values were out of range, so the example values are shown.',
     // Tarjetas del índice (TarjetasDelIndice): el problema y su resultado. Las cifras las pone el código, desde cada corrida grabada.
@@ -18,7 +18,7 @@ return [
         ],
         'cobros' => [
             'problema' => 'When the same exam is typed several times before it is billed, mistakes may go unnoticed until month end.',
-            'resultado' => 'It is typed once. An invented month of :n exams closed with work done, charged and invoiced all equal.',
+            'resultado' => 'It is typed once. The close of an invented month of :n exams compared work done, charges and invoices, and found no difference.',
         ],
         'mudanza' => [
             'problema' => 'If the move to a new system is cut short, exams can be doubled or lost without anyone noticing.',

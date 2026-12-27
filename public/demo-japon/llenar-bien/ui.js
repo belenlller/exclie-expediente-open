@@ -37,7 +37,7 @@ if (root) {
 
   // The site has a notice fixed at the top, and its height depends on the language and the width: it is measured, so it covers nothing.
   const notice = document.getElementById('franja-demo');
-  const measureNotice = () => document.documentElement.style.setProperty('--franja', `${notice.offsetHeight}px`);
+  const measureNotice = () => document.documentElement.style.setProperty('--franja', `${['sticky', 'fixed'].includes(getComputedStyle(notice).position) ? notice.offsetHeight : 0}px`);
   if (notice) { measureNotice(); new ResizeObserver(measureNotice).observe(notice); }
 
   function show(...content) { stage.replaceChildren(...present(content)); }

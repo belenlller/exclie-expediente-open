@@ -129,140 +129,6 @@
      "strange": 0
     }
    },
-   "a": {
-    "off": {
-     "links": [
-      {
-       "from": "a",
-       "to": "b",
-       "delivered": 3,
-       "waiting": 0
-      },
-      {
-       "from": "a",
-       "to": "c",
-       "delivered": 3,
-       "waiting": 0
-      },
-      {
-       "from": "a",
-       "to": "d",
-       "delivered": 3,
-       "waiting": 0
-      },
-      {
-       "from": "b",
-       "to": "a",
-       "delivered": 2,
-       "waiting": 1
-      },
-      {
-       "from": "c",
-       "to": "d",
-       "delivered": 4,
-       "waiting": 0
-      },
-      {
-       "from": "d",
-       "to": "b",
-       "delivered": 4,
-       "waiting": 0
-      }
-     ],
-     "companies": {
-      "a": {
-       "on": false,
-       "read": 2,
-       "own_waiting": 2
-      },
-      "b": {
-       "on": true,
-       "read": 7,
-       "own_waiting": 0
-      },
-      "c": {
-       "on": true,
-       "read": 3,
-       "own_waiting": 0
-      },
-      "d": {
-       "on": true,
-       "read": 7,
-       "own_waiting": 0
-      }
-     },
-     "others_delivered": 4
-    },
-    "back": {
-     "links": [
-      {
-       "from": "a",
-       "to": "b",
-       "delivered": 5,
-       "waiting": 0
-      },
-      {
-       "from": "a",
-       "to": "c",
-       "delivered": 5,
-       "waiting": 0
-      },
-      {
-       "from": "a",
-       "to": "d",
-       "delivered": 5,
-       "waiting": 0
-      },
-      {
-       "from": "b",
-       "to": "a",
-       "delivered": 3,
-       "waiting": 0
-      },
-      {
-       "from": "c",
-       "to": "d",
-       "delivered": 4,
-       "waiting": 0
-      },
-      {
-       "from": "d",
-       "to": "b",
-       "delivered": 4,
-       "waiting": 0
-      }
-     ],
-     "companies": {
-      "a": {
-       "on": true,
-       "read": 3,
-       "own_waiting": 0
-      },
-      "b": {
-       "on": true,
-       "read": 9,
-       "own_waiting": 0
-      },
-      "c": {
-       "on": true,
-       "read": 5,
-       "own_waiting": 0
-      },
-      "d": {
-       "on": true,
-       "read": 9,
-       "own_waiting": 0
-      }
-     },
-     "caught_up": 7,
-     "score": {
-      "expected": 26,
-      "lost": 0,
-      "repeated": 0,
-      "strange": 0
-     }
-    }
-   },
    "b": {
     "off": {
      "links": [
@@ -389,6 +255,140 @@
       }
      },
      "caught_up": 5,
+     "score": {
+      "expected": 26,
+      "lost": 0,
+      "repeated": 0,
+      "strange": 0
+     }
+    }
+   },
+   "a": {
+    "off": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 2,
+       "waiting": 1
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": false,
+       "read": 2,
+       "own_waiting": 2
+      },
+      "b": {
+       "on": true,
+       "read": 7,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 7,
+       "own_waiting": 0
+      }
+     },
+     "others_delivered": 4
+    },
+    "back": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      }
+     },
+     "caught_up": 7,
      "score": {
       "expected": 26,
       "lost": 0,
@@ -920,174 +920,6 @@
      }
     }
    },
-   "b": {
-    "off": {
-     "links": [
-      {
-       "from": "a",
-       "to": "b",
-       "delivered": 3,
-       "waiting": 2
-      },
-      {
-       "from": "a",
-       "to": "c",
-       "delivered": 5,
-       "waiting": 0
-      },
-      {
-       "from": "a",
-       "to": "d",
-       "delivered": 5,
-       "waiting": 0
-      },
-      {
-       "from": "a",
-       "to": "e",
-       "delivered": 5,
-       "waiting": 0
-      },
-      {
-       "from": "b",
-       "to": "a",
-       "delivered": 2,
-       "waiting": 0
-      },
-      {
-       "from": "c",
-       "to": "d",
-       "delivered": 4,
-       "waiting": 0
-      },
-      {
-       "from": "d",
-       "to": "b",
-       "delivered": 2,
-       "waiting": 2
-      },
-      {
-       "from": "e",
-       "to": "b",
-       "delivered": 1,
-       "waiting": 1
-      }
-     ],
-     "companies": {
-      "a": {
-       "on": true,
-       "read": 2,
-       "own_waiting": 0
-      },
-      "b": {
-       "on": false,
-       "read": 6,
-       "own_waiting": 1
-      },
-      "c": {
-       "on": true,
-       "read": 5,
-       "own_waiting": 0
-      },
-      "d": {
-       "on": true,
-       "read": 9,
-       "own_waiting": 0
-      },
-      "e": {
-       "on": true,
-       "read": 5,
-       "own_waiting": 0
-      }
-     },
-     "others_delivered": 8
-    },
-    "back": {
-     "links": [
-      {
-       "from": "a",
-       "to": "b",
-       "delivered": 5,
-       "waiting": 0
-      },
-      {
-       "from": "a",
-       "to": "c",
-       "delivered": 5,
-       "waiting": 0
-      },
-      {
-       "from": "a",
-       "to": "d",
-       "delivered": 5,
-       "waiting": 0
-      },
-      {
-       "from": "a",
-       "to": "e",
-       "delivered": 5,
-       "waiting": 0
-      },
-      {
-       "from": "b",
-       "to": "a",
-       "delivered": 3,
-       "waiting": 0
-      },
-      {
-       "from": "c",
-       "to": "d",
-       "delivered": 4,
-       "waiting": 0
-      },
-      {
-       "from": "d",
-       "to": "b",
-       "delivered": 4,
-       "waiting": 0
-      },
-      {
-       "from": "e",
-       "to": "b",
-       "delivered": 2,
-       "waiting": 0
-      }
-     ],
-     "companies": {
-      "a": {
-       "on": true,
-       "read": 3,
-       "own_waiting": 0
-      },
-      "b": {
-       "on": true,
-       "read": 11,
-       "own_waiting": 0
-      },
-      "c": {
-       "on": true,
-       "read": 5,
-       "own_waiting": 0
-      },
-      "d": {
-       "on": true,
-       "read": 9,
-       "own_waiting": 0
-      },
-      "e": {
-       "on": true,
-       "read": 5,
-       "own_waiting": 0
-      }
-     },
-     "caught_up": 6,
-     "score": {
-      "expected": 33,
-      "lost": 0,
-      "repeated": 0,
-      "strange": 0
-     }
-    }
-   },
    "c": {
     "off": {
      "links": [
@@ -1248,6 +1080,174 @@
       }
      },
      "caught_up": 4,
+     "score": {
+      "expected": 33,
+      "lost": 0,
+      "repeated": 0,
+      "strange": 0
+     }
+    }
+   },
+   "b": {
+    "off": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 3,
+       "waiting": 2
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "e",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 2,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 2
+      },
+      {
+       "from": "e",
+       "to": "b",
+       "delivered": 1,
+       "waiting": 1
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 2,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": false,
+       "read": 6,
+       "own_waiting": 1
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "e": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      }
+     },
+     "others_delivered": 8
+    },
+    "back": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "e",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "e",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 11,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "e": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      }
+     },
+     "caught_up": 6,
      "score": {
       "expected": 33,
       "lost": 0,
@@ -1596,7 +1596,7 @@
  },
  "same_patient": {
   "native": {
-   "a": "MSH|^~\\&|FRONT|A|||20270115090000||ADT^A04|A0001|P|2.5\rPID|1||0010427^^^A^MR||見本^太郎^^^^^L^I~ミホン^タロウ^^^^^L^P||19610412|M|||||090-0000-0001||ja",
+   "a": "MSH|^~\\&|FRONT|A|||20270115090000||ADT^A04|A0001|P|2.5||||||UNICODE UTF-8\rPID|1||0010427^^^A^MR||見本^太郎^^^^^L^I~ミホン^タロウ^^^^^L^P||19610412|M|||||090-0000-0001||ja",
    "b": "区分,伝票番号,患者番号,氏名,フリガナ,生年月日,性別,電話番号\r\n患者,company-a-A0001,0010427,見本　太郎,ミホン　タロウ,昭和36年4月12日,男,090-0000-0001",
    "c": "{\n  \"type\": \"person\",\n  \"ref\": \"company-a-A0001\",\n  \"person\": {\n    \"number\": \"0010427\",\n    \"name\": {\n      \"family\": \"見本\",\n      \"given\": \"太郎\"\n    },\n    \"born\": \"1961-04-12\",\n    \"sex\": \"m\"\n  }\n}",
    "d": "record,no,patient_id,family_name,given_name,family_kana,given_kana,birth\r\nPATIENT,company-a-A0001,0010427,見本,太郎,ミホン,タロウ,1961/04/12",
@@ -1789,6 +1789,6 @@
   "lost": 0,
   "repeated": 0,
   "strange": 0,
-  "resent_and_recognised": 56
+  "resent_and_recognised": 64
  }
 }

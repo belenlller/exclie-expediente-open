@@ -69,7 +69,7 @@ return [
         'igual' => '中断なしの場合と同じハッシュ値：:huella',
         'distinta' => '中断なしの場合と異なるハッシュ値：:dobles件が重複',
         'alt' => '中断前に保存済み:guardados件、途中:deshechos件、再開後に取り込み:al_seguir件。',
-        'azar' => ':veces回の取り込みを、ランダムな位置で計:cortes回強制終了。そのうち:iguales回で、中断なしの場合と同じハッシュ値になりました',
+        'azar' => ':veces回の取り込みを、ランダムな位置で計:cortes回強制終了しました。:veces回の取り込みのうち:iguales回が、中断なしの場合と同じハッシュ値になりました',
         'azar_ayuda' => '1つの点が1回の取り込みで、それぞれ専用のデータベースと画像サーバーを使います。数字は強制終了した回数です。',
     ],
     'tabla' => ['patients' => '患者', 'studies' => '検査', 'documents' => 'レポート', 'transfers' => '転棟', 'tasks' => 'タスク', 'images' => '画像'],
@@ -110,7 +110,7 @@ return [
     ],
     'capacidad' => [
         'titulo' => '必要なディスク容量と夜数',
-        'ayuda' => 'このコンピューターで測った処理時間（画像1枚あたり:imagen秒、1MBあたり:mb秒、ネットワークなし）と、次の前提で計算します：期間:anos年、データの複製数:copias、空き容量:libre%。',
+        'ayuda' => 'このコンピューターで測った処理時間（画像1枚あたり:imagen秒、1MBあたり:mb秒、ネットワークなし）と、次の前提で計算します：過去:historia年分の画像、年:crecimiento%の増加、期間:anos年、データの複製数:copias、空き容量:libre%。',
         'imagenes' => '画像の枚数',
         'kb' => '画像1枚あたりのサイズ（KB）',
         'boton' => '計算する',
