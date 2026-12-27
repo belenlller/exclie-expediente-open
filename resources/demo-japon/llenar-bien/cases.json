@@ -1,0 +1,42 @@
+{
+  "tech": [
+    {
+      "sheet": {
+        "number": "T-204817", "name": { "ja": "見本 花子", "en": "Hanako Mihon", "es": "Hanako Mihon" }, "birth": "1961-04-14",
+        "exam": { "ja": "下肢の造影CT", "en": "Leg CT with contrast", "es": "TC de pierna con contraste" }, "side": "right",
+        "doctor": { "ja": "仮屋 恵", "en": "Megumi Kariya", "es": "Megumi Kariya" }, "start": "10:42", "dose": "12.4", "reaction": "unknown", "contrast": "92"
+      },
+      "record": { "doctor": { "ja": "例田 一郎", "en": "Ichiro Reida", "es": "Ichiro Reida" } }
+    },
+    {
+      "sheet": {
+        "number": "T-310562", "name": { "ja": "見本 健", "en": "Ken Mihon", "es": "Ken Mihon" }, "birth": "1978-09-03",
+        "exam": { "ja": "上肢の造影CT", "en": "Arm CT with contrast", "es": "TC de brazo con contraste" }, "side": "left",
+        "doctor": { "ja": "例田 一郎", "en": "Ichiro Reida", "es": "Ichiro Reida" }, "start": "14:05", "dose": "9.8", "reaction": "unknown", "contrast": "78"
+      },
+      "record": { "doctor": { "ja": "仮屋 恵", "en": "Megumi Kariya", "es": "Megumi Kariya" } }
+    }
+  ],
+  "doctor": [
+    {
+      "sheet": {
+        "name": { "ja": "見本 春子", "en": "Haruko Mihon", "es": "Haruko Mihon" }, "birth": "1956-11-28",
+        "reason": { "ja": "血圧の経過確認", "en": "Blood pressure check", "es": "Control de presión" }, "pressure": "132/84", "temperature": "36.8",
+        "allergies": { "ja": "ペニシリン", "en": "Penicillin", "es": "Penicilina" }, "diagnosis": { "ja": "高血圧症", "en": "Hypertension", "es": "Hipertensión" },
+        "evolution": "same", "lungs": "normal", "abdomen": "unexplored", "next": "1m",
+        "plan": { "ja": "同じ薬を続け、家で血圧を測る", "en": "Same medicine, measure blood pressure at home", "es": "Misma medicina y medir la presión en casa" }
+      },
+      "record": { "allergies": { "ja": "なし", "en": "None", "es": "Ninguna" } }
+    },
+    {
+      "sheet": {
+        "name": { "ja": "見本 誠", "en": "Makoto Mihon", "es": "Makoto Mihon" }, "birth": "1969-02-17",
+        "reason": { "ja": "せきの経過確認", "en": "Cough follow-up", "es": "Seguimiento de la tos" }, "pressure": "118/76", "temperature": "36.5",
+        "allergies": { "ja": "ラテックス", "en": "Latex", "es": "Látex" }, "diagnosis": { "ja": "気管支喘息", "en": "Asthma", "es": "Asma" },
+        "evolution": "better", "lungs": "normal", "abdomen": "unexplored", "next": "3m",
+        "plan": { "ja": "同じ吸入薬を続け、せきの記録をつける", "en": "Same inhaler, keep a note of the cough", "es": "Mismo inhalador y anotar la tos en casa" }
+      },
+      "record": { "allergies": { "ja": "なし", "en": "None", "es": "Ninguna" } }
+    }
+  ]
+}

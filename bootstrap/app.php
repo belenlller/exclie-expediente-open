@@ -73,6 +73,12 @@ return Application::configure(basePath: dirname(__DIR__))
             before: \Illuminate\Routing\Middleware\SubstituteBindings::class,
             prepend: \App\Http\Middleware\EnsureClinicalAiRole::class,
         );
+
+        // Páginas de demostración de la edición de Japón: con la marca apagada, 404 antes que nada (sin contar peticiones).
+        $middleware->prependToPriorityList(
+            before: \Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class,
+            prepend: \App\Http\Middleware\EnsureInstalacionDemoJapon::class,
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

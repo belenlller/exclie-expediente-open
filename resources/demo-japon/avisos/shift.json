@@ -1,0 +1,734 @@
+{
+ "simulated": true,
+ "start": "22:00",
+ "minutes": 480,
+ "beds": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08"
+ ],
+ "every_seconds": 20,
+ "totals": {
+  "sent_by_monitors": 11639,
+  "received": 11520,
+  "repeated": 119,
+  "readings": 34560,
+  "without_filter": 44,
+  "alerts": 8,
+  "messages_sent": 11,
+  "critical_readings": 30,
+  "critical_without_alert": 0,
+  "fates": {
+   "alert": 8,
+   "covered": 3,
+   "brief": 23,
+   "sensor": 10
+  }
+ },
+ "crossings": [
+  {
+   "bed": "02",
+   "p": "spo2",
+   "min": 12,
+   "fate": "brief"
+  },
+  {
+   "bed": "03",
+   "p": "spo2",
+   "min": 21,
+   "fate": "sensor"
+  },
+  {
+   "bed": "05",
+   "p": "hr",
+   "min": 34,
+   "fate": "brief"
+  },
+  {
+   "bed": "06",
+   "p": "spo2",
+   "min": 48,
+   "fate": "sensor"
+  },
+  {
+   "bed": "08",
+   "p": "spo2",
+   "min": 57.33,
+   "fate": "brief"
+  },
+  {
+   "bed": "01",
+   "p": "rr",
+   "min": 66,
+   "fate": "brief"
+  },
+  {
+   "bed": "04",
+   "p": "spo2",
+   "min": 83,
+   "fate": "brief"
+  },
+  {
+   "bed": "01",
+   "p": "spo2",
+   "min": 95,
+   "fate": "sensor"
+  },
+  {
+   "bed": "06",
+   "p": "hr",
+   "min": 104,
+   "fate": "brief"
+  },
+  {
+   "bed": "04",
+   "p": "spo2",
+   "min": 115.67,
+   "fate": "alert",
+   "alert": "A01"
+  },
+  {
+   "bed": "03",
+   "p": "spo2",
+   "min": 118,
+   "fate": "brief"
+  },
+  {
+   "bed": "04",
+   "p": "rr",
+   "min": 118,
+   "fate": "covered",
+   "alert": "A01"
+  },
+  {
+   "bed": "04",
+   "p": "spo2",
+   "min": 133,
+   "fate": "sensor"
+  },
+  {
+   "bed": "07",
+   "p": "spo2",
+   "min": 146,
+   "fate": "brief"
+  },
+  {
+   "bed": "02",
+   "p": "hr",
+   "min": 158,
+   "fate": "brief"
+  },
+  {
+   "bed": "07",
+   "p": "spo2",
+   "min": 170,
+   "fate": "alert",
+   "alert": "A02"
+  },
+  {
+   "bed": "05",
+   "p": "spo2",
+   "min": 191,
+   "fate": "brief"
+  },
+  {
+   "bed": "08",
+   "p": "rr",
+   "min": 203,
+   "fate": "brief"
+  },
+  {
+   "bed": "02",
+   "p": "spo2",
+   "min": 214,
+   "fate": "sensor"
+  },
+  {
+   "bed": "01",
+   "p": "spo2",
+   "min": 226,
+   "fate": "brief"
+  },
+  {
+   "bed": "06",
+   "p": "hr",
+   "min": 232,
+   "fate": "alert",
+   "alert": "A03"
+  },
+  {
+   "bed": "06",
+   "p": "spo2",
+   "min": 249,
+   "fate": "brief"
+  },
+  {
+   "bed": "08",
+   "p": "spo2",
+   "min": 262,
+   "fate": "sensor"
+  },
+  {
+   "bed": "03",
+   "p": "hr",
+   "min": 271,
+   "fate": "brief"
+  },
+  {
+   "bed": "04",
+   "p": "spo2",
+   "min": 288,
+   "fate": "brief"
+  },
+  {
+   "bed": "05",
+   "p": "spo2",
+   "min": 301,
+   "fate": "alert",
+   "alert": "A04"
+  },
+  {
+   "bed": "07",
+   "p": "hr",
+   "min": 302,
+   "fate": "alert",
+   "alert": "A05"
+  },
+  {
+   "bed": "02",
+   "p": "spo2",
+   "min": 304.67,
+   "fate": "alert",
+   "alert": "A06"
+  },
+  {
+   "bed": "05",
+   "p": "spo2",
+   "min": 305,
+   "fate": "sensor"
+  },
+  {
+   "bed": "02",
+   "p": "rr",
+   "min": 306.67,
+   "fate": "covered",
+   "alert": "A06"
+  },
+  {
+   "bed": "07",
+   "p": "spo2",
+   "min": 322,
+   "fate": "brief"
+  },
+  {
+   "bed": "08",
+   "p": "spo2",
+   "min": 329,
+   "fate": "alert",
+   "alert": "A07"
+  },
+  {
+   "bed": "08",
+   "p": "rr",
+   "min": 330.67,
+   "fate": "covered",
+   "alert": "A07"
+  },
+  {
+   "bed": "02",
+   "p": "rr",
+   "min": 339,
+   "fate": "brief"
+  },
+  {
+   "bed": "03",
+   "p": "spo2",
+   "min": 351,
+   "fate": "sensor"
+  },
+  {
+   "bed": "08",
+   "p": "spo2",
+   "min": 364,
+   "fate": "brief"
+  },
+  {
+   "bed": "05",
+   "p": "hr",
+   "min": 377,
+   "fate": "brief"
+  },
+  {
+   "bed": "03",
+   "p": "rr",
+   "min": 402,
+   "fate": "alert",
+   "alert": "A08"
+  },
+  {
+   "bed": "06",
+   "p": "spo2",
+   "min": 402,
+   "fate": "sensor"
+  },
+  {
+   "bed": "01",
+   "p": "spo2",
+   "min": 412,
+   "fate": "brief"
+  },
+  {
+   "bed": "04",
+   "p": "spo2",
+   "min": 428.33,
+   "fate": "brief"
+  },
+  {
+   "bed": "01",
+   "p": "spo2",
+   "min": 441,
+   "fate": "sensor"
+  },
+  {
+   "bed": "06",
+   "p": "rr",
+   "min": 455,
+   "fate": "brief"
+  },
+  {
+   "bed": "03",
+   "p": "spo2",
+   "min": 466,
+   "fate": "brief"
+  }
+ ],
+ "alerts": [
+  {
+   "id": "A01",
+   "bed": "04",
+   "level": "warning",
+   "why": "sustained",
+   "p": "spo2",
+   "v": 90,
+   "min": 117.67,
+   "calls": [
+    {
+     "to": "nurse",
+     "result": "sent",
+     "min": 117.67,
+     "step": 0
+    }
+   ],
+   "text": {
+    "ja": "SpO₂ 90：2分間、範囲外が続いています。直近10分の変化：SpO₂ 97→90、心拍数 89→102、呼吸数 18→24。",
+    "en": "SpO₂ 90: out of range for 2 min. Last 10 min: SpO₂ 97→90, heart rate 89→102, breathing rate 18→24.",
+    "es": "SpO₂ 90: fuera de rango desde hace 2 min. Últimos 10 min: SpO₂ 97→90, frecuencia cardiaca 89→102, frecuencia respiratoria 18→24."
+   },
+   "by": "ai",
+   "writer_problem": null,
+   "ack": {
+    "by": "nurse",
+    "min": 118.83
+   }
+  },
+  {
+   "id": "A02",
+   "bed": "07",
+   "level": "technical",
+   "why": "sensor_off",
+   "p": "spo2",
+   "v": null,
+   "min": 175,
+   "calls": [
+    {
+     "to": "nurse",
+     "result": "sent",
+     "min": 175,
+     "step": 0
+    }
+   ],
+   "text": {
+    "ja": "SpO₂のセンサーから5分間、値が届いていません。直近10分の変化：心拍数 79→83、呼吸数 18→16。",
+    "en": "No SpO₂ value from the sensor for 5 min. Last 10 min: heart rate 79→83, breathing rate 18→16.",
+    "es": "El sensor de SpO₂ lleva 5 min sin dar valor. Últimos 10 min: frecuencia cardiaca 79→83, frecuencia respiratoria 18→16."
+   },
+   "by": "ai",
+   "writer_problem": null,
+   "ack": {
+    "by": "nurse",
+    "min": 176.17
+   }
+  },
+  {
+   "id": "A03",
+   "bed": "06",
+   "level": "critical",
+   "why": "limit",
+   "p": "hr",
+   "v": 30,
+   "min": 232,
+   "calls": [
+    {
+     "to": "nurse",
+     "result": "sent",
+     "min": 232,
+     "step": 0
+    },
+    {
+     "to": "doctor",
+     "result": "sent",
+     "min": 232,
+     "step": 0
+    },
+    {
+     "to": "charge",
+     "result": "sent",
+     "min": 233,
+     "step": 1
+    }
+   ],
+   "text": {
+    "ja": "心拍数 30：例として設定した緊急範囲に該当します。直近10分の変化：心拍数 72→30、SpO₂ 97→96、呼吸数 15→16。",
+    "en": "Heart rate 30: outside the example critical limit. Last 10 min: heart rate 72→30, SpO₂ 97→96, breathing rate 15→16.",
+    "es": "Frecuencia cardiaca 30: fuera del límite crítico de ejemplo. Últimos 10 min: frecuencia cardiaca 72→30, SpO₂ 97→96, frecuencia respiratoria 15→16."
+   },
+   "by": "ai",
+   "writer_problem": null,
+   "ack": {
+    "by": "charge",
+    "min": 233.42
+   }
+  },
+  {
+   "id": "A04",
+   "bed": "05",
+   "level": "critical",
+   "why": "limit",
+   "p": "spo2",
+   "v": 77,
+   "min": 301,
+   "calls": [
+    {
+     "to": "nurse",
+     "result": "sent",
+     "min": 301,
+     "step": 0
+    },
+    {
+     "to": "doctor",
+     "result": "sent",
+     "min": 301,
+     "step": 0
+    }
+   ],
+   "text": {
+    "ja": "SpO₂ 77：例として設定した緊急範囲に該当します。直近10分の変化：SpO₂ 96→77、心拍数 68→70、呼吸数 18→14。",
+    "en": "SpO₂ 77: outside the example critical limit. Last 10 min: SpO₂ 96→77, heart rate 68→70, breathing rate 18→14.",
+    "es": "SpO₂ 77: fuera del límite crítico de ejemplo. Últimos 10 min: SpO₂ 96→77, frecuencia cardiaca 68→70, frecuencia respiratoria 18→14."
+   },
+   "by": "ai",
+   "writer_problem": null,
+   "ack": {
+    "by": "nurse",
+    "min": 301.42
+   }
+  },
+  {
+   "id": "A05",
+   "bed": "07",
+   "level": "critical",
+   "why": "monitor_alarm",
+   "p": "hr",
+   "v": 79,
+   "min": 302,
+   "calls": [
+    {
+     "to": "nurse",
+     "result": "sent",
+     "min": 302,
+     "step": 0
+    },
+    {
+     "to": "doctor",
+     "result": "sent",
+     "min": 302,
+     "step": 0
+    }
+   ],
+   "text": {
+    "ja": "モニタが緊急アラームを出しています（心拍数 79）。直近10分の変化：心拍数 81→79、SpO₂ 98→98、呼吸数 15→17。",
+    "en": "The monitor raised its own critical alarm (heart rate 79). Last 10 min: heart rate 81→79, SpO₂ 98→98, breathing rate 15→17.",
+    "es": "El monitor dio su propia alarma crítica (frecuencia cardiaca 79). Últimos 10 min: frecuencia cardiaca 81→79, SpO₂ 98→98, frecuencia respiratoria 15→17."
+   },
+   "by": "ai",
+   "writer_problem": null,
+   "ack": {
+    "by": "nurse",
+    "min": 302.42
+   }
+  },
+  {
+   "id": "A06",
+   "bed": "02",
+   "level": "warning",
+   "why": "sustained",
+   "p": "spo2",
+   "v": 90,
+   "min": 306.67,
+   "calls": [
+    {
+     "to": "nurse",
+     "result": "sent",
+     "min": 306.67,
+     "step": 0
+    }
+   ],
+   "text": {
+    "ja": "SpO₂ 90：2分間、範囲外が続いています。直近10分の変化：SpO₂ 97→90、心拍数 76→102、呼吸数 15→25。",
+    "en": "SpO₂ 90: out of range for 2 min. Last 10 min: SpO₂ 97→90, heart rate 76→102, breathing rate 15→25.",
+    "es": "SpO₂ 90: fuera de rango desde hace 2 min. Últimos 10 min: SpO₂ 97→90, frecuencia cardiaca 76→102, frecuencia respiratoria 15→25."
+   },
+   "by": "ai",
+   "writer_problem": null,
+   "ack": {
+    "by": "nurse",
+    "min": 307.83
+   }
+  },
+  {
+   "id": "A07",
+   "bed": "08",
+   "level": "warning",
+   "why": "sustained",
+   "p": "spo2",
+   "v": 90,
+   "min": 331,
+   "calls": [
+    {
+     "to": "nurse",
+     "result": "sent",
+     "min": 331.13,
+     "step": 0
+    }
+   ],
+   "text": {
+    "ja": "SpO₂ 90：2分間、範囲外が続いています。",
+    "en": "SpO₂ 90: out of range for 2 min.",
+    "es": "SpO₂ 90: fuera de rango desde hace 2 min."
+   },
+   "by": "rule",
+   "writer_problem": "timeout",
+   "ack": {
+    "by": "nurse",
+    "min": 332.3
+   }
+  },
+  {
+   "id": "A08",
+   "bed": "03",
+   "level": "critical",
+   "why": "limit",
+   "p": "rr",
+   "v": 3,
+   "min": 402,
+   "calls": [
+    {
+     "to": "nurse",
+     "result": "send_failed",
+     "min": 402,
+     "step": 0
+    },
+    {
+     "to": "doctor",
+     "result": "send_failed",
+     "min": 402,
+     "step": 0
+    },
+    {
+     "to": "nurse",
+     "result": "send_failed",
+     "min": 402.08,
+     "step": 0
+    },
+    {
+     "to": "doctor",
+     "result": "send_failed",
+     "min": 402.08,
+     "step": 0
+    },
+    {
+     "to": "nurse",
+     "result": "send_failed",
+     "min": 402.25,
+     "step": 0
+    },
+    {
+     "to": "doctor",
+     "result": "send_failed",
+     "min": 402.25,
+     "step": 0
+    },
+    {
+     "to": "nurse",
+     "result": "send_failed",
+     "min": 402.58,
+     "step": 0
+    },
+    {
+     "to": "doctor",
+     "result": "send_failed",
+     "min": 402.58,
+     "step": 0
+    },
+    {
+     "to": "nurse",
+     "result": "not_needed",
+     "min": 403.25,
+     "step": 0
+    },
+    {
+     "to": "doctor",
+     "result": "not_needed",
+     "min": 403.25,
+     "step": 0
+    }
+   ],
+   "text": {
+    "ja": "呼吸数 3：例として設定した緊急範囲に該当します。直近10分の変化：呼吸数 18→3、心拍数 77→83、SpO₂ 97→97。",
+    "en": "Breathing rate 3: outside the example critical limit. Last 10 min: breathing rate 18→3, heart rate 77→83, SpO₂ 97→97.",
+    "es": "Frecuencia respiratoria 3: fuera del límite crítico de ejemplo. Últimos 10 min: frecuencia respiratoria 18→3, frecuencia cardiaca 77→83, SpO₂ 97→97."
+   },
+   "by": "ai",
+   "writer_problem": null,
+   "ack": {
+    "by": "charge",
+    "min": 402.75
+   }
+  }
+ ],
+ "links": [
+  {
+   "min": 121.67,
+   "result": "shared",
+   "by": "doctor"
+  },
+  {
+   "min": 122.67,
+   "result": "wrong_person",
+   "by": "nurse"
+  },
+  {
+   "min": 124.67,
+   "result": "shown",
+   "by": "external"
+  },
+  {
+   "min": 161.67,
+   "result": "expired",
+   "by": "external"
+  }
+ ],
+ "outages": {
+  "ai": [
+   310,
+   350
+  ],
+  "messenger": [
+   400,
+   410
+  ]
+ },
+ "rules": {
+  "notice": "EXAMPLE VALUES FOR A DEMONSTRATION. Not clinical limits. Do not use with patients.",
+  "limits": {
+   "hr": {
+    "warn": [
+     50,
+     120
+    ],
+    "critical": [
+     35,
+     160
+    ]
+   },
+   "spo2": {
+    "warn": [
+     92,
+     100
+    ],
+    "critical": [
+     82,
+     100
+    ]
+   },
+   "rr": {
+    "warn": [
+     10,
+     24
+    ],
+    "critical": [
+     6,
+     36
+    ]
+   }
+  },
+  "sustained_seconds": 120,
+  "repeats": {
+   "times": 3,
+   "within_seconds": 600
+  },
+  "sensor_off_seconds": 300,
+  "recovered_seconds": 120,
+  "ai_timeout_seconds": 8,
+  "levels": {
+   "critical": {
+    "ack_seconds": 60,
+    "remind_seconds": 300,
+    "chain": [
+     [
+      "nurse",
+      "doctor"
+     ],
+     [
+      "charge"
+     ],
+     [
+      "backup"
+     ]
+    ]
+   },
+   "warning": {
+    "ack_seconds": 180,
+    "remind_seconds": 1800,
+    "chain": [
+     [
+      "nurse"
+     ],
+     [
+      "charge"
+     ],
+     [
+      "doctor"
+     ]
+    ]
+   },
+   "technical": {
+    "ack_seconds": 600,
+    "remind_seconds": 1800,
+    "chain": [
+     [
+      "nurse"
+     ],
+     [
+      "charge"
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -15,12 +15,15 @@ use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use App\Models\DermatomeAssessment;
 use App\Models\DoctorResource;
 use App\Policies\DermatomeAssessmentPolicy;
 use App\Policies\DoctorResourcePolicy;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
@@ -100,6 +103,9 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->isProduction()) {
             \Illuminate\Database\Eloquent\Model::handleDiscardedAttributeViolationUsing(new \App\Logging\DiscardedAttributeReporter);
         }
+
+        // Páginas de demostración de la edición de Japón (routes/demo-japon.php), por cuenta y dirección.
+        RateLimiter::for('demo-japon-consulta', fn (Request $r): Limit => Limit::perMinute(60)->by($r->user()?->getAuthIdentifier().'|'.$r->ip()));
 
         // Explicit policy binding to avoid environment differences in policy discovery.
         Gate::policy(DoctorResource::class, DoctorResourcePolicy::class);

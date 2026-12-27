@@ -1,0 +1,1794 @@
+{
+ "seed": 20270115,
+ "companies": {
+  "a": {
+   "format": "hl7v2",
+   "charset": "utf-8",
+   "contract": "1.1",
+   "sends": [
+    "patient"
+   ],
+   "receives": [
+    "charge"
+   ]
+  },
+  "b": {
+   "format": "csv",
+   "charset": "shift_jis",
+   "contract": "1.0",
+   "sends": [
+    "charge"
+   ],
+   "receives": [
+    "patient",
+    "charge"
+   ]
+  },
+  "c": {
+   "format": "json",
+   "charset": "utf-8",
+   "contract": "1.0",
+   "sends": [
+    "alert"
+   ],
+   "receives": [
+    "patient"
+   ]
+  },
+  "d": {
+   "format": "csv",
+   "charset": "utf-8",
+   "contract": "1.0",
+   "sends": [
+    "charge"
+   ],
+   "receives": [
+    "patient",
+    "alert"
+   ]
+  },
+  "e": {
+   "format": "json",
+   "charset": "utf-8",
+   "contract": "1.1",
+   "sends": [
+    "charge"
+   ],
+   "receives": [
+    "patient"
+   ]
+  }
+ },
+ "days": {
+  "four": {
+   "all": {
+    "links": [
+     {
+      "from": "a",
+      "to": "b",
+      "delivered": 5,
+      "waiting": 0
+     },
+     {
+      "from": "a",
+      "to": "c",
+      "delivered": 5,
+      "waiting": 0
+     },
+     {
+      "from": "a",
+      "to": "d",
+      "delivered": 5,
+      "waiting": 0
+     },
+     {
+      "from": "b",
+      "to": "a",
+      "delivered": 3,
+      "waiting": 0
+     },
+     {
+      "from": "c",
+      "to": "d",
+      "delivered": 4,
+      "waiting": 0
+     },
+     {
+      "from": "d",
+      "to": "b",
+      "delivered": 4,
+      "waiting": 0
+     }
+    ],
+    "companies": {
+     "a": {
+      "on": true,
+      "read": 3,
+      "own_waiting": 0
+     },
+     "b": {
+      "on": true,
+      "read": 9,
+      "own_waiting": 0
+     },
+     "c": {
+      "on": true,
+      "read": 5,
+      "own_waiting": 0
+     },
+     "d": {
+      "on": true,
+      "read": 9,
+      "own_waiting": 0
+     }
+    },
+    "score": {
+     "expected": 26,
+     "lost": 0,
+     "repeated": 0,
+     "strange": 0
+    }
+   },
+   "a": {
+    "off": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 2,
+       "waiting": 1
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": false,
+       "read": 2,
+       "own_waiting": 2
+      },
+      "b": {
+       "on": true,
+       "read": 7,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 7,
+       "own_waiting": 0
+      }
+     },
+     "others_delivered": 4
+    },
+    "back": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      }
+     },
+     "caught_up": 7,
+     "score": {
+      "expected": 26,
+      "lost": 0,
+      "repeated": 0,
+      "strange": 0
+     }
+    }
+   },
+   "b": {
+    "off": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 3,
+       "waiting": 2
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 2,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 2
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 2,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": false,
+       "read": 5,
+       "own_waiting": 1
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      }
+     },
+     "others_delivered": 6
+    },
+    "back": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      }
+     },
+     "caught_up": 5,
+     "score": {
+      "expected": 26,
+      "lost": 0,
+      "repeated": 0,
+      "strange": 0
+     }
+    }
+   },
+   "c": {
+    "off": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 3,
+       "waiting": 2
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 2,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": false,
+       "read": 3,
+       "own_waiting": 2
+      },
+      "d": {
+       "on": true,
+       "read": 7,
+       "own_waiting": 0
+      }
+     },
+     "others_delivered": 7
+    },
+    "back": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      }
+     },
+     "caught_up": 4,
+     "score": {
+      "expected": 26,
+      "lost": 0,
+      "repeated": 0,
+      "strange": 0
+     }
+    }
+   },
+   "d": {
+    "off": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 3,
+       "waiting": 2
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 2,
+       "waiting": 2
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 7,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": false,
+       "read": 5,
+       "own_waiting": 2
+      }
+     },
+     "others_delivered": 5
+    },
+    "back": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      }
+     },
+     "caught_up": 6,
+     "score": {
+      "expected": 26,
+      "lost": 0,
+      "repeated": 0,
+      "strange": 0
+     }
+    }
+   }
+  },
+  "five": {
+   "all": {
+    "links": [
+     {
+      "from": "a",
+      "to": "b",
+      "delivered": 5,
+      "waiting": 0
+     },
+     {
+      "from": "a",
+      "to": "c",
+      "delivered": 5,
+      "waiting": 0
+     },
+     {
+      "from": "a",
+      "to": "d",
+      "delivered": 5,
+      "waiting": 0
+     },
+     {
+      "from": "a",
+      "to": "e",
+      "delivered": 5,
+      "waiting": 0
+     },
+     {
+      "from": "b",
+      "to": "a",
+      "delivered": 3,
+      "waiting": 0
+     },
+     {
+      "from": "c",
+      "to": "d",
+      "delivered": 4,
+      "waiting": 0
+     },
+     {
+      "from": "d",
+      "to": "b",
+      "delivered": 4,
+      "waiting": 0
+     },
+     {
+      "from": "e",
+      "to": "b",
+      "delivered": 2,
+      "waiting": 0
+     }
+    ],
+    "companies": {
+     "a": {
+      "on": true,
+      "read": 3,
+      "own_waiting": 0
+     },
+     "b": {
+      "on": true,
+      "read": 11,
+      "own_waiting": 0
+     },
+     "c": {
+      "on": true,
+      "read": 5,
+      "own_waiting": 0
+     },
+     "d": {
+      "on": true,
+      "read": 9,
+      "own_waiting": 0
+     },
+     "e": {
+      "on": true,
+      "read": 5,
+      "own_waiting": 0
+     }
+    },
+    "score": {
+     "expected": 33,
+     "lost": 0,
+     "repeated": 0,
+     "strange": 0
+    }
+   },
+   "a": {
+    "off": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "e",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 2,
+       "waiting": 1
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "e",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": false,
+       "read": 2,
+       "own_waiting": 2
+      },
+      "b": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 7,
+       "own_waiting": 0
+      },
+      "e": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      }
+     },
+     "others_delivered": 5
+    },
+    "back": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "e",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "e",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 11,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "e": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      }
+     },
+     "caught_up": 9,
+     "score": {
+      "expected": 33,
+      "lost": 0,
+      "repeated": 0,
+      "strange": 0
+     }
+    }
+   },
+   "b": {
+    "off": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 3,
+       "waiting": 2
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "e",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 2,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 2
+      },
+      {
+       "from": "e",
+       "to": "b",
+       "delivered": 1,
+       "waiting": 1
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 2,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": false,
+       "read": 6,
+       "own_waiting": 1
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "e": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      }
+     },
+     "others_delivered": 8
+    },
+    "back": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "e",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "e",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 11,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "e": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      }
+     },
+     "caught_up": 6,
+     "score": {
+      "expected": 33,
+      "lost": 0,
+      "repeated": 0,
+      "strange": 0
+     }
+    }
+   },
+   "c": {
+    "off": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 3,
+       "waiting": 2
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "e",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 2,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "e",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 11,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": false,
+       "read": 3,
+       "own_waiting": 2
+      },
+      "d": {
+       "on": true,
+       "read": 7,
+       "own_waiting": 0
+      },
+      "e": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      }
+     },
+     "others_delivered": 10
+    },
+    "back": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "e",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "e",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 11,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "e": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      }
+     },
+     "caught_up": 4,
+     "score": {
+      "expected": 33,
+      "lost": 0,
+      "repeated": 0,
+      "strange": 0
+     }
+    }
+   },
+   "d": {
+    "off": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 3,
+       "waiting": 2
+      },
+      {
+       "from": "a",
+       "to": "e",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 2,
+       "waiting": 2
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 0
+      },
+      {
+       "from": "e",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": false,
+       "read": 5,
+       "own_waiting": 2
+      },
+      "e": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      }
+     },
+     "others_delivered": 8
+    },
+    "back": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "e",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "e",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 11,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "e": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      }
+     },
+     "caught_up": 6,
+     "score": {
+      "expected": 33,
+      "lost": 0,
+      "repeated": 0,
+      "strange": 0
+     }
+    }
+   },
+   "e": {
+    "off": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "e",
+       "delivered": 3,
+       "waiting": 2
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "e",
+       "to": "b",
+       "delivered": 1,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 10,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "e": {
+       "on": false,
+       "read": 3,
+       "own_waiting": 1
+      }
+     },
+     "others_delivered": 11
+    },
+    "back": {
+     "links": [
+      {
+       "from": "a",
+       "to": "b",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "a",
+       "to": "e",
+       "delivered": 5,
+       "waiting": 0
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "delivered": 3,
+       "waiting": 0
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "delivered": 4,
+       "waiting": 0
+      },
+      {
+       "from": "e",
+       "to": "b",
+       "delivered": 2,
+       "waiting": 0
+      }
+     ],
+     "companies": {
+      "a": {
+       "on": true,
+       "read": 3,
+       "own_waiting": 0
+      },
+      "b": {
+       "on": true,
+       "read": 11,
+       "own_waiting": 0
+      },
+      "c": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      },
+      "d": {
+       "on": true,
+       "read": 9,
+       "own_waiting": 0
+      },
+      "e": {
+       "on": true,
+       "read": 5,
+       "own_waiting": 0
+      }
+     },
+     "caught_up": 3,
+     "score": {
+      "expected": 33,
+      "lost": 0,
+      "repeated": 0,
+      "strange": 0
+     }
+    }
+   }
+  }
+ },
+ "same_patient": {
+  "native": {
+   "a": "MSH|^~\\&|FRONT|A|||20270115090000||ADT^A04|A0001|P|2.5\rPID|1||0010427^^^A^MR||見本^太郎^^^^^L^I~ミホン^タロウ^^^^^L^P||19610412|M|||||090-0000-0001||ja",
+   "b": "区分,伝票番号,患者番号,氏名,フリガナ,生年月日,性別,電話番号\r\n患者,company-a-A0001,0010427,見本　太郎,ミホン　タロウ,昭和36年4月12日,男,090-0000-0001",
+   "c": "{\n  \"type\": \"person\",\n  \"ref\": \"company-a-A0001\",\n  \"person\": {\n    \"number\": \"0010427\",\n    \"name\": {\n      \"family\": \"見本\",\n      \"given\": \"太郎\"\n    },\n    \"born\": \"1961-04-12\",\n    \"sex\": \"m\"\n  }\n}",
+   "d": "record,no,patient_id,family_name,given_name,family_kana,given_kana,birth\r\nPATIENT,company-a-A0001,0010427,見本,太郎,ミホン,タロウ,1961/04/12",
+   "e": "{\n  \"種類\": \"患者\",\n  \"番号\": \"company-a-A0001\",\n  \"患者\": {\n    \"番号\": \"0010427\",\n    \"姓\": \"見本\",\n    \"名\": \"太郎\",\n    \"セイ\": \"ミホン\",\n    \"メイ\": \"タロウ\",\n    \"生年月日\": \"1961年04月12日\",\n    \"言語\": \"ja\"\n  }\n}"
+  },
+  "contract": {
+   "contract": "1.1",
+   "kind": "patient",
+   "from": "company-a",
+   "id": "A0001",
+   "data": {
+    "patient": "0010427",
+    "familyName": "見本",
+    "givenName": "太郎",
+    "familyKana": "ミホン",
+    "givenKana": "タロウ",
+    "birthDate": "1961-04-12",
+    "sex": "male",
+    "phone": "090-0000-0001",
+    "language": "ja"
+   }
+  },
+  "ignored": {
+   "a": [],
+   "b": [
+    "language"
+   ],
+   "c": [
+    "language"
+   ],
+   "d": [
+    "language"
+   ],
+   "e": []
+  }
+ },
+ "set_aside": {
+  "company": "d",
+  "number": "D0003",
+  "from": "company-d",
+  "reason": "unreadable_date",
+  "raw": "record,no,patient_id,day,service,yen,paid_by\r\nSERVICE,D0003,0010429,2027/02/30,リハビリ 40分,4900,INS\r\n"
+ },
+ "new_company": {
+  "file": {
+   "company": "company-e",
+   "contract": "1.1",
+   "format": "json",
+   "charset": "utf-8",
+   "sends": [
+    "charge"
+   ],
+   "receives": [
+    "patient"
+   ],
+   "kinds": {
+    "patient": {
+     "is": {
+      "種類": "患者"
+     },
+     "id": "番号",
+     "fields": {
+      "patient": "患者.番号",
+      "familyName": "患者.姓",
+      "givenName": "患者.名",
+      "familyKana": "患者.セイ",
+      "givenKana": "患者.メイ",
+      "birthDate": {
+       "at": "患者.生年月日",
+       "format": "YYYY年MM月DD日"
+      },
+      "language": "患者.言語"
+     }
+    },
+    "charge": {
+     "is": {
+      "種類": "薬代"
+     },
+     "id": "番号",
+     "fields": {
+      "patient": "患者.番号",
+      "date": {
+       "at": "調剤日",
+       "format": "YYYY年MM月DD日"
+      },
+      "item": "薬.名称",
+      "amount": "薬.金額",
+      "payer": {
+       "at": "支払",
+       "codes": {
+        "窓口": "patient",
+        "保険": "insurer"
+       }
+      }
+     }
+    }
+   }
+  },
+  "lines": 34,
+  "check": [
+   {
+    "id": "formed",
+    "ok": true,
+    "detail": "yes"
+   },
+   {
+    "id": "sample",
+    "ok": true,
+    "detail": "1 messages"
+   },
+   {
+    "id": "translated",
+    "ok": true,
+    "detail": "1 of 1"
+   },
+   {
+    "id": "numbers",
+    "ok": true,
+    "detail": "yes"
+   },
+   {
+    "id": "promised",
+    "ok": true,
+    "detail": "yes"
+   },
+   {
+    "id": "mandatory",
+    "ok": true,
+    "detail": "yes"
+   },
+   {
+    "id": "written_patient",
+    "ok": true,
+    "detail": "5 variants, written and read back"
+   },
+   {
+    "id": "delivers",
+    "ok": true,
+    "detail": "1 deliveries"
+   },
+   {
+    "id": "twice",
+    "ok": true,
+    "detail": "1 file(s)"
+   },
+   {
+    "id": "newer",
+    "ok": true,
+    "detail": "yes"
+   },
+   {
+    "id": "other",
+    "ok": true,
+    "detail": "other_contract: the message is written in 2.0, this company reads 1.x"
+   }
+  ],
+  "wrong": [
+   {
+    "id": "formed",
+    "ok": true,
+    "detail": "yes"
+   },
+   {
+    "id": "sample",
+    "ok": true,
+    "detail": "1 messages"
+   },
+   {
+    "id": "translated",
+    "ok": false,
+    "detail": "message 1: missing: amount"
+   }
+  ]
+ },
+ "frozen": {
+  "others_delivered": 8,
+  "waited": 5,
+  "expected": 33,
+  "lost": 0,
+  "repeated": 0
+ },
+ "other_contract": {
+  "reason": "other_contract: the message is written in 2.0, this company reads 1.x",
+  "next": "stored"
+ },
+ "cuts": {
+  "rounds": 60,
+  "kills": 240,
+  "expected": 11460,
+  "lost": 0,
+  "repeated": 0,
+  "strange": 0,
+  "resent_and_recognised": 56
+ }
+}

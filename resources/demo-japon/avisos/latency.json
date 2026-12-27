@@ -1,0 +1,33 @@
+{
+ "machine": "10-core CPU, Node v26.11.1",
+ "critical_to_phone": {
+  "times": 300,
+  "p50_ms": 21.5,
+  "p95_ms": 48.5,
+  "max_ms": 67.5
+ },
+ "critical_to_phone_ai_stuck": {
+  "times": 300,
+  "p50_ms": 17.4,
+  "p95_ms": 32.2,
+  "max_ms": 40.4
+ },
+ "critical_to_board_messenger_down": {
+  "times": 300,
+  "p50_ms": 32.3,
+  "p95_ms": 55.4,
+  "max_ms": 161
+ },
+ "warning_to_phone": {
+  "times": 100,
+  "p50_ms": 11.2,
+  "p95_ms": 13.8,
+  "max_ms": 21.3
+ },
+ "warning_to_phone_ai_stuck": {
+  "times": 3,
+  "p50_ms": 8020.4,
+  "p95_ms": 8029.3,
+  "max_ms": 8029.3
+ }
+}

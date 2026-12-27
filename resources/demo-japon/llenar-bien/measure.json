@@ -1,0 +1,173 @@
+{
+ "how": "script, no people",
+ "cases": 4,
+ "work": {
+  "tech": {
+   "ja": {
+    "usual": {
+     "characters": 45,
+     "choices": 1,
+     "typed_again": 6,
+     "corrected": 1,
+     "blank": 1
+    },
+    "new": {
+     "characters": 7,
+     "choices": 4,
+     "typed_again": 0,
+     "corrected": 1,
+     "blank": 0
+    }
+   },
+   "en": {
+    "usual": {
+     "characters": 72,
+     "choices": 1,
+     "typed_again": 6,
+     "corrected": 1,
+     "blank": 1
+    },
+    "new": {
+     "characters": 15,
+     "choices": 4,
+     "typed_again": 0,
+     "corrected": 1,
+     "blank": 0
+    }
+   },
+   "es": {
+    "usual": {
+     "characters": 77,
+     "choices": 1,
+     "typed_again": 6,
+     "corrected": 1,
+     "blank": 1
+    },
+    "new": {
+     "characters": 15,
+     "choices": 4,
+     "typed_again": 0,
+     "corrected": 1,
+     "blank": 0
+    }
+   }
+  },
+  "doctor": {
+   "ja": {
+    "usual": {
+     "characters": 43,
+     "choices": 3,
+     "typed_again": 4,
+     "corrected": 1,
+     "blank": 1
+    },
+    "new": {
+     "characters": 21,
+     "choices": 7,
+     "typed_again": 0,
+     "corrected": 1,
+     "blank": 0
+    }
+   },
+   "en": {
+    "usual": {
+     "characters": 86,
+     "choices": 3,
+     "typed_again": 4,
+     "corrected": 1,
+     "blank": 1
+    },
+    "new": {
+     "characters": 49,
+     "choices": 7,
+     "typed_again": 0,
+     "corrected": 1,
+     "blank": 0
+    }
+   },
+   "es": {
+    "usual": {
+     "characters": 85,
+     "choices": 3,
+     "typed_again": 4,
+     "corrected": 1,
+     "blank": 1
+    },
+    "new": {
+     "characters": 48,
+     "choices": 7,
+     "typed_again": 0,
+     "corrected": 1,
+     "blank": 0
+    }
+   }
+  }
+ },
+ "planted": {
+  "tech": {
+   "digits_swapped": {
+    "usual": "passes",
+    "new": "right"
+   },
+   "other_person": {
+    "usual": "passes",
+    "new": "stopped"
+   },
+   "other_side": {
+    "usual": "passes",
+    "new": "right"
+   },
+   "ten_times": {
+    "usual": "passes",
+    "new": "stopped"
+   },
+   "plausible": {
+    "usual": "passes",
+    "new": "passes"
+   },
+   "not_asked": {
+    "usual": "passes",
+    "new": "right"
+   },
+   "not_read": {
+    "usual": "right",
+    "new": "passes"
+   }
+  },
+  "doctor": {
+   "lost_point": {
+    "usual": "passes",
+    "new": "right"
+   },
+   "other_record": {
+    "usual": "passes",
+    "new": "stopped"
+   },
+   "not_examined": {
+    "usual": "passes",
+    "new": "right"
+   },
+   "no_plan": {
+    "usual": "stopped",
+    "new": "stopped"
+   },
+   "worse_late": {
+    "usual": "passes",
+    "new": "stopped"
+   },
+   "filler": {
+    "usual": "passes",
+    "new": "passes"
+   },
+   "not_read": {
+    "usual": "right",
+    "new": "passes"
+   }
+  }
+ },
+ "totals": {
+  "planted": 14,
+  "usual": 11,
+  "new": 4
+ }
+}

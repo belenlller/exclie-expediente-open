@@ -1,0 +1,362 @@
+{
+    "measured_on": {
+        "computer": "10-core CPU",
+        "memory_gb": 32,
+        "system": "Darwin",
+        "php": "8.5.12",
+        "sqlite": "3.54.1",
+        "load": 4.2,
+        "date": "2026-12-26"
+    },
+    "table": {
+        "dimensions": {
+            "client_type": [
+                "private",
+                "tender",
+                "insurer",
+                "company"
+            ],
+            "moment": [
+                "at_visit",
+                "monthly"
+            ],
+            "payer": [
+                "patient",
+                "client",
+                "both"
+            ]
+        },
+        "example": {
+            "total": 11001,
+            "patient_pct": 25
+        },
+        "rules": [
+            {
+                "id": "R1",
+                "client_type": "private",
+                "moment": "at_visit",
+                "payer": "patient",
+                "action": "patient_now",
+                "expect": {
+                    "invoiced_now": "patient",
+                    "now": 11001,
+                    "monthly": 0
+                }
+            },
+            {
+                "id": "R2",
+                "client_type": "tender",
+                "moment": "monthly",
+                "payer": "client",
+                "action": "client_monthly",
+                "expect": {
+                    "invoiced_now": null,
+                    "now": 0,
+                    "monthly": 11001
+                }
+            },
+            {
+                "id": "R3",
+                "client_type": "insurer",
+                "moment": "at_visit",
+                "payer": "both",
+                "action": "split",
+                "expect": {
+                    "invoiced_now": "patient",
+                    "now": 2750,
+                    "monthly": 8251
+                }
+            },
+            {
+                "id": "R4",
+                "client_type": "insurer",
+                "moment": "monthly",
+                "payer": "client",
+                "action": "client_monthly",
+                "expect": {
+                    "invoiced_now": null,
+                    "now": 0,
+                    "monthly": 11001
+                }
+            },
+            {
+                "id": "R5",
+                "client_type": "company",
+                "moment": "monthly",
+                "payer": "client",
+                "action": "client_monthly",
+                "expect": {
+                    "invoiced_now": null,
+                    "now": 0,
+                    "monthly": 11001
+                }
+            },
+            {
+                "id": "R6",
+                "client_type": "company",
+                "moment": "at_visit",
+                "payer": "client",
+                "action": "client_now",
+                "expect": {
+                    "invoiced_now": "client",
+                    "now": 11001,
+                    "monthly": 0
+                }
+            }
+        ]
+    },
+    "capture": {
+        "private": {
+            "total": 8030,
+            "steps": [
+                {
+                    "event": "charged",
+                    "detail": "R1"
+                },
+                {
+                    "event": "issued",
+                    "detail": "F-1"
+                }
+            ]
+        },
+        "tender": {
+            "total": 15950,
+            "steps": [
+                {
+                    "event": "charged",
+                    "detail": "R2"
+                },
+                {
+                    "event": "monthly_list",
+                    "detail": "15950"
+                }
+            ]
+        },
+        "silent": {
+            "total": 3740,
+            "steps": [
+                {
+                    "event": "charged",
+                    "detail": "R1"
+                },
+                {
+                    "event": "no_answer",
+                    "detail": "charge:3:now"
+                },
+                {
+                    "event": "found",
+                    "detail": "F-2"
+                }
+            ],
+            "live": 1
+        },
+        "rejected": {
+            "total": 2090,
+            "role": "contracts",
+            "steps": [
+                {
+                    "event": "charged",
+                    "detail": "R6"
+                },
+                {
+                    "event": "rejected",
+                    "detail": "customer_code_invalid > contracts"
+                },
+                {
+                    "event": "corrected",
+                    "detail": "code"
+                },
+                {
+                    "event": "issued",
+                    "detail": "F-3"
+                }
+            ],
+            "live": 1
+        },
+        "cancelled": {
+            "total": 6710,
+            "steps": [
+                {
+                    "event": "charged",
+                    "detail": "R1"
+                },
+                {
+                    "event": "issued",
+                    "detail": "F-4"
+                },
+                {
+                    "event": "cancelled",
+                    "detail": ""
+                },
+                {
+                    "event": "refund",
+                    "detail": "6710"
+                },
+                {
+                    "event": "void",
+                    "detail": "F-4"
+                }
+            ],
+            "live": 0
+        },
+        "without_rule": {
+            "stopped": {
+                "study": 6,
+                "client_type": "tender",
+                "moment": "at_visit",
+                "payer": "patient"
+            },
+            "after": "closed"
+        }
+    },
+    "months": {
+        "normal": {
+            "status": "closed",
+            "month": "2026-11",
+            "resumed": false,
+            "studies": 5000,
+            "done": 60947810,
+            "charged": 60947810,
+            "invoiced": 60947810,
+            "credits": 0,
+            "paid_now": 31133850,
+            "monthly": 29813960,
+            "monthly_studies": 2552,
+            "clients": 7,
+            "documents": 2882,
+            "checks": {
+                "every_study_counted_once": true,
+                "done_equals_charged": true,
+                "now_plus_monthly_equals_charged": true,
+                "procedures_add_up": true,
+                "cash_desk_matches": true,
+                "invoiced_equals_charged": true,
+                "same_documents": true
+            },
+            "ms": 1746.5,
+            "ms_max": 1870.3,
+            "peak_mb": 29,
+            "peak_mb_max": 29.1,
+            "runs": 9
+        },
+        "ten_times": {
+            "status": "closed",
+            "month": "2026-11",
+            "resumed": false,
+            "studies": 50000,
+            "done": 618934910,
+            "charged": 618934910,
+            "invoiced": 618934910,
+            "credits": 0,
+            "paid_now": 311540679,
+            "monthly": 307394231,
+            "monthly_studies": 26036,
+            "clients": 7,
+            "documents": 28418,
+            "checks": {
+                "every_study_counted_once": true,
+                "done_equals_charged": true,
+                "now_plus_monthly_equals_charged": true,
+                "procedures_add_up": true,
+                "cash_desk_matches": true,
+                "invoiced_equals_charged": true,
+                "same_documents": true
+            },
+            "ms": 3687.8,
+            "ms_max": 5150.3,
+            "peak_mb": 29.5,
+            "peak_mb_max": 29.7,
+            "runs": 9
+        },
+        "new_prices": {
+            "status": "closed",
+            "month": "2026-11",
+            "resumed": false,
+            "studies": 5000,
+            "done": 63110502,
+            "charged": 63110502,
+            "invoiced": 63110502,
+            "credits": 0,
+            "paid_now": 32259411,
+            "monthly": 30851091,
+            "monthly_studies": 2552,
+            "clients": 7,
+            "documents": 2882,
+            "checks": {
+                "every_study_counted_once": true,
+                "done_equals_charged": true,
+                "now_plus_monthly_equals_charged": true,
+                "procedures_add_up": true,
+                "cash_desk_matches": true,
+                "invoiced_equals_charged": true,
+                "same_documents": true
+            },
+            "ms": 956,
+            "ms_max": 1465.7,
+            "peak_mb": 29,
+            "peak_mb_max": 29,
+            "runs": 9
+        },
+        "cut": {
+            "status": "closed",
+            "month": "2026-11",
+            "resumed": true,
+            "studies": 50000,
+            "done": 618934910,
+            "charged": 618934910,
+            "invoiced": 618934910,
+            "credits": 0,
+            "paid_now": 311540679,
+            "monthly": 307394231,
+            "monthly_studies": 26036,
+            "clients": 7,
+            "documents": 28418,
+            "checks": {
+                "every_study_counted_once": true,
+                "done_equals_charged": true,
+                "now_plus_monthly_equals_charged": true,
+                "procedures_add_up": true,
+                "cash_desk_matches": true,
+                "invoiced_equals_charged": true,
+                "same_documents": true
+            },
+            "killed_with": "signal 9",
+            "saved_before_cut": 25000,
+            "ms_to_resume": 1398.4,
+            "monthly_invoices": 7,
+            "same_as_without_cut": true
+        },
+        "cash_desk": {
+            "status": "closed",
+            "month": "2026-11",
+            "resumed": false,
+            "studies": 50002,
+            "done": 618939090,
+            "charged": 618939090,
+            "invoiced": 618939090,
+            "credits": 0,
+            "paid_now": 311544859,
+            "monthly": 307394231,
+            "monthly_studies": 26036,
+            "clients": 7,
+            "documents": 28420,
+            "checks": {
+                "every_study_counted_once": true,
+                "done_equals_charged": true,
+                "now_plus_monthly_equals_charged": true,
+                "procedures_add_up": true,
+                "cash_desk_matches": true,
+                "invoiced_equals_charged": true,
+                "same_documents": true
+            },
+            "ms": 4417,
+            "charged_during": 26,
+            "typical_ms": 159,
+            "longest_ms": 488,
+            "next_month": 45,
+            "next_status": "closed",
+            "nobody_lost": true,
+            "alone_ms": 94
+        }
+    }
+}

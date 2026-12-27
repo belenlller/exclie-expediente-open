@@ -2371,3 +2371,4 @@ require __DIR__.'/c26/firma.php';
 require __DIR__.'/c26/portal.php';
 require __DIR__.'/c26/copia-completa.php';
 require __DIR__.'/c26/vulneraciones.php';
+require __DIR__.'/demo-japon.php';
