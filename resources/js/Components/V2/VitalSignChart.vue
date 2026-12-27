@@ -26,6 +26,9 @@ import {
   Filler,
 } from 'chart.js'
 import { useTheme } from 'vuetify'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler)
 
@@ -73,20 +76,20 @@ const configs = {
   blood_pressure: {
     icon: 'mdi-heart',
     iconColor: 'error',
-    title: 'Presión Arterial',
+    title: tr('Presión Arterial'),
     yLabel: 'mmHg',
   },
   glucose: {
     icon: 'mdi-chart-line',
     iconColor: 'warning',
-    title: 'Glucosa',
+    title: tr('Glucosa'),
     yLabel: 'mg/dL',
   },
   oxygen_pulse: {
     icon: 'mdi-lightning-bolt',
     iconColor: 'info',
-    title: 'Oximetría y Pulso',
-    yLabel: 'lpm',
+    title: tr('Oximetría y Pulso'),
+    yLabel: tr('lpm'),
   },
 }
 
@@ -102,7 +105,7 @@ const chartData = computed(() => {
       labels: labels.value,
       datasets: [
         {
-          label: 'Sistólica',
+          label: tr('Sistólica'),
           data: props.data.map((d) => d.values.systolic),
           borderColor: rgbColor('error'),
           backgroundColor: rgbColor('error', 0.1),
@@ -110,7 +113,7 @@ const chartData = computed(() => {
           pointRadius: 4,
         },
         {
-          label: 'Diastólica',
+          label: tr('Diastólica'),
           data: props.data.map((d) => d.values.diastolic),
           borderColor: rgbColor('warning'),
           backgroundColor: rgbColor('warning', 0.1),
@@ -118,7 +121,7 @@ const chartData = computed(() => {
           pointRadius: 4,
         },
         {
-          label: 'Límite Normal',
+          label: tr('Límite Normal'),
           data: props.data.map(() => 120),
           borderColor: rgbColor('onSurface', 0.3),
           borderDash: [5, 5],
@@ -134,7 +137,7 @@ const chartData = computed(() => {
       labels: labels.value,
       datasets: [
         {
-          label: 'Glucosa',
+          label: tr('Glucosa'),
           data: props.data.map((d) => d.values.glucose),
           borderColor: rgbColor('warning'),
           backgroundColor: rgbColor('warning', 0.15),
@@ -143,7 +146,7 @@ const chartData = computed(() => {
           pointRadius: 4,
         },
         {
-          label: 'Normal Ayuno',
+          label: tr('Normal Ayuno'),
           data: props.data.map(() => 100),
           borderColor: rgbColor('onSurface', 0.3),
           borderDash: [5, 5],
@@ -159,7 +162,7 @@ const chartData = computed(() => {
     labels: labels.value,
     datasets: [
       {
-        label: 'Pulso',
+        label: tr('Pulso'),
         data: props.data.map((d) => d.values.pulse),
         borderColor: rgbColor('info'),
         backgroundColor: rgbColor('info', 0.15),
@@ -169,7 +172,7 @@ const chartData = computed(() => {
         yAxisID: 'y',
       },
       {
-        label: 'Sat O₂',
+        label: tr('Sat O₂'),
         data: props.data.map((d) => d.values.saturation),
         borderColor: rgbColor('primary', 0.8),
         borderDash: [4, 4],
@@ -215,7 +218,7 @@ const chartOptions = computed(() => {
   }
 
   if (props.type === 'oxygen_pulse') {
-    base.scales.y.title.text = 'lpm'
+    base.scales.y.title.text = tr('lpm')
     base.scales.y1 = {
       position: 'right',
       grid: { drawOnChartArea: false },

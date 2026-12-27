@@ -7,6 +7,9 @@ import LayoutV2 from '@/Layouts/LayoutV2.vue';
 import { Head, router } from '@inertiajs/vue3';
 import { computed, defineAsyncComponent, h } from 'vue';
 import PatientProfileCard from '@/Components/V2/PatientProfileCard.vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr, trEn } = useLocale();
 
 const TrendChart = defineAsyncComponent({
     loader: () => import('@/Components/V2/PatientPanel/TrendChart.vue'),
@@ -43,14 +46,14 @@ const treatment = computed(() => props.panel?.treatment ?? { current: null, repo
 const diagnoses = computed(() => props.panel?.diagnoses ?? []);
 const summary = computed(() => props.panel?.summary ?? {});
 
-const SOURCE_LABEL = { consulta: 'consulta', antropometria: 'antropometría', paciente: 'reportado por el paciente' };
+const SOURCE_LABEL = { consulta: trEn('fuente')('consulta'), antropometria: tr('antropometría'), paciente: tr('reportado por el paciente') };
 
 // ---------------------------------------------------------------- estado por rango de referencia
 // Llaves de reference_ranges (seeder): bp_sys, bp_dia, hr, rr, temp, spo2, glucose, bmi
 const STATUS = {
-    normal: { label: 'Normal', color: 'success', icon: 'mdi-check-circle-outline' },
-    warn: { label: 'Vigilar', color: 'warning', icon: 'mdi-alert-outline' },
-    critical: { label: 'Fuera de rango', color: 'error', icon: 'mdi-alert-octagon-outline' },
+    normal: { label: tr('Normal'), color: 'success', icon: 'mdi-check-circle-outline' },
+    warn: { label: tr('Vigilar'), color: 'warning', icon: 'mdi-alert-outline' },
+    critical: { label: tr('Fuera de rango'), color: 'error', icon: 'mdi-alert-octagon-outline' },
 };
 function rangeStatus(key, value) {
     const r = props.referenceRanges?.[key];
@@ -66,12 +69,12 @@ function worst(a, b) {
 }
 function bmiCategory(bmi) {
     if (bmi === null || bmi === undefined) return null;
-    if (bmi < 18.5) return { label: 'Bajo peso', color: 'warning', icon: 'mdi-alert-outline' };
-    if (bmi < 25) return { label: 'Normal', color: 'success', icon: 'mdi-check-circle-outline' };
-    if (bmi < 30) return { label: 'Sobrepeso', color: 'warning', icon: 'mdi-alert-outline' };
-    if (bmi < 35) return { label: 'Obesidad I', color: 'error', icon: 'mdi-alert-octagon-outline' };
-    if (bmi < 40) return { label: 'Obesidad II', color: 'error', icon: 'mdi-alert-octagon-outline' };
-    return { label: 'Obesidad III', color: 'error', icon: 'mdi-alert-octagon-outline' };
+    if (bmi < 18.5) return { label: tr('Bajo peso'), color: 'warning', icon: 'mdi-alert-outline' };
+    if (bmi < 25) return { label: tr('Normal'), color: 'success', icon: 'mdi-check-circle-outline' };
+    if (bmi < 30) return { label: tr('Sobrepeso'), color: 'warning', icon: 'mdi-alert-outline' };
+    if (bmi < 35) return { label: tr('Obesidad I'), color: 'error', icon: 'mdi-alert-octagon-outline' };
+    if (bmi < 40) return { label: tr('Obesidad II'), color: 'error', icon: 'mdi-alert-octagon-outline' };
+    return { label: tr('Obesidad III'), color: 'error', icon: 'mdi-alert-octagon-outline' };
 }
 
 // ---------------------------------------------------------------- tarjetas de resumen
@@ -85,7 +88,7 @@ const tiles = computed(() => {
         if (arr.length < 2) return null;
         const delta = last(arr).value - first(arr).value;
         const sign = delta > 0 ? '+' : delta < 0 ? '−' : '±';
-        return `${sign}${fmtNum(Math.abs(delta), digits)} ${unit} desde ${fmtDate(first(arr).date, { month: 'short', year: 'numeric' })}`;
+        return tr`${sign}${fmtNum(Math.abs(delta), digits)} ${unit} desde ${fmtDate(first(arr).date, { month: 'short', year: 'numeric' })}`;
     };
     const simple = (key, label, icon, unit, digits, rangeKey) => {
         const p = last(vitals.value[key] ?? []);
@@ -96,39 +99,39 @@ const tiles = computed(() => {
     const reportedBp = last(reported.value.bp ?? []);
 
     return [
-        { key: 'weight', label: 'Peso', icon: 'mdi-scale-bathroom', value: lw ? fmtNum(lw.value) : null, unit: 'kg', date: lw?.date, source: lw?.source, trend: trendLine(w, 'kg') },
-        { key: 'bmi', label: 'IMC', icon: 'mdi-human', value: lb ? fmtNum(lb.value) : null, unit: 'kg/m²', date: lb?.date, source: lb?.source, status: bmiCategory(lb?.value), trend: trendLine(bmi, 'puntos'), derived: lb?.derived },
-        { key: 'waist', label: 'Cintura', icon: 'mdi-tape-measure', value: lwa ? fmtNum(lwa.value, 0) : null, unit: 'cm', date: lwa?.date, source: lwa?.source, trend: trendLine(waist, 'cm', 0), optional: true },
+        { key: 'weight', label: tr('Peso'), icon: 'mdi-scale-bathroom', value: lw ? fmtNum(lw.value) : null, unit: 'kg', date: lw?.date, source: lw?.source, trend: trendLine(w, 'kg') },
+        { key: 'bmi', label: tr('IMC'), icon: 'mdi-human', value: lb ? fmtNum(lb.value) : null, unit: 'kg/m²', date: lb?.date, source: lb?.source, status: bmiCategory(lb?.value), trend: trendLine(bmi, tr('puntos')), derived: lb?.derived },
+        { key: 'waist', label: tr('Cintura'), icon: 'mdi-tape-measure', value: lwa ? fmtNum(lwa.value, 0) : null, unit: 'cm', date: lwa?.date, source: lwa?.source, trend: trendLine(waist, 'cm', 0), optional: true },
         lbp
-            ? { key: 'bp', label: 'Tensión arterial', icon: 'mdi-heart-pulse', value: `${fmtNum(lbp.value, 0)}/${fmtNum(lbp.value2, 0)}`, unit: 'mmHg', date: lbp.date, source: lbp.source, status: worst(rangeStatus('bp_sys', lbp.value), rangeStatus('bp_dia', lbp.value2)) }
-            : { key: 'bp', label: 'Tensión arterial', icon: 'mdi-heart-pulse', value: null, unit: 'mmHg', hint: reportedBp ? `Última reportada por el paciente: ${fmtNum(reportedBp.value, 0)}/${fmtNum(reportedBp.value2, 0)} mmHg (${fmtDate(reportedBp.date)})` : null },
-        simple('pulse', 'Frecuencia cardiaca', 'mdi-heart-outline', 'lpm', 0, 'hr'),
-        simple('glucose', 'Glucosa capilar', 'mdi-water-outline', 'mg/dL', 0, 'glucose'),
-        simple('sat', 'Saturación O₂', 'mdi-lungs', '%', 0, 'spo2'),
-        simple('temp', 'Temperatura', 'mdi-thermometer', '°C', 1, 'temp'),
+            ? { key: 'bp', label: tr('Tensión arterial'), icon: 'mdi-heart-pulse', value: `${fmtNum(lbp.value, 0)}/${fmtNum(lbp.value2, 0)}`, unit: 'mmHg', date: lbp.date, source: lbp.source, status: worst(rangeStatus('bp_sys', lbp.value), rangeStatus('bp_dia', lbp.value2)) }
+            : { key: 'bp', label: tr('Tensión arterial'), icon: 'mdi-heart-pulse', value: null, unit: 'mmHg', hint: reportedBp ? tr`Última reportada por el paciente: ${fmtNum(reportedBp.value, 0)}/${fmtNum(reportedBp.value2, 0)} mmHg (${fmtDate(reportedBp.date)})` : null },
+        simple('pulse', tr('Frecuencia cardiaca'), 'mdi-heart-outline', tr('lpm'), 0, 'hr'),
+        simple('glucose', tr('Glucosa capilar'), 'mdi-water-outline', 'mg/dL', 0, 'glucose'),
+        simple('sat', tr('Saturación O₂'), 'mdi-lungs', '%', 0, 'spo2'),
+        simple('temp', tr('Temperatura'), 'mdi-thermometer', '°C', 1, 'temp'),
     ].filter((t) => !t.optional || t.value !== null);
 });
 
 // ---------------------------------------------------------------- gráficas
 const weightSeries = computed(() => {
     const out = [];
-    if (vitals.value.weight?.length) out.push({ name: 'Registro clínico', slot: 0, points: vitals.value.weight });
-    if (reported.value.weight?.length) out.push({ name: 'Reportado por el paciente', slot: 0, dashed: true, points: reported.value.weight });
+    if (vitals.value.weight?.length) out.push({ name: tr('Registro clínico'), slot: 0, points: vitals.value.weight });
+    if (reported.value.weight?.length) out.push({ name: tr('Reportado por el paciente'), slot: 0, dashed: true, points: reported.value.weight });
     return out;
 });
-const bmiSeries = computed(() => (vitals.value.bmi?.length ? [{ name: 'IMC', slot: 0, points: vitals.value.bmi }] : []));
+const bmiSeries = computed(() => (vitals.value.bmi?.length ? [{ name: tr('IMC'), slot: 0, points: vitals.value.bmi }] : []));
 const bmiHasDerived = computed(() => (vitals.value.bmi ?? []).some((p) => p.derived));
 const bpSeries = computed(() => {
     const out = [];
     const clinical = vitals.value.bp ?? [];
     const rep = reported.value.bp ?? [];
     if (clinical.length) {
-        out.push({ name: 'Sistólica', slot: 0, points: clinical.map((p) => ({ date: p.date, value: p.value })) });
-        out.push({ name: 'Diastólica', slot: 1, points: clinical.map((p) => ({ date: p.date, value: p.value2 })) });
+        out.push({ name: tr('Sistólica'), slot: 0, points: clinical.map((p) => ({ date: p.date, value: p.value })) });
+        out.push({ name: tr('Diastólica'), slot: 1, points: clinical.map((p) => ({ date: p.date, value: p.value2 })) });
     }
     if (rep.length) {
-        out.push({ name: 'Sistólica (paciente)', slot: 0, dashed: true, points: rep.map((p) => ({ date: p.date, value: p.value })) });
-        out.push({ name: 'Diastólica (paciente)', slot: 1, dashed: true, points: rep.map((p) => ({ date: p.date, value: p.value2 })) });
+        out.push({ name: tr('Sistólica (paciente)'), slot: 0, dashed: true, points: rep.map((p) => ({ date: p.date, value: p.value })) });
+        out.push({ name: tr('Diastólica (paciente)'), slot: 1, dashed: true, points: rep.map((p) => ({ date: p.date, value: p.value2 })) });
     }
     return out;
 });
@@ -162,11 +165,11 @@ const sparkCoords = (points) => {
 const sparkPath = (points) => sparkCoords(points).map((c, idx) => `${idx ? 'L' : 'M'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
 const sparkEnd = (points) => last(sparkCoords(points));
 const FLAG = {
-    alto: { label: 'Alto', color: 'error', icon: 'mdi-arrow-up-bold' },
-    bajo: { label: 'Bajo', color: 'warning', icon: 'mdi-arrow-down-bold' },
+    alto: { label: tr('Alto'), color: 'error', icon: 'mdi-arrow-up-bold' },
+    bajo: { label: tr('Bajo'), color: 'warning', icon: 'mdi-arrow-down-bold' },
 };
 const deltaText = (t) => {
-    if (t.delta === null || t.delta === undefined || !t.previous) return 'Un solo registro';
+    if (t.delta === null || t.delta === undefined || !t.previous) return tr('Un solo registro');
     const sign = t.delta > 0 ? '↑' : t.delta < 0 ? '↓' : '=';
     return `${sign} ${fmtNum(Math.abs(t.delta), 2)} ${t.unit ?? ''} contra ${fmtDate(t.previous.date)}`.replace(/\s+/g, ' ');
 };
@@ -174,7 +177,7 @@ const deltaText = (t) => {
 // ---------------------------------------------------------------- estudios
 const STUDY_ICON = { biosignal: 'mdi-pulse', radiology: 'mdi-radiology-box' };
 
-const RANGE_LABEL = { bp_sys: 'T/A sistólica', bp_dia: 'T/A diastólica', hr: 'Frecuencia cardiaca', rr: 'Frecuencia respiratoria', temp: 'Temperatura', spo2: 'Saturación O₂', glucose: 'Glucosa', bmi: 'IMC' };
+const RANGE_LABEL = { bp_sys: tr('T/A sistólica'), bp_dia: tr('T/A diastólica'), hr: tr('Frecuencia cardiaca'), rr: tr('Frecuencia respiratoria'), temp: tr('Temperatura'), spo2: tr('Saturación O₂'), glucose: tr('Glucosa'), bmi: tr('IMC') };
 
 const hasAnything = computed(() => (summary.value.consultations_count ?? 0) > 0
     || weightSeries.value.length || bpSeries.value.length || labs.value.total > 0 || studies.value.length);
@@ -298,7 +301,7 @@ const hasAnything = computed(() => (summary.value.consultations_count ?? 0) > 0
                                 v-if="bmiSeries.length"
                                 :series="bmiSeries"
                                 unit="kg/m²"
-                                :band="{ from: 18.5, to: 24.9, label: 'Normal 18.5–24.9' }"
+                                :band="{ from: 18.5, to: 24.9, label: tr('Normal 18.5–24.9') }"
                                 aria-label="Evolución del índice de masa corporal"
                             />
                             <div v-else class="panel-empty">

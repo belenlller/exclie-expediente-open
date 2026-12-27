@@ -9,6 +9,9 @@
  * Una liga pegada pregunta si es visor de imagen o resultado.
  */
 import { ref, computed, watch } from 'vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     modelValue: { type: Boolean, default: false },
@@ -37,8 +40,8 @@ watch(() => props.modelValue, (abierta) => {
 })
 
 const grupos = computed(() => [
-    { key: 'estudios', titulo: 'Estudios y archivos', items: props.opciones.filter((o) => o.grupo === 'estudios') },
-    { key: 'herramientas', titulo: 'Herramientas', items: props.opciones.filter((o) => o.grupo === 'herramientas') },
+    { key: 'estudios', titulo: tr('Estudios y archivos'), items: props.opciones.filter((o) => o.grupo === 'estudios') },
+    { key: 'herramientas', titulo: tr('Herramientas'), items: props.opciones.filter((o) => o.grupo === 'herramientas') },
 ].filter((g) => g.items.length))
 
 function disponible(key) {
@@ -60,23 +63,23 @@ function recibirArchivo(archivo) {
     aviso.value = ''
     const ext = (archivo.name.split('.').pop() || '').toLowerCase()
     if (ext === 'zip') {
-        elegir('imagen', { archivo, reconocido: 'Reconocido como estudio de imagen.' })
+        elegir('imagen', { archivo, reconocido: tr('Reconocido como estudio de imagen.') })
         return
     }
     if (BIOSENALES.includes(ext)) {
-        elegir('biosenales', { archivo, reconocido: 'Reconocido como registro de bioseñales.' })
+        elegir('biosenales', { archivo, reconocido: tr('Reconocido como registro de bioseñales.') })
         return
     }
     const fotoNota = IMAGENES.includes(ext) && disponible('foto')
-        ? 'Si es una foto clínica, abre «Foto o video»: ahí eliges la consulta y el archivo.'
+        ? tr('Si es una foto clínica, abre «Foto o video»: ahí eliges la consulta y el archivo.')
         : ''
     // PDF o imagen: se pregunta una vez qué es.
     if (RESULTADO.includes(ext) && disponible('resultado')) {
-        pregunta.value = { titulo: `¿Qué es «${archivo.name}»?`, archivo, opciones: ['resultado'], nota: fotoNota }
+        pregunta.value = { titulo: tr`¿Qué es «${archivo.name}»?`, archivo, opciones: ['resultado'], nota: fotoNota }
     } else if (fotoNota) {
         aviso.value = fotoNota
     } else {
-        aviso.value = `No reconocí «${archivo.name}». Elige abajo qué vas a agregar.`
+        aviso.value = tr`No reconocí «${archivo.name}». Elige abajo qué vas a agregar.`
     }
 }
 
@@ -93,17 +96,17 @@ function alElegirArchivo(ev) {
 function usarLiga() {
     const url = liga.value.trim()
     if (!/^https?:\/\//i.test(url)) {
-        aviso.value = 'Pega una liga completa, que empiece con https://'
+        aviso.value = tr('Pega una liga completa, que empiece con https://')
         return
     }
     aviso.value = ''
     const posibles = ['imagen', 'resultado'].filter(disponible)
-    pregunta.value = { titulo: '¿Qué es esta liga?', liga: url, opciones: posibles }
+    pregunta.value = { titulo: tr('¿Qué es esta liga?'), liga: url, opciones: posibles }
 }
 
 const TEXTO_PREGUNTA = {
-    resultado: 'Resultado de laboratorio',
-    imagen: 'Estudio de imagen (liga del visor)',
+    resultado: tr('Resultado de laboratorio'),
+    imagen: tr('Estudio de imagen (liga del visor)'),
 }
 
 function responder(key) {

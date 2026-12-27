@@ -4,6 +4,9 @@ import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import CrudPage from '@/Components/V2/CrudPage.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   receipts: { type: Object, required: true },
@@ -13,10 +16,10 @@ const snackbar = useSnackbar()
 const { confirmDelete } = useConfirmDialog()
 
 const headers = [
-  { title: 'Folio', key: 'folio', width: 140 },
-  { title: 'Paciente', key: 'patient', sortable: false },
-  { title: 'Fecha', key: 'issued_at', width: 180 },
-  { title: 'Total', key: 'total_amount', width: 150, align: 'end' },
+  { title: tr('Folio'), key: 'folio', width: 140 },
+  { title: tr('Paciente'), key: 'patient', sortable: false },
+  { title: tr('Fecha'), key: 'issued_at', width: 180 },
+  { title: tr('Total'), key: 'total_amount', width: 150, align: 'end' },
 ]
 
 function handleCreate() {
@@ -35,8 +38,8 @@ async function handleDelete({ item }) {
   const confirmed = await confirmDelete(`Recibo ${item.folio}`)
   if (confirmed) {
     router.delete(route('admin.receipts.destroy', item.id), {
-      onSuccess: () => snackbar.showSuccess('Recibo eliminado'),
-      onError: () => snackbar.showError('No se pudo eliminar'),
+      onSuccess: () => snackbar.showSuccess(tr('Recibo eliminado')),
+      onError: () => snackbar.showError(tr('No se pudo eliminar')),
     })
   }
 }

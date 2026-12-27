@@ -3,6 +3,9 @@ import { ref, computed } from 'vue'
 import { Head, Link } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import EmptyState from '@/Components/V2/EmptyState.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineOptions({ layout: LayoutV2 })
 
@@ -14,7 +17,7 @@ const filter = ref('all')
 const types = computed(() => {
   const seen = new Map()
   props.documents.forEach(d => seen.set(d.type, d.type_label))
-  return [{ value: 'all', title: 'Todos' }, ...[...seen].map(([value, title]) => ({ value, title }))]
+  return [{ value: 'all', title: tr('Todos') }, ...[...seen].map(([value, title]) => ({ value, title }))]
 })
 const visible = computed(() => filter.value === 'all' ? props.documents : props.documents.filter(d => d.type === filter.value))
 

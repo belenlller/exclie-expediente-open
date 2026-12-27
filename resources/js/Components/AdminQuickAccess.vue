@@ -1,6 +1,9 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { router } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     visible: {
@@ -31,58 +34,58 @@ const routeExists = (name) => {
 
 const views = [
     {
-        category: 'Clínico',
+        category: tr('Clínico'),
         icon: 'mdi-hospital-box',
         color: 'error',
         items: [
-            { name: 'Pacientes', route: 'v2.patients.index', icon: 'mdi-account-group', desc: 'Lista y gestión de pacientes' },
-            { name: 'Nuevo Paciente', route: 'v2.patients.create', icon: 'mdi-account-plus', desc: 'Registrar paciente nuevo' },
-            { name: 'Consultas', route: 'v2.consultations.index', icon: 'mdi-stethoscope', desc: 'Historial de consultas' },
-            { name: 'Agenda', route: 'v2.clinical.agenda.index', icon: 'mdi-calendar', desc: 'Calendario de citas' },
-            { name: 'Médicos', route: 'v2.clinical.doctors.index', icon: 'mdi-doctor', desc: 'Directorio médico' },
-            { name: 'Diagnósticos', route: 'v2.clinical.diagnoses.index', icon: 'mdi-clipboard-list', desc: 'Catálogo CIE-11' },
-            { name: 'Pendientes', route: 'v2.consultations.pending-approval', icon: 'mdi-check-circle-outline', desc: 'Consultas por aprobar' },
+            { name: tr('Pacientes'), route: 'v2.patients.index', icon: 'mdi-account-group', desc: tr('Lista y gestión de pacientes') },
+            { name: tr('Nuevo Paciente'), route: 'v2.patients.create', icon: 'mdi-account-plus', desc: tr('Registrar paciente nuevo') },
+            { name: tr('Consultas'), route: 'v2.consultations.index', icon: 'mdi-stethoscope', desc: tr('Historial de consultas') },
+            { name: tr('Agenda'), route: 'v2.clinical.agenda.index', icon: 'mdi-calendar', desc: tr('Calendario de citas') },
+            { name: tr('Médicos'), route: 'v2.clinical.doctors.index', icon: 'mdi-doctor', desc: tr('Directorio médico') },
+            { name: tr('Diagnósticos'), route: 'v2.clinical.diagnoses.index', icon: 'mdi-clipboard-list', desc: tr('Catálogo CIE-11') },
+            { name: tr('Pendientes'), route: 'v2.consultations.pending-approval', icon: 'mdi-check-circle-outline', desc: tr('Consultas por aprobar') },
         ],
     },
     {
-        category: 'Administración',
+        category: tr('Administración'),
         icon: 'mdi-cog',
         color: 'primary',
         items: [
-            { name: 'Servicios', route: 'v2.admin.services.index', icon: 'mdi-briefcase', desc: 'Catálogo de servicios' },
-            { name: 'Recibos', route: 'v2.admin.receipts.index', icon: 'mdi-receipt-text', desc: 'Facturación y recibos' },
-            { name: 'Reportes', route: 'v2.admin.reports.index', icon: 'mdi-chart-bar', desc: 'Estadísticas e informes' },
-            { name: 'Plantillas', route: 'v2.admin.templates.index', icon: 'mdi-file-document-edit', desc: 'Diseño de documentos' },
+            { name: tr('Servicios'), route: 'v2.admin.services.index', icon: 'mdi-briefcase', desc: tr('Catálogo de servicios') },
+            { name: tr('Recibos'), route: 'v2.admin.receipts.index', icon: 'mdi-receipt-text', desc: tr('Facturación y recibos') },
+            { name: tr('Reportes'), route: 'v2.admin.reports.index', icon: 'mdi-chart-bar', desc: tr('Estadísticas e informes') },
+            { name: tr('Plantillas'), route: 'v2.admin.templates.index', icon: 'mdi-file-document-edit', desc: tr('Diseño de documentos') },
         ],
     },
     {
-        category: 'Usuarios',
+        category: tr('Usuarios'),
         icon: 'mdi-account-multiple',
         color: 'success',
         items: [
-            { name: 'Lista de Usuarios', route: 'v2.admin.users.index', icon: 'mdi-account-edit', desc: 'Gestión de usuarios' },
-            { name: 'Invitar Médicos', route: 'v2.invitations.index', icon: 'mdi-send', desc: 'Envío de invitaciones' },
-            { name: 'Mensajes', route: 'v2.messages.index', icon: 'mdi-email', desc: 'Centro de mensajes' },
+            { name: tr('Lista de Usuarios'), route: 'v2.admin.users.index', icon: 'mdi-account-edit', desc: tr('Gestión de usuarios') },
+            { name: tr('Invitar Médicos'), route: 'v2.invitations.index', icon: 'mdi-send', desc: tr('Envío de invitaciones') },
+            { name: tr('Mensajes'), route: 'v2.messages.index', icon: 'mdi-email', desc: tr('Centro de mensajes') },
         ],
     },
     {
-        category: 'Sistema',
+        category: tr('Sistema'),
         icon: 'mdi-wrench',
         color: 'secondary',
         items: [
-            { name: 'Debug del Sistema', route: 'v2.admin.debug.index', icon: 'mdi-bug', desc: 'Panel de diagnóstico' },
-            { name: 'Configuración', route: 'v2.settings.index', icon: 'mdi-cog', desc: 'Ajustes del sistema' },
-            { name: 'Catálogos', route: 'v2.catalogs.mx-postal-codes.index', icon: 'mdi-book-open-variant', desc: 'Códigos postales' },
-            { name: 'Estados', route: 'v2.catalogs.mx-states.index', icon: 'mdi-map', desc: 'Estados de México' },
+            { name: tr('Debug del Sistema'), route: 'v2.admin.debug.index', icon: 'mdi-bug', desc: tr('Panel de diagnóstico') },
+            { name: tr('Configuración'), route: 'v2.settings.index', icon: 'mdi-cog', desc: tr('Ajustes del sistema') },
+            { name: tr('Catálogos'), route: 'v2.catalogs.mx-postal-codes.index', icon: 'mdi-book-open-variant', desc: tr('Códigos postales') },
+            { name: tr('Estados'), route: 'v2.catalogs.mx-states.index', icon: 'mdi-map', desc: tr('Estados de México') },
         ],
     },
     {
-        category: 'Portal',
+        category: tr('Portal'),
         icon: 'mdi-cellphone',
         color: 'warning',
         items: [
-            { name: 'Mi Portal', route: 'v2.portal.index', icon: 'mdi-card-account-details', desc: 'Portal del paciente' },
-            { name: 'Compartidos', route: 'v2.patient-shares.doctor-index', icon: 'mdi-share-variant', desc: 'Pacientes compartidos' },
+            { name: tr('Mi Portal'), route: 'v2.portal.index', icon: 'mdi-card-account-details', desc: tr('Portal del paciente') },
+            { name: tr('Compartidos'), route: 'v2.patient-shares.doctor-index', icon: 'mdi-share-variant', desc: tr('Pacientes compartidos') },
         ],
     },
 ];

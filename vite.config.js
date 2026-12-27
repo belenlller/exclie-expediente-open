@@ -3,6 +3,11 @@ import laravel from 'laravel-vite-plugin';
 import vue from '@vitejs/plugin-vue';
 import vuetify from 'vite-plugin-vuetify';
 import AutoImport from 'unplugin-auto-import/vite';
+import { textosInterfaz } from './resources/js/i18n/interfaz/compilar/vite.js';
+
+// Idioma de las pantallas del médico y de administración: solo cambia lo que tiene traducción en
+// resources/js/i18n/interfaz/diccionarios (tools/i18n/MECANISMO.md).
+const textos = textosInterfaz();
 
 export default defineConfig({
     plugins: [
@@ -16,8 +21,12 @@ export default defineConfig({
                     base: null,
                     includeAbsolute: false,
                 },
+                compilerOptions: {
+                    nodeTransforms: [textos.transformarPlantilla],
+                },
             },
         }),
+        textos.plugin,
         // Vuetify plugin (optimizes Vuetify imports via tree-shaking)
         vuetify({
             autoImport: true,

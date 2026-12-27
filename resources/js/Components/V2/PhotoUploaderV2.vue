@@ -3,6 +3,9 @@ import { ref, onMounted } from 'vue';
 import { useSnackbar } from '@/composables/useSnackbar';
 import { useConfirmDialog } from '@/composables/useConfirmDialog';
 import axios from 'axios';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     consultationId: { type: Number, required: true },
@@ -77,12 +80,12 @@ function handleFileSelect(event) {
 async function uploadFile(file) {
     const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
     if (!allowedTypes.includes(file.type)) {
-        snackbar.show('Solo se permiten imágenes JPG, PNG o WebP.', 'warning');
+        snackbar.show(tr('Solo se permiten imágenes JPG, PNG o WebP.'), 'warning');
         return;
     }
 
     if (file.size > 10 * 1024 * 1024) {
-        snackbar.show('El archivo es demasiado grande. Máximo 10MB.', 'warning');
+        snackbar.show(tr('El archivo es demasiado grande. Máximo 10MB.'), 'warning');
         return;
     }
 
@@ -105,12 +108,12 @@ async function uploadFile(file) {
             images.value.unshift(response.data.image);
             notes.value = '';
             emit('image-added', response.data.image);
-            snackbar.show('Imagen subida correctamente', 'success');
+            snackbar.show(tr('Imagen subida correctamente'), 'success');
         } else {
-            snackbar.show(response.data.message || 'Error al subir la imagen.', 'error');
+            snackbar.show(response.data.message || tr('Error al subir la imagen.'), 'error');
         }
     } catch (error) {
-        const message = error.response?.data?.message || 'Error al subir la imagen.';
+        const message = error.response?.data?.message || tr('Error al subir la imagen.');
         snackbar.show(message, 'error');
     } finally {
         isUploading.value = false;
@@ -120,9 +123,9 @@ async function uploadFile(file) {
 
 async function deleteImage(image) {
     confirmDialog.open({
-        title: 'Eliminar imagen',
-        message: '¿Estás seguro de que deseas eliminar esta imagen? Esta acción no se puede deshacer.',
-        confirmText: 'Eliminar',
+        title: tr('Eliminar imagen'),
+        message: tr('¿Estás seguro de que deseas eliminar esta imagen? Esta acción no se puede deshacer.'),
+        confirmText: tr('Eliminar'),
         confirmColor: 'error',
         confirmIcon: 'mdi-delete',
         onConfirm: async () => {
@@ -136,12 +139,12 @@ async function deleteImage(image) {
                 if (response.data.success) {
                     images.value = images.value.filter((img) => img.id !== image.id);
                     emit('image-deleted', image);
-                    snackbar.show('Imagen eliminada', 'success');
+                    snackbar.show(tr('Imagen eliminada'), 'success');
                 } else {
-                    snackbar.show(response.data.message || 'Error al eliminar.', 'error');
+                    snackbar.show(response.data.message || tr('Error al eliminar.'), 'error');
                 }
             } catch (error) {
-                snackbar.show('Error al eliminar la imagen.', 'error');
+                snackbar.show(tr('Error al eliminar la imagen.'), 'error');
             }
         },
     });

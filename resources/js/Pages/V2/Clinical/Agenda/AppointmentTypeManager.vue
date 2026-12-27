@@ -2,6 +2,9 @@
 import { ref, nextTick } from 'vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   modelValue: { type: Array, default: () => [] },
@@ -43,7 +46,7 @@ function saveType() {
     })
     .catch(error => {
       if (error.response?.status === 422) errors.value = error.response.data.errors || {}
-      snackbar.showError('Error al crear el tipo de cita')
+      snackbar.showError(tr('Error al crear el tipo de cita'))
     })
     .finally(() => { saving.value = false })
 }
@@ -59,7 +62,7 @@ async function deleteType(type) {
       emit('update:modelValue', updated)
     })
     .catch(error => {
-      snackbar.showError(error.response?.data?.message || 'Error al eliminar el tipo')
+      snackbar.showError(error.response?.data?.message || tr('Error al eliminar el tipo'))
     })
 }
 </script>

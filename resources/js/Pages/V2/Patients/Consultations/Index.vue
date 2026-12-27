@@ -9,6 +9,9 @@ import EmptyState from '@/Components/V2/EmptyState.vue'
 import DeleteConsultationDialog from '@/Components/V2/DeleteConsultationDialog.vue'
 import ConsultationSaveErrors from '@/Components/V2/ConsultationSaveErrors.vue'
 import { useConsultationSaveErrors } from '@/composables/useConsultationSaveErrors'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     patient: { type: Object, required: true },
@@ -54,8 +57,8 @@ const doctorOptions = computed(() => [
 ])
 
 const visitKindOptions = [
-    { title: 'Primera vez', value: 'PRIMERA_VEZ' },
-    { title: 'Subsecuente', value: 'SUBSECUENTE' },
+    { title: tr('Primera vez'), value: 'PRIMERA_VEZ' },
+    { title: tr('Subsecuente'), value: 'SUBSECUENTE' },
 ]
 
 const dialogOpen = ref(false)
@@ -216,7 +219,7 @@ function formatDate(dateStr) {
                             <th style="width: 140px;">Fecha</th>
                             <th style="width: 180px;">Medico</th>
                             <th style="width: 120px;">Tipo</th>
-                            <th>Motivo</th>
+                            <th v-contexto:consulta>Motivo</th>
                             <th style="width: 160px;">Acciones</th>
                         </tr>
                     </thead>
@@ -283,11 +286,11 @@ function formatDate(dateStr) {
                             <v-text-field v-model="form.clinic_or_hospital" label="Clinica / Hospital" variant="outlined" density="compact" :error-messages="form.errors.clinic_or_hospital" />
                         </v-col>
                     </v-row>
-                    <v-text-field v-model="form.reason" label="Motivo" variant="outlined" density="compact" class="mb-3" :error-messages="form.errors.reason" />
+                    <v-text-field v-model="form.reason" label="Motivo" v-contexto:consulta variant="outlined" density="compact" class="mb-3" :error-messages="form.errors.reason" />
                     <v-textarea v-model="form.subjective" label="Subjetivo" variant="outlined" density="compact" rows="3" class="mb-3" :error-messages="form.errors.subjective" />
-                    <v-textarea v-model="form.objective" label="Objetivo" variant="outlined" density="compact" rows="3" class="mb-3" :error-messages="form.errors.objective" />
+                    <v-textarea v-model="form.objective" label="Objetivo" v-contexto:soap variant="outlined" density="compact" rows="3" class="mb-3" :error-messages="form.errors.objective" />
                     <v-textarea v-model="form.assessment" label="Evaluacion" variant="outlined" density="compact" rows="3" class="mb-3" :error-messages="form.errors.assessment" />
-                    <v-textarea v-model="form.plan" label="Plan" variant="outlined" density="compact" rows="3" :error-messages="form.errors.plan" />
+                    <v-textarea v-model="form.plan" label="Plan" v-contexto:soap variant="outlined" density="compact" rows="3" :error-messages="form.errors.plan" />
                 </v-card-text>
                 <v-card-actions class="pa-4 pt-0">
                     <v-spacer />

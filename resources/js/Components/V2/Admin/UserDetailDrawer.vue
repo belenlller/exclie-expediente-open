@@ -4,6 +4,9 @@ import axios from 'axios'
 import { router } from '@inertiajs/vue3'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
@@ -43,7 +46,7 @@ async function fetchDetail() {
     })
     detail.value = data
   } catch (e) {
-    error.value = e?.response?.data?.message || 'No se pudo cargar el detalle del usuario.'
+    error.value = e?.response?.data?.message || tr('No se pudo cargar el detalle del usuario.')
   } finally {
     loading.value = false
   }
@@ -102,9 +105,9 @@ function loginStatusColor(status) {
 }
 
 function loginStatusLabel(status) {
-  if (status === 'success') return 'Login'
-  if (status === 'failed') return 'Fallido'
-  if (status === 'logout') return 'Logout'
+  if (status === 'success') return tr('Login')
+  if (status === 'failed') return tr('Fallido')
+  if (status === 'logout') return tr('Logout')
   return status
 }
 
@@ -115,12 +118,12 @@ function deviceIcon(deviceType) {
 }
 
 function browserFromUA(ua) {
-  if (!ua) return 'Desconocido'
+  if (!ua) return tr('Desconocido')
   if (/Edg\//.test(ua)) return 'Edge'
   if (/Chrome\//.test(ua) && !/Edg\//.test(ua)) return 'Chrome'
   if (/Firefox\//.test(ua)) return 'Firefox'
   if (/Safari\//.test(ua) && !/Chrome\//.test(ua)) return 'Safari'
-  return 'Navegador'
+  return tr('Navegador')
 }
 
 const isMedico = computed(() => {
@@ -136,9 +139,9 @@ const isCurrentUserSelf = computed(() => {
 async function doImpersonate() {
   if (!detail.value) return
   const confirmed = await confirm({
-    title: `Impersonar a ${detail.value.user.name}`,
-    message: 'Vas a iniciar sesión como este usuario. Verás Exclie como él lo ve. Esta acción queda registrada.',
-    confirmText: 'Impersonar',
+    title: tr`Impersonar a ${detail.value.user.name}`,
+    message: tr('Vas a iniciar sesión como este usuario. Verás Exclie como él lo ve. Esta acción queda registrada.'),
+    confirmText: tr('Impersonar'),
     confirmColor: 'warning',
   })
   if (!confirmed) return
@@ -146,7 +149,7 @@ async function doImpersonate() {
   router.post(`/admin/users/${detail.value.user.id}/impersonate`, {}, {
     onError: (errs) => {
       const first = Object.values(errs || {})[0]
-      snackbar.showError(first || 'No se pudo impersonar.')
+      snackbar.showError(first || tr('No se pudo impersonar.'))
     },
   })
 }
@@ -154,9 +157,9 @@ async function doImpersonate() {
 async function doResetPassword() {
   if (!detail.value) return
   const confirmed = await confirm({
-    title: `Resetear contraseña de ${detail.value.user.name}`,
-    message: 'Se generará una contraseña temporal aleatoria. La verás una sola vez — guárdala y compártela al usuario por canal seguro.',
-    confirmText: 'Generar nueva',
+    title: tr`Resetear contraseña de ${detail.value.user.name}`,
+    message: tr('Se generará una contraseña temporal aleatoria. La verás una sola vez — guárdala y compártela al usuario por canal seguro.'),
+    confirmText: tr('Generar nueva'),
     confirmColor: 'primary',
   })
   if (!confirmed) return
@@ -169,16 +172,16 @@ async function doResetPassword() {
       userName: detail.value.user.name,
     }
   } catch (e) {
-    snackbar.showError(e?.response?.data?.error || 'No se pudo resetear la contraseña.')
+    snackbar.showError(e?.response?.data?.error || tr('No se pudo resetear la contraseña.'))
   }
 }
 
 async function doForceLogout() {
   if (!detail.value) return
   const confirmed = await confirm({
-    title: `Cerrar todas las sesiones de ${detail.value.user.name}`,
-    message: 'Se invalidarán todas sus sesiones activas. Tendrá que volver a iniciar sesión.',
-    confirmText: 'Cerrar sesiones',
+    title: tr`Cerrar todas las sesiones de ${detail.value.user.name}`,
+    message: tr('Se invalidarán todas sus sesiones activas. Tendrá que volver a iniciar sesión.'),
+    confirmText: tr('Cerrar sesiones'),
     confirmColor: 'error',
   })
   if (!confirmed) return
@@ -187,14 +190,14 @@ async function doForceLogout() {
     const { data } = await axios.post(`/admin/users/${detail.value.user.id}/force-logout`)
     snackbar.showSuccess(data.message)
   } catch (e) {
-    snackbar.showError(e?.response?.data?.error || 'No se pudieron cerrar las sesiones.')
+    snackbar.showError(e?.response?.data?.error || tr('No se pudieron cerrar las sesiones.'))
   }
 }
 
-function copyToClipboard(text, label = 'Copiado') {
+function copyToClipboard(text, label = tr('Copiado')) {
   navigator.clipboard.writeText(text).then(
     () => snackbar.showSuccess(label),
-    () => snackbar.showError('No se pudo copiar.'),
+    () => snackbar.showError(tr('No se pudo copiar.')),
   )
 }
 
@@ -212,11 +215,11 @@ async function submitAdjust() {
 
   const amount = Number(adjustDialog.value.amount)
   if (!amount || isNaN(amount)) {
-    adjustDialog.value.errors.amount = 'Ingresa un monto distinto de cero.'
+    adjustDialog.value.errors.amount = tr('Ingresa un monto distinto de cero.')
     return
   }
   if (!adjustDialog.value.reason?.trim()) {
-    adjustDialog.value.errors.reason = 'Especifica un motivo.'
+    adjustDialog.value.errors.reason = tr('Especifica un motivo.')
     return
   }
 
@@ -236,7 +239,7 @@ async function submitAdjust() {
     if (e?.response?.status === 422) {
       adjustDialog.value.errors = e.response.data?.errors || {}
     } else {
-      snackbar.showError(e?.response?.data?.message || 'No se pudo ajustar el saldo.')
+      snackbar.showError(e?.response?.data?.message || tr('No se pudo ajustar el saldo.'))
     }
   } finally {
     adjustDialog.value.submitting = false
@@ -252,10 +255,10 @@ function transactionColor(type) {
 }
 
 function transactionLabel(type) {
-  if (type === 'recharge') return 'Recarga'
-  if (type === 'bonus') return 'Bono'
-  if (type === 'adjustment') return 'Ajuste'
-  if (type === 'refund') return 'Reembolso'
+  if (type === 'recharge') return tr('Recarga')
+  if (type === 'bonus') return tr('Bono')
+  if (type === 'adjustment') return tr('Ajuste')
+  if (type === 'refund') return tr('Reembolso')
   return type
 }
 </script>
@@ -310,7 +313,7 @@ function transactionLabel(type) {
                 icon="mdi-content-copy"
                 variant="text"
                 size="x-small"
-                @click="copyToClipboard(detail.user.email, 'Email copiado')"
+                @click="copyToClipboard(detail.user.email, tr('Email copiado'))"
               />
             </div>
             <div class="d-flex ga-1 mt-1 flex-wrap">
@@ -374,7 +377,7 @@ function transactionLabel(type) {
       <!-- Tabs -->
       <v-tabs v-model="tab" color="primary" density="comfortable" align-tabs="start" show-arrows>
         <v-tab value="resumen" prepend-icon="mdi-view-dashboard-outline">Resumen</v-tab>
-        <v-tab value="actividad" prepend-icon="mdi-history">Actividad</v-tab>
+        <v-tab value="actividad" prepend-icon="mdi-history" v-contexto:bitacora>Actividad</v-tab>
         <v-tab v-if="isMedico" value="profesional" prepend-icon="mdi-stethoscope">Profesional</v-tab>
         <v-tab value="suscripcion" prepend-icon="mdi-credit-card-outline">Cuenta</v-tab>
         <v-tab value="acciones" prepend-icon="mdi-cog-outline">Acciones</v-tab>
@@ -670,7 +673,7 @@ function transactionLabel(type) {
                 <div v-else>
                   <v-row dense>
                     <v-col cols="6">
-                      <div class="text-caption">Estado</div>
+                      <div class="text-caption" v-contexto:estatus>Estado</div>
                       <v-chip
                         :color="detail.subscription.stripe_status === 'active' ? 'success' : 'warning'"
                         size="small"
@@ -684,7 +687,7 @@ function transactionLabel(type) {
                       <div class="text-body-2 font-weight-medium">{{ detail.subscription.type || '—' }}</div>
                     </v-col>
                     <v-col cols="12" sm="6">
-                      <div class="text-caption">Inicio</div>
+                      <div class="text-caption" v-contexto:horario>Inicio</div>
                       <div class="text-body-2">{{ formatDate(detail.subscription.created_at) }}</div>
                     </v-col>
                     <v-col cols="12" sm="6">
@@ -904,7 +907,7 @@ function transactionLabel(type) {
           variant="outlined"
           density="comfortable"
           append-inner-icon="mdi-content-copy"
-          @click:append-inner="copyToClipboard(tempPasswordDialog.password, 'Contraseña copiada')"
+          @click:append-inner="copyToClipboard(tempPasswordDialog.password, tr('Contraseña copiada'))"
         />
         <v-alert type="warning" variant="tonal" density="compact" class="mt-3">
           Compártela al usuario por un canal seguro y pídele cambiarla en su primer inicio de sesión.

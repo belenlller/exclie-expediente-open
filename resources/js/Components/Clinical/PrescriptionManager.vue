@@ -4,6 +4,9 @@ import axios from 'axios';
 import { debounce } from 'lodash';
 import { buildAllergyEntries, medicationAllergyConflicts } from '@/Utils/allergyMatch';
 import { detectarSustancias, grupoPropuesto } from '@/Utils/sustanciasControladas';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Array, default: () => [] },
@@ -119,12 +122,12 @@ const presentationOptions = [
 // 'NONE' is a sentinel for "no controlado" — backend normalizes to null on save
 // (Vuetify v-select renders nullish values as placeholder text, not as selected.)
 const controlledGroupOptions = [
-    { value: 'NONE', title: 'No controlado' },
-    { value: 'I', title: 'Grupo I — Estupefacientes (receta especial COFEPRIS)' },
-    { value: 'II', title: 'Grupo II — Psicotrópicos fuertes (receta separada, retiene farmacia)' },
-    { value: 'III', title: 'Grupo III — Benzodiacepinas / opioides menores (receta separada)' },
-    { value: 'IV', title: 'Grupo IV — Antibióticos / hormonales' },
-    { value: 'V', title: 'Grupo V — Venta libre con prescripción' },
+    { value: 'NONE', title: tr('No controlado') },
+    { value: 'I', title: tr('Grupo I — Estupefacientes (receta especial COFEPRIS)') },
+    { value: 'II', title: tr('Grupo II — Psicotrópicos fuertes (receta separada, retiene farmacia)') },
+    { value: 'III', title: tr('Grupo III — Benzodiacepinas / opioides menores (receta separada)') },
+    { value: 'IV', title: tr('Grupo IV — Antibióticos / hormonales') },
+    { value: 'V', title: tr('Grupo V — Venta libre con prescripción') },
 ];
 
 const groupChipColor = {
@@ -224,7 +227,7 @@ function addPrescription() {
     }
 
     if (!medicationName) {
-        alert('El medicamento es requerido');
+        alert(tr('El medicamento es requerido'));
         return;
     }
 
@@ -383,10 +386,10 @@ function rowConflicts(item) {
 // Campos que faltan para una receta completa (aviso, no bloquea)
 const missingFields = computed(() => {
     const missing = [];
-    if (!String(newPrescription.value.dosage || '').trim()) missing.push('dosis');
-    if (!String(newPrescription.value.frequency || '').trim()) missing.push('frecuencia');
-    if (!composeDuration(durationAmount.value, durationUnit.value)) missing.push('duración');
-    if (!newPrescription.value.route) missing.push('vía');
+    if (!String(newPrescription.value.dosage || '').trim()) missing.push(tr('dosis'));
+    if (!String(newPrescription.value.frequency || '').trim()) missing.push(tr('frecuencia'));
+    if (!composeDuration(durationAmount.value, durationUnit.value)) missing.push(tr('duración'));
+    if (!newPrescription.value.route) missing.push(tr('vía'));
     return missing;
 });
 
@@ -394,20 +397,20 @@ function rowMissing(item) {
     return ['dosage', 'frequency', 'duration', 'route'].filter((k) => !String(item[k] || '').trim());
 }
 
-const MISSING_LABEL = { dosage: 'dosis', frequency: 'frecuencia', duration: 'duración', route: 'vía' };
+const MISSING_LABEL = { dosage: tr('dosis'), frequency: tr('frecuencia'), duration: tr('duración'), route: tr('vía') };
 
 const frequencyItems = computed(() => [...new Set([...frequencyOptions, ...(historySuggestions.value.frequency || [])])]);
 
 const tableHeaders = [
-    { title: 'Medicamento', key: 'medication', sortable: false },
+    { title: tr('Medicamento'), key: 'medication', sortable: false },
     { title: 'COFEPRIS', key: 'controlled_group', sortable: false, width: 110 },
-    { title: 'Vía', key: 'route', sortable: false },
-    { title: 'Presentación', key: 'presentation', sortable: false },
-    { title: 'Dosis', key: 'dosage', sortable: false },
-    { title: 'Frecuencia', key: 'frequency', sortable: false },
-    { title: 'Duración', key: 'duration', sortable: false },
-    { title: 'Notas', key: 'notes', sortable: false },
-    { title: 'Acciones', key: 'actions', sortable: false, align: 'center' },
+    { title: tr('Vía'), key: 'route', sortable: false },
+    { title: tr('Presentación'), key: 'presentation', sortable: false },
+    { title: tr('Dosis'), key: 'dosage', sortable: false },
+    { title: tr('Frecuencia'), key: 'frequency', sortable: false },
+    { title: tr('Duración'), key: 'duration', sortable: false },
+    { title: tr('Notas'), key: 'notes', sortable: false },
+    { title: tr('Acciones'), key: 'actions', sortable: false, align: 'center' },
 ];
 </script>
 

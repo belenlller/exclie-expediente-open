@@ -1,5 +1,8 @@
 <script setup>
 import { useBlockModel } from './useBlockModel.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -8,16 +11,16 @@ const emit = defineEmits(['update:modelValue']);
 const { getDeep, setDeep } = useBlockModel(props, emit);
 
 const sintomas = [
-    { key: 'ronquido_habitual', label: 'Ronquido habitual' },
-    { key: 'pausas_respiratorias', label: 'Pausas respiratorias observadas' },
-    { key: 'somnolencia_diurna', label: 'Somnolencia diurna' },
-    { key: 'cefalea_matutina', label: 'Cefalea matutina' },
-    { key: 'disnea_esfuerzo', label: 'Disnea de esfuerzo' },
-    { key: 'dolor_toracico', label: 'Dolor torácico' },
-    { key: 'reflujo_agruras', label: 'Reflujo/Agruras frecuentes' },
-    { key: 'dolor_hipocondrio_derecho', label: 'Dolor hipocondrio derecho' },
-    { key: 'edema_piernas', label: 'Edema en piernas' },
-    { key: 'nicturia', label: 'Nicturia' },
+    { key: 'ronquido_habitual', label: tr('Ronquido habitual') },
+    { key: 'pausas_respiratorias', label: tr('Pausas respiratorias observadas') },
+    { key: 'somnolencia_diurna', label: tr('Somnolencia diurna') },
+    { key: 'cefalea_matutina', label: tr('Cefalea matutina') },
+    { key: 'disnea_esfuerzo', label: tr('Disnea de esfuerzo') },
+    { key: 'dolor_toracico', label: tr('Dolor torácico') },
+    { key: 'reflujo_agruras', label: tr('Reflujo/Agruras frecuentes') },
+    { key: 'dolor_hipocondrio_derecho', label: tr('Dolor hipocondrio derecho') },
+    { key: 'edema_piernas', label: tr('Edema en piernas') },
+    { key: 'nicturia', label: tr('Nicturia') },
 ];
 
 // Las escalas de somnolencia y de apnea con derechos de terceros no vienen en el repositorio: cada instalación

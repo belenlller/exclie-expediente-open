@@ -2,6 +2,9 @@
 import { computed } from 'vue'
 import { Head } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr, trEn } = useLocale()
 
 const props = defineProps({
   share: { type: Object, required: true },
@@ -16,12 +19,12 @@ const props = defineProps({
 })
 
 const categoryLabels = {
-  diagnoses: 'Diagnosticos',
-  studies: 'Estudios y Resultados',
-  prescriptions: 'Recetas',
-  antecedents: 'Antecedentes Medicos',
-  study_links: 'Enlaces de Estudios',
-  orders: 'Solicitudes de Laboratorio/Radiologia',
+  diagnoses: tr('Diagnosticos'),
+  studies: tr('Estudios y Resultados'),
+  prescriptions: trEn('portal')('Recetas'),
+  antecedents: tr('Antecedentes Medicos'),
+  study_links: tr('Enlaces de Estudios'),
+  orders: tr('Solicitudes de Laboratorio/Radiologia'),
 }
 
 /**

@@ -2,6 +2,9 @@
 // Selector de periodo del tablero (7 días a 12 meses), con la pastilla que se desliza como en la muestra aprobada.
 // Los periodos sin historia suficiente salen deshabilitados.
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 interface Opcion {
     id: string;
@@ -20,7 +23,7 @@ const emit = defineEmits<{
 }>();
 
 // En teléfono no caben los seis nombres completos.
-const CORTOS: Record<string, string> = { '7d': '7 d', '15d': '15 d', mes: 'Mes', '3m': '3 m', '6m': '6 m', '12m': '12 m' };
+const CORTOS: Record<string, string> = { '7d': '7 d', '15d': '15 d', mes: tr('Mes'), '3m': '3 m', '6m': '6 m', '12m': '12 m' };
 
 const grupo = ref<HTMLElement | null>(null);
 const pastilla = ref({ ancho: 0, x: 0 });

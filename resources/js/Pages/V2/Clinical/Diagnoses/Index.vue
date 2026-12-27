@@ -4,6 +4,9 @@ import { Head } from '@inertiajs/vue3'
 import { ref } from 'vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import EmptyState from '@/Components/V2/EmptyState.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr, trEn } = useLocale()
 
 const snackbar = useSnackbar()
 
@@ -20,18 +23,18 @@ const form = ref({
 })
 
 const codeSystemOptions = [
-    { title: 'CIE-11', value: 'cie11' },
-    { title: 'CIE-10', value: 'cie10' },
-    { title: 'Personal', value: 'custom' },
+    { title: tr('CIE-11'), value: 'cie11' },
+    { title: tr('CIE-10'), value: 'cie10' },
+    { title: trEn('diagnostico')('Personal'), value: 'custom' },
 ]
 
 let searchTimeout = null
 
 // El buscador regresa `type` (CIE10, CIE11, PERSONAL), no `code_system`.
 function systemLabel(item) {
-    if (item.type === 'PERSONAL') return 'Personal'
-    if (item.type === 'CIE10') return 'CIE-10'
-    if (item.type === 'CIE11') return 'CIE-11'
+    if (item.type === 'PERSONAL') return trEn('diagnostico')('Personal')
+    if (item.type === 'CIE10') return tr('CIE-10')
+    if (item.type === 'CIE11') return tr('CIE-11')
     return item.type || 'CIE'
 }
 
@@ -57,18 +60,18 @@ function openCreate() {
 
 function saveCustom() {
     if (!form.value.description.trim()) {
-        snackbar.showError('La descripcion es obligatoria')
+        snackbar.showError(tr('La descripcion es obligatoria'))
         return
     }
     saving.value = true
     axios.post(route('clinical.medical-catalogs.store'), form.value)
         .then(() => {
-            snackbar.showSuccess('Diagnostico creado')
+            snackbar.showSuccess(tr('Diagnostico creado'))
             dialogOpen.value = false
             if (search.value) onSearch(search.value)
         })
         .catch(error => {
-            snackbar.showError(error.response?.data?.message || 'Error al crear diagnostico')
+            snackbar.showError(error.response?.data?.message || tr('Error al crear diagnostico'))
         })
         .finally(() => { saving.value = false })
 }

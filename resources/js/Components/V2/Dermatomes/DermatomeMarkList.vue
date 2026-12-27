@@ -6,6 +6,9 @@
  * fila ilumina esa metámera en la figura y viceversa.
  */
 import { computed } from 'vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   marks: { type: Array, default: () => [] },
@@ -15,10 +18,10 @@ const props = defineProps({
 const emit = defineEmits(['edit', 'remove', 'hover'])
 
 const LADOS = {
-  left: 'Izq', right: 'Der', both: 'Ambos',
-  anterior: 'Ant', posterior: 'Post',
-  left_anterior: 'Izq/Ant', right_anterior: 'Der/Ant',
-  left_posterior: 'Izq/Post', right_posterior: 'Der/Post',
+  left: tr('Izq'), right: tr('Der'), both: tr('Ambos'),
+  anterior: tr('Ant'), posterior: tr('Post'),
+  left_anterior: tr('Izq/Ant'), right_anterior: tr('Der/Ant'),
+  left_posterior: tr('Izq/Post'), right_posterior: tr('Der/Post'),
 }
 
 const ordenadas = computed(() =>
@@ -68,7 +71,7 @@ const colorDolor = (n) => {
           <v-chip v-if="m.pain_level != null" :color="colorDolor(m.pain_level)" size="x-small" variant="tonal">
             {{ m.pain_level }}/10
           </v-chip>
-          <span v-if="m.pain_type" class="text-caption text-medium-emphasis">{{ m.pain_type }}</span>
+          <span v-if="m.pain_type" class="text-caption text-medium-emphasis">{{ tr(m.pain_type) }}</span>
           <v-chip v-if="LADOS[m.side]" size="x-small" variant="outlined">{{ LADOS[m.side] }}</v-chip>
         </v-list-item-title>
 

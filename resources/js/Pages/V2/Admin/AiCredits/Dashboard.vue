@@ -271,6 +271,9 @@
 import { ref, onMounted, watch, onUnmounted } from 'vue'
 import { Head, Link } from '@inertiajs/vue3'
 import { useTheme } from 'vuetify'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr, trEn } = useLocale()
 
 const props = defineProps({
   stats: Object,
@@ -283,10 +286,10 @@ const props = defineProps({
 
 // --- Navegaci&oacute;n admin tabs ---
 const adminTabs = [
-  { name: 'dashboard', label: 'Dashboard', icon: 'mdi-view-dashboard', href: route('v2.admin.ai-credits.dashboard') },
-  { name: 'users', label: 'Usuarios', icon: 'mdi-account-group', href: route('v2.admin.ai-credits.users') },
-  { name: 'models', label: 'Modelos', icon: 'mdi-robot', href: route('v2.admin.ai-credits.models') },
-  { name: 'profitability', label: 'Rentabilidad', icon: 'mdi-chart-areaspline', href: route('v2.admin.ai-credits.profitability') },
+  { name: 'dashboard', label: tr('Dashboard'), icon: 'mdi-view-dashboard', href: route('v2.admin.ai-credits.dashboard') },
+  { name: 'users', label: tr('Usuarios'), icon: 'mdi-account-group', href: route('v2.admin.ai-credits.users') },
+  { name: 'models', label: tr('Modelos'), icon: 'mdi-robot', href: route('v2.admin.ai-credits.models') },
+  { name: 'profitability', label: tr('Rentabilidad'), icon: 'mdi-chart-areaspline', href: route('v2.admin.ai-credits.profitability') },
 ]
 
 function isCurrentPage(name) {
@@ -295,30 +298,30 @@ function isCurrentPage(name) {
 
 // --- Table headers ---
 const modelHeaders = [
-  { title: 'Modelo', key: 'model_name' },
-  { title: 'Proveedor', key: 'provider' },
-  { title: 'Peticiones', key: 'peticiones', align: 'end' },
-  { title: 'Cr\u00e9ditos', key: 'creditos', align: 'end' },
-  { title: 'Costo USD', key: 'costo_usd', align: 'end' },
-  { title: 'Tokens', key: 'tokens', align: 'end' },
+  { title: tr('Modelo'), key: 'model_name' },
+  { title: tr('Proveedor'), key: 'provider' },
+  { title: tr('Peticiones'), key: 'peticiones', align: 'end' },
+  { title: tr('Cr\u00e9ditos'), key: 'creditos', align: 'end' },
+  { title: tr('Costo USD'), key: 'costo_usd', align: 'end' },
+  { title: tr('Tokens'), key: 'tokens', align: 'end' },
 ]
 
 const topUsersHeaders = [
-  { title: 'Nombre', key: 'name' },
-  { title: 'Email', key: 'email' },
-  { title: 'Peticiones', key: 'peticiones', align: 'end' },
-  { title: 'Cr\u00e9ditos', key: 'creditos', align: 'end' },
-  { title: 'Costo USD', key: 'costo_usd', align: 'end' },
-  { title: 'Saldo', key: 'balance', align: 'end' },
+  { title: tr('Nombre'), key: 'name' },
+  { title: tr('Email'), key: 'email' },
+  { title: tr('Peticiones'), key: 'peticiones', align: 'end' },
+  { title: tr('Cr\u00e9ditos'), key: 'creditos', align: 'end' },
+  { title: tr('Costo USD'), key: 'costo_usd', align: 'end' },
+  { title: tr('Saldo'), key: 'balance', align: 'end' },
 ]
 
 const rechargeHeaders = [
-  { title: 'Usuario', key: 'user_name' },
-  { title: 'Cr\u00e9ditos', key: 'credits', align: 'end' },
-  { title: 'Monto USD', key: 'amount_usd', align: 'end' },
-  { title: 'M\u00e9todo', key: 'payment_method' },
-  { title: 'Estado', key: 'status' },
-  { title: 'Cu\u00e1ndo', key: 'created_at_human' },
+  { title: tr('Usuario'), key: 'user_name' },
+  { title: tr('Cr\u00e9ditos'), key: 'credits', align: 'end' },
+  { title: tr('Monto USD'), key: 'amount_usd', align: 'end' },
+  { title: tr('M\u00e9todo'), key: 'payment_method' },
+  { title: trEn('estatus')('Estado'), key: 'status' },
+  { title: tr('Cu\u00e1ndo'), key: 'created_at_human' },
 ]
 
 // --- Recharge status helpers ---
@@ -334,10 +337,10 @@ function rechargeStatusColor(status) {
 
 function rechargeStatusLabel(status) {
   const labels = {
-    completed: 'Completada',
-    pending: 'Pendiente',
-    failed: 'Fallida',
-    refunded: 'Reembolsada',
+    completed: tr('Completada'),
+    pending: tr('Pendiente'),
+    failed: tr('Fallida'),
+    refunded: tr('Reembolsada'),
   }
   return labels[status] || status
 }
@@ -372,7 +375,7 @@ async function renderChart() {
       labels,
       datasets: [
         {
-          label: 'Cr\u00e9ditos',
+          label: tr('Cr\u00e9ditos'),
           data: creditosData,
           backgroundColor: isDark ? 'rgba(0, 137, 123, 0.6)' : 'rgba(0, 137, 123, 0.5)',
           borderColor: 'rgba(0, 137, 123, 1)',
@@ -382,7 +385,7 @@ async function renderChart() {
           order: 2,
         },
         {
-          label: 'Costo USD',
+          label: tr('Costo USD'),
           data: costoData,
           type: 'line',
           borderColor: isDark ? 'rgba(239, 83, 80, 0.9)' : 'rgba(211, 47, 47, 0.9)',
@@ -427,7 +430,7 @@ async function renderChart() {
           type: 'linear',
           position: 'left',
           beginAtZero: true,
-          title: { display: true, text: 'Cr\u00e9ditos', color: textColor },
+          title: { display: true, text: tr('Cr\u00e9ditos'), color: textColor },
           grid: { color: gridColor },
           ticks: { color: textColor },
         },
@@ -435,7 +438,7 @@ async function renderChart() {
           type: 'linear',
           position: 'right',
           beginAtZero: true,
-          title: { display: true, text: 'Costo USD ($)', color: textColor },
+          title: { display: true, text: tr('Costo USD ($)'), color: textColor },
           grid: { drawOnChartArea: false },
           ticks: {
             color: textColor,

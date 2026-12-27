@@ -6,6 +6,9 @@ import { ref } from 'vue'
 import { Head, Link } from '@inertiajs/vue3'
 import axios from 'axios'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineOptions({ layout: LayoutV2 })
 
@@ -17,8 +20,8 @@ const props = defineProps({
 })
 
 const kindMeta = {
-  psicologico: { label: 'Acompañante (psicológico)', color: 'deep-purple', icon: 'mdi-hand-heart' },
-  mip: { label: 'MIP (asistente médico)', color: 'primary', icon: 'mdi-heart-pulse' },
+  psicologico: { label: tr('Acompañante (psicológico)'), color: 'deep-purple', icon: 'mdi-hand-heart' },
+  mip: { label: tr('MIP (asistente médico)'), color: 'primary', icon: 'mdi-heart-pulse' },
 }
 
 // Resumen de síntomas para el médico (solo pláticas MIP)
@@ -36,7 +39,7 @@ async function generateSummary() {
     summary.value = data.summary
     summaryLabel.value = data.label
   } catch (e) {
-    summaryError.value = e.response?.data?.message || 'No se pudo generar el resumen.'
+    summaryError.value = e.response?.data?.message || tr('No se pudo generar el resumen.')
   } finally {
     summarizing.value = false
   }

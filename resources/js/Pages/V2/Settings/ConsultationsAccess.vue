@@ -3,6 +3,9 @@ import { ref, watch } from 'vue'
 import { Head, router } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   users: { type: Object, required: true },
@@ -40,12 +43,12 @@ function toggleAccess(user) {
         user.has_advanced_access = newValue
         snackbar.showSuccess(
           newValue
-            ? `Permiso otorgado a ${user.name}`
-            : `Permiso revocado de ${user.name}`
+            ? tr`Permiso otorgado a ${user.name}`
+            : tr`Permiso revocado de ${user.name}`
         )
       },
       onError: () => {
-        snackbar.showError('No se pudo actualizar el permiso')
+        snackbar.showError(tr('No se pudo actualizar el permiso'))
       },
       onFinish: () => {
         togglingId.value = null

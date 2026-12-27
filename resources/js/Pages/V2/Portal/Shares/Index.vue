@@ -5,6 +5,9 @@ import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import EmptyState from '@/Components/V2/EmptyState.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   patient: { type: Object, required: true },
@@ -43,7 +46,7 @@ function getStatusColor(status) {
 }
 
 function getStatusLabel(status) {
-  const labels = { pending: 'Pendiente', active: 'Activo', revoked: 'Revocado', expired: 'Expirado' }
+  const labels = { pending: tr('Pendiente'), active: tr('Activo'), revoked: tr('Revocado'), expired: tr('Expirado') }
   return labels[status] || status
 }
 
@@ -68,27 +71,27 @@ function submitShare() {
         showShareDialog.value = true
       }
 
-      snackbar.showSuccess('Informacion compartida correctamente')
+      snackbar.showSuccess(tr('Informacion compartida correctamente'))
     },
   })
 }
 
 async function revokeShare(share) {
   const ok = await confirm.open(
-    'Revocar acceso',
-    '¿Estas seguro de revocar este acceso? El medico ya no podra ver tu informacion.',
+    tr('Revocar acceso'),
+    tr('¿Estas seguro de revocar este acceso? El medico ya no podra ver tu informacion.'),
   )
   if (!ok) return
 
   router.delete(route('portal.patient-shares.revoke', share.id), {
     preserveScroll: true,
-    onSuccess: () => snackbar.showSuccess('Acceso revocado'),
+    onSuccess: () => snackbar.showSuccess(tr('Acceso revocado')),
   })
 }
 
 function copyToClipboard(text) {
   navigator.clipboard.writeText(text)
-  snackbar.showSuccess('Enlace copiado al portapapeles')
+  snackbar.showSuccess(tr('Enlace copiado al portapapeles'))
 }
 
 function openWhatsApp(url) {
@@ -96,10 +99,10 @@ function openWhatsApp(url) {
 }
 
 const statCards = computed(() => [
-  { label: 'Total Compartidos', value: props.stats.total || 0, color: 'primary', icon: 'mdi-share-variant' },
-  { label: 'Activos', value: props.stats.active || 0, color: 'success', icon: 'mdi-check-circle' },
-  { label: 'Pendientes', value: props.stats.pending || 0, color: 'warning', icon: 'mdi-clock-outline' },
-  { label: 'Revocados', value: props.stats.revoked || 0, color: 'error', icon: 'mdi-cancel' },
+  { label: tr('Total Compartidos'), value: props.stats.total || 0, color: 'primary', icon: 'mdi-share-variant' },
+  { label: tr('Activos'), value: props.stats.active || 0, color: 'success', icon: 'mdi-check-circle' },
+  { label: tr('Pendientes'), value: props.stats.pending || 0, color: 'warning', icon: 'mdi-clock-outline' },
+  { label: tr('Revocados'), value: props.stats.revoked || 0, color: 'error', icon: 'mdi-cancel' },
 ])
 </script>
 
@@ -167,7 +170,7 @@ const statCards = computed(() => [
             <tr>
               <th>Medico</th>
               <th>Informacion Compartida</th>
-              <th>Estado</th>
+              <th v-contexto:estatus>Estado</th>
               <th>Fecha</th>
               <th>Acciones</th>
             </tr>

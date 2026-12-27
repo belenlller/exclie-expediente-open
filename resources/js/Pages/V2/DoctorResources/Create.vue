@@ -3,6 +3,9 @@ import { ref, computed } from 'vue'
 import { Head, useForm, router } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineOptions({ layout: LayoutV2 })
 
@@ -68,13 +71,13 @@ function submit() {
   if (isEditing.value) {
     form.put(route('v2.clinical.doctor-resources.update', props.resource.id), {
       preserveScroll: true,
-      onSuccess: () => showSuccess('Recurso actualizado'),
+      onSuccess: () => showSuccess(tr('Recurso actualizado')),
     })
   } else {
     form.post(route('v2.clinical.doctor-resources.store'), {
       preserveScroll: true,
       onSuccess: () => {
-        showSuccess('Recurso creado')
+        showSuccess(tr('Recurso creado'))
         form.reset()
       },
     })

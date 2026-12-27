@@ -7,6 +7,9 @@
 import { computed } from 'vue'
 import { fechaLegible } from './fechas'
 import { MODOS, SEGUNDOS } from './useResumenPlegable'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     summary: { type: Object, default: () => ({}) },
@@ -30,7 +33,7 @@ const avanceAro = computed(() => CIRCUNFERENCIA * (1 - props.resta / SEGUNDOS))
 
 function desde(dx) {
     if (!dx.since) return null
-    return dx.since === dx.last ? `${fechaLegible(dx.since, { corto: true })}` : `desde ${fechaLegible(dx.since, { corto: true })}`
+    return dx.since === dx.last ? `${fechaLegible(dx.since, { corto: true })}` : tr`desde ${fechaLegible(dx.since, { corto: true })}`
 }
 </script>
 
@@ -62,7 +65,7 @@ function desde(dx) {
                         <v-list-item
                             v-for="m in MODOS"
                             :key="m.value"
-                            :title="m.title"
+                            :title="tr(m.title)"
                             :active="modo === m.value"
                             color="primary"
                             @click="emit('update:modo', m.value)"
@@ -81,7 +84,7 @@ function desde(dx) {
                 <div class="signos">
                     <div v-for="s in signos.items" :key="s.key" class="signo" :class="{ 'signo--fuera': s.status === 'fuera' }">
                         <b class="num">{{ s.value }}<small v-if="s.unit && s.key !== 'bp'"> {{ s.unit }}</small></b>
-                        <span>{{ s.label }}<template v-if="s.status === 'fuera'"> · fuera de rango</template><template v-else-if="s.status === 'vigilar'"> · vigilar</template></span>
+                        <span>{{ tr(s.label) }}<template v-if="s.status === 'fuera'"> · fuera de rango</template><template v-else-if="s.status === 'vigilar'"> · vigilar</template></span>
                     </div>
                 </div>
             </template>

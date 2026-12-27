@@ -7,6 +7,9 @@
 import { computed } from 'vue'
 import { normalizePhoneForWhatsApp } from '@/Utils/whatsapp'
 import { fechaLegible } from './fechas'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     patient: { type: Object, required: true },
@@ -22,18 +25,18 @@ const nombre = computed(() =>
     [props.patient.first_name, props.patient.paternal_last_name, props.patient.maternal_last_name].filter(Boolean).join(' ')
 )
 const iniciales = computed(() => `${props.patient.first_name?.[0] || ''}${props.patient.paternal_last_name?.[0] || ''}`.toUpperCase())
-const sexo = computed(() => ({ F: 'Mujer', M: 'Hombre' })[props.patient.sex] || null)
-const edad = computed(() => (Number.isInteger(props.patient.age) ? `${props.patient.age} ${props.patient.age === 1 ? 'año' : 'años'}` : null))
+const sexo = computed(() => ({ F: tr('Mujer'), M: tr('Hombre') })[props.patient.sex] || null)
+const edad = computed(() => (Number.isInteger(props.patient.age) ? `${props.patient.age} ${props.patient.age === 1 ? tr('año') : tr('años')}` : null))
 
 const datos = computed(() => [
-    props.patient.birth_date ? fechaLegible(String(props.patient.birth_date).slice(0, 10)) : 'Sin fecha de nacimiento',
+    props.patient.birth_date ? fechaLegible(String(props.patient.birth_date).slice(0, 10)) : tr('Sin fecha de nacimiento'),
     edad.value,
     sexo.value,
 ].filter(Boolean))
 
-const GRAVEDAD = { ANAFILAXIA: 'anafilaxia', GRAVE: 'grave', MODERADA: 'moderada', LEVE: 'leve' }
+const GRAVEDAD = { ANAFILAXIA: tr('anafilaxia'), GRAVE: tr('grave'), MODERADA: tr('moderada'), LEVE: tr('leve') }
 const alergias = computed(() => (props.allergyState?.allergies || []).map((a) => ({
-    texto: `Alergia: ${a.allergen}${GRAVEDAD[a.severity] && a.severity !== 'LEVE' ? ` (${GRAVEDAD[a.severity]})` : ''}`,
+    texto: tr`Alergia: ${a.allergen}${GRAVEDAD[a.severity] && a.severity !== 'LEVE' ? tr` (${GRAVEDAD[a.severity]})` : ''}`,
     porConfirmar: a.source === 'paciente',
 })))
 

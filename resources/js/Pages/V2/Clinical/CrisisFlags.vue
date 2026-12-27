@@ -3,14 +3,17 @@
 // nunca el contenido de la plática (promesa del consentimiento).
 import { Head, router } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineOptions({ layout: LayoutV2 })
 
 defineProps({ flags: { type: Array, default: () => [] } })
 
 const levelMeta = {
-  crisis: { label: 'CRISIS', color: 'error', icon: 'mdi-alert-octagon' },
-  elevated: { label: 'Elevado', color: 'warning', icon: 'mdi-alert' },
+  crisis: { label: tr('CRISIS'), color: 'error', icon: 'mdi-alert-octagon' },
+  elevated: { label: tr('Elevado'), color: 'warning', icon: 'mdi-alert' },
 }
 
 function fmt(dt) {

@@ -3,6 +3,9 @@ import { computed, nextTick, onMounted, ref } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
 import { leerPreferencia, guardarPreferencia, urlConParametros, debeRedirigir } from './consultaDocumento.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 // Para montar en Pages/V2/Consultations/Create.vue (lo monta Auditoría al integrar). Ofrece, discreto, probar la
 // pantalla nueva; si el médico ya la eligió (preferencia en este navegador, por usuario), lo lleva a ella
@@ -36,7 +39,7 @@ function destino() {
 }
 
 function ir() {
-    if (hayCambios() && !window.confirm('Lo que capturaste aquí (textos, signos, alergias y lo demás) no pasa a la pantalla nueva. ¿Abrirla de todos modos?')) return;
+    if (hayCambios() && !window.confirm(tr('Lo que capturaste aquí (textos, signos, alergias y lo demás) no pasa a la pantalla nueva. ¿Abrirla de todos modos?'))) return;
     redirigiendo.value = true;
     router.visit(destino(), {
         replace: true,
@@ -45,7 +48,7 @@ function ir() {
 }
 
 function probar() {
-    if (hayCambios() && !window.confirm('Lo que capturaste aquí (textos, signos, alergias y lo demás) no pasa a la pantalla nueva. ¿Abrirla de todos modos?')) return;
+    if (hayCambios() && !window.confirm(tr('Lo que capturaste aquí (textos, signos, alergias y lo demás) no pasa a la pantalla nueva. ¿Abrirla de todos modos?'))) return;
     guardarPreferencia(almacen('localStorage'), userId.value, true);
     debeRedirigir(almacen('sessionStorage'));
     redirigiendo.value = true;

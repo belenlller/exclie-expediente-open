@@ -6,6 +6,9 @@
  */
 import { ref, computed, watch } from 'vue'
 import axios from 'axios'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     patientId: { type: [Number, String], required: true },
@@ -76,7 +79,7 @@ async function uploadBiosignal() {
             { upload_uuid, study_id, total_chunks: totalChunks },
         )
         if (completeResponse.data?.status === 'failed') {
-            biosignalUploadError.value = completeResponse.data.error_message || 'El archivo se recibió, pero no se pudo leer.'
+            biosignalUploadError.value = completeResponse.data.error_message || tr('El archivo se recibió, pero no se pudo leer.')
         }
 
         biosignalFiles.value = null
@@ -92,7 +95,7 @@ async function uploadBiosignal() {
             data?.errors?.chunk?.[0] ||
             data?.error ||
             data?.message ||
-            'Error al subir el archivo.'
+            tr('Error al subir el archivo.')
     } finally {
         biosignalUploading.value = false
     }
@@ -125,11 +128,11 @@ async function uploadBiosignal() {
                 <v-select
                     v-model="biosignalSpecialty"
                     :items="[
-                        { title: 'Auto-detectar', value: '' },
-                        { title: 'Neurología', value: 'neurologia' },
-                        { title: 'Cardiología', value: 'cardiologia' },
-                        { title: 'Ginecología', value: 'ginecologia' },
-                        { title: 'General', value: 'general' },
+                        { title: tr('Auto-detectar'), value: '' },
+                        { title: tr('Neurología'), value: 'neurologia' },
+                        { title: tr('Cardiología'), value: 'cardiologia' },
+                        { title: tr('Ginecología'), value: 'ginecologia' },
+                        { title: tr('General'), value: 'general' },
                     ]"
                     variant="outlined"
                     density="compact"

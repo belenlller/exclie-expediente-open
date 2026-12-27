@@ -2,6 +2,9 @@
 import { ref, onBeforeUnmount } from 'vue';
 import axios from 'axios';
 import { useSnackbar } from '@/composables/useSnackbar';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const emit = defineEmits(['extracted']);
 
@@ -34,7 +37,7 @@ async function openCamera() {
             }
         });
     } catch (e) {
-        cameraError.value = 'No se pudo acceder a la cámara. Revisa los permisos del navegador o usa "Subir imagen".';
+        cameraError.value = tr('No se pudo acceder a la cámara. Revisa los permisos del navegador o usa "Subir imagen".');
     }
 }
 
@@ -87,7 +90,7 @@ async function submitPhoto(blob, filename) {
         });
 
         if (!data.success) {
-            error.value = data.message || 'No se pudo leer el documento.';
+            error.value = data.message || tr('No se pudo leer el documento.');
             return;
         }
 
@@ -96,12 +99,12 @@ async function submitPhoto(blob, filename) {
             warnings: data.warnings || [],
         };
         emit('extracted', data);
-        snackbar.success('Datos del INE aplicados al formulario. Revisa cada campo antes de guardar.');
+        snackbar.success(tr('Datos del INE aplicados al formulario. Revisa cada campo antes de guardar.'));
     } catch (e) {
         error.value =
             e.response?.data?.message
             || e.response?.data?.errors?.photo?.[0]
-            || 'No se pudo procesar el documento. Intenta de nuevo.';
+            || tr('No se pudo procesar el documento. Intenta de nuevo.');
     } finally {
         processing.value = false;
     }

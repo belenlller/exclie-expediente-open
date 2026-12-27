@@ -1,5 +1,8 @@
 <script setup>
 import { useBlockModel } from './useBlockModel.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr, trEn } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -8,16 +11,16 @@ const emit = defineEmits(['update:modelValue']);
 const { getDeep, setDeep, toNumber } = useBlockModel(props, emit);
 
 const frecuenciaOptions = [
-    { title: 'Nunca', value: 'nunca' },
-    { title: 'Ocasional', value: 'ocasional' },
-    { title: 'Semanal', value: 'semanal' },
-    { title: 'Diario', value: 'diario' },
+    { title: tr('Nunca'), value: 'nunca' },
+    { title: tr('Ocasional'), value: 'ocasional' },
+    { title: tr('Semanal'), value: 'semanal' },
+    { title: tr('Diario'), value: 'diario' },
 ];
 
 const antojosOptions = [
-    { title: 'Dulce', value: 'dulce' },
-    { title: 'Salado', value: 'salado' },
-    { title: 'Mixto', value: 'mixto' },
+    { title: tr('Dulce'), value: 'dulce' },
+    { title: tr('Salado'), value: 'salado' },
+    { title: trEn('antojo')('Mixto'), value: 'mixto' },
 ];
 </script>
 

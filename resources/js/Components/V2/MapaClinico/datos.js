@@ -3,6 +3,7 @@
 // Todo texto que sale de aquí se pinta con interpolación de Vue, nunca como HTML.
 
 import { dia, fechaCorta, fechaLarga, MES } from './escala.js'
+import { tr } from '../../../i18n/interfaz/index.js'
 
 /** «mar 2026». */
 export function mesAnio(iso) {
@@ -65,7 +66,7 @@ export function nombreDe(key, idx) {
     if (idx.dx.has(key)) return idx.dx.get(key).label
     if (idx.tx.has(key)) return idx.tx.get(key).label
     const c = CARRILES_ESTUDIO.find((x) => x.key === key) || SIGNOS.find((x) => x.key === key)
-    return c ? c.nombre : key
+    return c ? tr(c.nombre) : key
 }
 
 /**
@@ -150,9 +151,9 @@ export function relacionesDe(key, idx) {
 /** En qué se basa una relación, en palabras: siempre dice cuántas consultas la sostienen. */
 export function textoFirmeza(r) {
     const consultas = (n) => `${n} ${n === 1 ? 'consulta' : 'consultas'}`
-    if (r.firme) return `firme: fue el único diagnóstico en ${r.solas} de ${consultas(r.juntas)} en que se anotaron juntos`
-    if (!r.solas) return `dudosa: siempre junto con otros diagnósticos (${consultas(r.juntas)})`
-    return `dudosa: fue el único diagnóstico solo en ${r.solas} de ${consultas(r.juntas)} en que se anotaron juntos`
+    if (r.firme) return tr`firme: fue el único diagnóstico en ${r.solas} de ${consultas(r.juntas)} en que se anotaron juntos`
+    if (!r.solas) return tr`dudosa: siempre junto con otros diagnósticos (${consultas(r.juntas)})`
+    return tr`dudosa: fue el único diagnóstico solo en ${r.solas} de ${consultas(r.juntas)} en que se anotaron juntos`
 }
 
 /** Texto de un tramo o una marca de receta. */
@@ -161,10 +162,10 @@ export function textoTramo(seg, anioRef = null) {
     if (seg.kind === 'duration') {
         const al = fechaCorta(dia(seg.end), anioRef)
         const n = seg.visits?.length || 1
-        if (n > 1) return `Del ${de} al ${al}: ${n} recetas con duración escrita, unidas porque entre una y otra pasaron a lo más 7 días`
-        return `Del ${de} al ${al}, según la duración escrita`
+        if (n > 1) return tr`Del ${de} al ${al}: ${n} recetas con duración escrita, unidas porque entre una y otra pasaron a lo más 7 días`
+        return tr`Del ${de} al ${al}, según la duración escrita`
     }
-    return `Recetado el ${de}; la duración escrita no se pudo leer`
+    return tr`Recetado el ${de}; la duración escrita no se pudo leer`
 }
 
 /**
@@ -182,45 +183,45 @@ export function cambiosDeVisita(v, idx) {
     // (nunca otra consulta del mismo día): así una consulta de otro médico no hace que algo «deje de estar».
     const cuandoAntes = c.previous_rx_date ? fechaCorta(dia(c.previous_rx_date), anio) : ''
 
-    if (c.dx_new?.length) out.push({ texto: `Primera vez que se anota: ${nombres(c.dx_new)}` })
+    if (c.dx_new?.length) out.push({ texto: tr`Primera vez que se anota: ${nombres(c.dx_new)}` })
     if (v.surgical_note) {
         const p = v.surgical_note.procedure || v.surgical_note.diagnosis
-        out.push({ texto: p ? `Nota quirúrgica: ${p}` : 'Nota quirúrgica' })
+        out.push({ texto: p ? tr`Nota quirúrgica: ${p}` : tr('Nota quirúrgica') })
     }
     if (c.no_prescription) {
-        out.push({ texto: 'Sin receta en esta visita' })
+        out.push({ texto: tr('Sin receta en esta visita') })
     } else {
-        if (c.rx_new?.length) out.push({ texto: `Primera vez en la receta: ${nombres(c.rx_new)}` })
-        if (c.rx_seen?.length) out.push({ texto: `Ya se había recetado antes: ${nombres(c.rx_seen)}` })
-        if (c.rx_back?.length) out.push({ texto: `Otra vez en la receta: ${nombres(c.rx_back)} (no estaba en la del ${cuandoAntes})` })
+        if (c.rx_new?.length) out.push({ texto: tr`Primera vez en la receta: ${nombres(c.rx_new)}` })
+        if (c.rx_seen?.length) out.push({ texto: tr`Ya se había recetado antes: ${nombres(c.rx_seen)}` })
+        if (c.rx_back?.length) out.push({ texto: tr`Otra vez en la receta: ${nombres(c.rx_back)} (no estaba en la del ${cuandoAntes})` })
         for (const ch of c.rx_changed || []) {
-            out.push({ texto: `Cambia la dosis o la frecuencia: ${nombreDe(ch.key, idx)} (antes ${ch.before}; ahora ${ch.after})` })
+            out.push({ texto: tr`Cambia la dosis o la frecuencia: ${nombreDe(ch.key, idx)} (antes ${ch.before}; ahora ${ch.after})` })
         }
-        if (c.rx_same?.length) out.push({ texto: `Sigue igual en la receta: ${nombres(c.rx_same)}` })
+        if (c.rx_same?.length) out.push({ texto: tr`Sigue igual en la receta: ${nombres(c.rx_same)}` })
         if (c.rx_gone?.length) {
-            out.push({ texto: `No está en esta receta: ${nombres(c.rx_gone)} (sí estaba en la del ${cuandoAntes})` })
-            out.push({ texto: 'Que no esté en la receta no quiere decir que se suspendió: el sistema no registra suspensiones.', nota: true })
+            out.push({ texto: tr`No está en esta receta: ${nombres(c.rx_gone)} (sí estaba en la del ${cuandoAntes})` })
+            out.push({ texto: tr('Que no esté en la receta no quiere decir que se suspendió: el sistema no registra suspensiones.'), nota: true })
         }
     }
-    if (v.orders?.length) out.push({ texto: `Se pidió: ${v.orders.join(', ')}` })
+    if (v.orders?.length) out.push({ texto: tr`Se pidió: ${v.orders.join(', ')}` })
     for (const ref of v.studies || []) {
         const s = idx.estudios.get(ref)
         if (!s) continue
         const fuera = s.out_of_range ? ` · valor fuera de rango (${s.out_of_range})` : ''
-        out.push({ texto: `Estudio ligado: ${s.title}${fuera}`, aviso: !!s.out_of_range, ref })
+        out.push({ texto: tr`Estudio ligado: ${s.title}${fuera}`, aviso: !!s.out_of_range, ref })
     }
     const w = c.weight
     if (w) {
         if (w.previous === null || w.previous === undefined) {
-            out.push({ texto: `Peso ${num(w.value)} kg` })
+            out.push({ texto: tr`Peso ${num(w.value)} kg` })
         } else {
             const d = Math.round(w.delta * 10) / 10
             const cuando = fechaCorta(dia(w.previous_date), anio)
-            const rel = d === 0 ? `igual que el ${cuando}` : `${num(Math.abs(d))} kg ${d < 0 ? 'menos' : 'más'} que el ${cuando}`
-            out.push({ texto: `Peso ${num(w.value)} kg: ${rel}` })
+            const rel = d === 0 ? tr`igual que el ${cuando}` : tr`${num(Math.abs(d))} kg ${d < 0 ? tr('menos') : tr('más')} que el ${cuando}`
+            out.push({ texto: tr`Peso ${num(w.value)} kg: ${rel}` })
         }
     }
-    if (!out.length) out.push({ texto: 'No se registró nada nuevo en esta visita' })
+    if (!out.length) out.push({ texto: tr('No se registró nada nuevo en esta visita') })
     return out
 }
 
@@ -252,7 +253,7 @@ export function textosDeVisita(v) {
 export function coincidencias(q, idx) {
     if (normal(q).length < 2) return []
     const out = []
-    for (const v of idx.visitas) if (coincide(textosDeVisita(v), q)) out.push({ sel: { tipo: 'visita', id: v.id }, fecha: v.date, nombre: v.title || 'Visita' })
+    for (const v of idx.visitas) if (coincide(textosDeVisita(v), q)) out.push({ sel: { tipo: 'visita', id: v.id }, fecha: v.date, nombre: v.title || tr('Visita') })
     for (const d of idx.dx.values()) if (coincide(textosDeDx(d), q)) out.push({ sel: { tipo: 'dx', key: d.key }, fecha: d.end, nombre: d.label })
     for (const t of idx.tx.values()) if (coincide(textosDeTx(t), q)) out.push({ sel: { tipo: 'tx', key: t.key }, fecha: t.last_prescribed, nombre: t.label })
     for (const s of idx.estudios.values()) if (coincide(textosDeEstudio(s, idx), q)) out.push({ sel: { tipo: 'estudio', ref: s.ref }, fecha: s.date, nombre: s.title })
@@ -292,8 +293,8 @@ export function nodosMapa(idx) {
         titulo: d.label,
         codigo: d.code,
         meta: d.visits.length === 1
-            ? `1 consulta · ${fechaCorta(dia(d.start), anio)}`
-            : `${d.visits.length} consultas · última ${fechaCorta(dia(d.end), anio)}`,
+            ? tr`1 consulta · ${fechaCorta(dia(d.start), anio)}`
+            : tr`${d.visits.length} consultas · última ${fechaCorta(dia(d.end), anio)}`,
         textos: textosDeDx(d),
     }))
 
@@ -312,7 +313,7 @@ export function nodosMapa(idx) {
             key: t.key,
             tipo: 'tx',
             titulo: t.label,
-            meta: veces === 1 ? `1 receta · ${fechaCorta(dia(t.last_prescribed), anio)}` : `${veces} recetas · última ${fechaCorta(dia(t.last_prescribed), anio)}`,
+            meta: veces === 1 ? tr`1 receta · ${fechaCorta(dia(t.last_prescribed), anio)}` : tr`${veces} recetas · última ${fechaCorta(dia(t.last_prescribed), anio)}`,
             textos: textosDeTx(t),
             orden: peso ? suma / peso : 1e6 + orden,
         }
@@ -327,10 +328,10 @@ export function nodosMapa(idx) {
         seg.push({
             key: c.key,
             tipo: 'seg',
-            titulo: c.nombre,
+            titulo: tr(c.nombre),
             meta: fuera
-                ? `${lista.length} ${lista.length === 1 ? 'estudio' : 'estudios'} · ${fuera} fuera de rango`
-                : `${lista.length} ${lista.length === 1 ? 'estudio' : 'estudios'} · último ${fechaCorta(dia(ultimo.date), anio)}`,
+                ? tr`${lista.length} ${lista.length === 1 ? tr('estudio') : tr('estudios')} · ${fuera} fuera de rango`
+                : tr`${lista.length} ${lista.length === 1 ? tr('estudio') : tr('estudios')} · último ${fechaCorta(dia(ultimo.date), anio)}`,
             alerta: fuera > 0,
             textos: [c.nombre, ...lista.flatMap((s) => textosDeEstudio(s, idx))],
         })
@@ -344,10 +345,10 @@ export function nodosMapa(idx) {
         seg.push({
             key: sg.key,
             tipo: 'seg',
-            titulo: sg.nombre,
+            titulo: tr(sg.nombre),
             meta: serie.length === 1
                 ? `${val(u)} ${sg.unidad} · ${fechaCorta(dia(u.date), anio)}`
-                : `${val(f)} a ${val(u)} ${sg.unidad} desde ${mesAnio(f.date)}`,
+                : tr`${val(f)} a ${val(u)} ${sg.unidad} desde ${mesAnio(f.date)}`,
             textos: [sg.nombre],
         })
     }

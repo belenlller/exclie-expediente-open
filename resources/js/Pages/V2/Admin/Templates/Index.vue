@@ -4,6 +4,9 @@ import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import EmptyState from '@/Components/V2/EmptyState.vue'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   templates: { type: Array, required: true },
@@ -17,10 +20,10 @@ function formatDate(dateString) {
 }
 
 async function deleteTemplate(template) {
-  const ok = await confirm.open('Eliminar plantilla', `¿Eliminar "${template.name}"?`)
+  const ok = await confirm.open(tr('Eliminar plantilla'), tr`¿Eliminar "${template.name}"?`)
   if (!ok) return
   router.delete(route('v2.admin.templates.destroy', template.id), {
-    onSuccess: () => snackbar.showSuccess('Plantilla eliminada.'),
+    onSuccess: () => snackbar.showSuccess(tr('Plantilla eliminada.')),
   })
 }
 </script>
@@ -97,7 +100,7 @@ async function deleteTemplate(template) {
                 :color="{ prescription: 'info', insurance_report: 'purple', study_order: 'warning', receipt: 'success' }[template.type] || 'default'"
                 variant="tonal"
               >
-                {{ { prescription: 'Receta', insurance_report: 'Informe', study_order: 'Orden', receipt: 'Recibo' }[template.type] || template.type }}
+                {{ { prescription: tr('Receta'), insurance_report: tr('Informe'), study_order: tr('Orden'), receipt: tr('Recibo') }[template.type] || template.type }}
               </v-chip>
             </div>
             <div class="text-caption text-medium-emphasis">Creada: {{ formatDate(template.created_at) }}</div>

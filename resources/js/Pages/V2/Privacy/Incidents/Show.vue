@@ -5,6 +5,9 @@ import { Head, Link, useForm } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import IncidentForm from '@/Components/V2/Privacy/IncidentForm.vue'
 import { STATUS_COLOR, SIGNIFICANCE_COLOR, fmtDate } from '@/Components/V2/Privacy/incidentes'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineOptions({ layout: LayoutV2 })
 
@@ -101,10 +104,10 @@ function openNotice(audience) {
   noticeDialog.value = true
 }
 const noticeSenderHint = computed(() => {
-  if (noticeForm.audience === 'establishment') return 'Lo envía Exclie al responsable del establecimiento.'
+  if (noticeForm.audience === 'establishment') return tr('Lo envía Exclie al responsable del establecimiento.')
   return noticeForm.organization_id
-    ? 'Le corresponde enviarlo al establecimiento, responsable del expediente; Exclie le ayuda.'
-    : 'Sin establecimiento: lo envía Exclie, responsable de la cuenta y el portal.'
+    ? tr('Le corresponde enviarlo al establecimiento, responsable del expediente; Exclie le ayuda.')
+    : tr('Sin establecimiento: lo envía Exclie, responsable de la cuenta y el portal.')
 })
 function submitNotice() {
   noticeForm.post(route('c26.incidents.notices.store', props.incident.uuid), { preserveScroll: true, onSuccess: () => { noticeDialog.value = false } })

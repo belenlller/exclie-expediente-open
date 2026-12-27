@@ -1,6 +1,9 @@
 <script setup>
 import { ref } from 'vue';
 import axios from 'axios';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 // Acceso al «Dictado Inteligente» de hoy, sin rediseñarlo. Comprobado en el código (a87eccb2): el botón de hoy
 // crea otra consulta vacía (ConsultationController::createDraft) y abre el dictado de ESA consulta en otra
@@ -29,7 +32,7 @@ async function abrir() {
         window.open(data.voice_dictation_url, '_blank', 'noopener,noreferrer');
         dialogo.value = false;
     } catch (e) {
-        emit('error', e?.response?.data?.message || 'No se pudo iniciar el Dictado Inteligente.');
+        emit('error', e?.response?.data?.message || tr('No se pudo iniciar el Dictado Inteligente.'));
     } finally {
         cargando.value = false;
     }

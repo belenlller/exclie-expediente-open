@@ -8,6 +8,9 @@ import { ref, watch } from 'vue'
 import { router } from '@inertiajs/vue3'
 import axios from 'axios'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     patientId: { type: [Number, String], required: true },
@@ -43,13 +46,13 @@ function importPacs() {
             } else if (flash.error) {
                 snackbar.showError(flash.error, 6000)
             } else {
-                snackbar.showInfo('Solicitud enviada. Revisa los estudios en unos minutos.')
+                snackbar.showInfo(tr('Solicitud enviada. Revisa los estudios en unos minutos.'))
             }
             pacsLink.value = ''
             emit('importado', { ok: !flash.error })
         },
         onError: (errors) => {
-            snackbar.showError(errors?.pacs_url || 'Error al importar el enlace.', 5000)
+            snackbar.showError(errors?.pacs_url || tr('Error al importar el enlace.'), 5000)
         },
         onFinish: () => {
             importingPacs.value = false
@@ -104,7 +107,7 @@ async function uploadSingleChunk(file, uploadUuid, chunkIndex, totalChunks) {
             return
         } catch (err) {
             if (attempt === DICOM_CHUNK_MAX_RETRIES) {
-                throw new Error(`Chunk ${chunkIndex + 1}/${totalChunks} falló después de ${DICOM_CHUNK_MAX_RETRIES} intentos: ${err?.response?.data?.error || err.message}`)
+                throw new Error(tr`Chunk ${chunkIndex + 1}/${totalChunks} falló después de ${DICOM_CHUNK_MAX_RETRIES} intentos: ${err?.response?.data?.error || err.message}`)
             }
             await new Promise((r) => setTimeout(r, 1000 * attempt))
         }
@@ -113,13 +116,13 @@ async function uploadSingleChunk(file, uploadUuid, chunkIndex, totalChunks) {
 
 async function uploadDicomChunked() {
     if (!dicomZipFile.value) {
-        dicomUpload.value.error = 'Selecciona un archivo ZIP DICOM.'
+        dicomUpload.value.error = tr('Selecciona un archivo ZIP DICOM.')
         return
     }
 
     const file = dicomZipFile.value
     const totalChunks = Math.ceil(file.size / DICOM_CHUNK_SIZE)
-    dicomUpload.value = { inProgress: true, progress: 0, statusText: 'Inicializando carga...', error: '', uploadUuid: '' }
+    dicomUpload.value = { inProgress: true, progress: 0, statusText: tr('Inicializando carga...'), error: '', uploadUuid: '' }
 
     try {
         const initResponse = await axios.post(route('clinical.patients.pacs.upload.init', props.patientId), {
@@ -131,7 +134,7 @@ async function uploadDicomChunked() {
         })
 
         const uploadUuid = initResponse?.data?.upload_uuid
-        if (!uploadUuid) throw new Error('No se recibió upload_uuid del servidor.')
+        if (!uploadUuid) throw new Error(tr('No se recibió upload_uuid del servidor.'))
         dicomUpload.value.uploadUuid = uploadUuid
 
         // Tres partes a la vez, con avance y tiempo restante.
@@ -151,20 +154,20 @@ async function uploadDicomChunked() {
                 const speedBps = bytesUploaded / (elapsedMs / 1000)
                 const remainingBytes = file.size - Math.min(bytesUploaded, file.size)
                 const etaSeconds = speedBps > 0 ? Math.ceil(remainingBytes / speedBps) : 0
-                const etaText = etaSeconds > 60 ? `~${Math.ceil(etaSeconds / 60)} min restantes` : `~${etaSeconds}s restantes`
+                const etaText = etaSeconds > 60 ? tr`~${Math.ceil(etaSeconds / 60)} min restantes` : tr`~${etaSeconds}s restantes`
                 dicomUpload.value.progress = pct
-                dicomUpload.value.statusText = `Subiendo: ${pct}% — ${formatBytes(Math.min(bytesUploaded, file.size))} de ${formatBytes(file.size)} — ${etaText}`
+                dicomUpload.value.statusText = tr`Subiendo: ${pct}% — ${formatBytes(Math.min(bytesUploaded, file.size))} de ${formatBytes(file.size)} — ${etaText}`
             }
         }
 
         await Promise.all(Array.from({ length: DICOM_MAX_CONCURRENT_CHUNKS }, () => worker()))
 
-        dicomUpload.value.statusText = 'Finalizando carga y enviando a procesamiento DICOM...'
+        dicomUpload.value.statusText = tr('Finalizando carga y enviando a procesamiento DICOM...')
         await axios.post(route('clinical.patients.pacs.upload.complete', props.patientId), { upload_uuid: uploadUuid })
         await pollRadiologyUploadStatus(uploadUuid, file.size)
     } catch (error) {
         console.error('Chunk upload error:', error?.message)
-        dicomUpload.value.error = error?.response?.data?.error || error?.message || 'Error durante la carga DICOM.'
+        dicomUpload.value.error = error?.response?.data?.error || error?.message || tr('Error durante la carga DICOM.')
         dicomUpload.value.inProgress = false
     }
 }
@@ -177,7 +180,7 @@ async function pollRadiologyUploadStatus(uploadUuid, fileSizeBytes = 0) {
     const maxAttempts = Math.ceil((maxMinutes * 60 * 1000) / pollIntervalMs)
     let attempts = 0
 
-    dicomUpload.value.statusText = `Procesando estudio en servidor (puede tomar hasta ${maxMinutes} min)...`
+    dicomUpload.value.statusText = tr`Procesando estudio en servidor (puede tomar hasta ${maxMinutes} min)...`
 
     while (attempts < maxAttempts) {
         await new Promise((resolve) => setTimeout(resolve, pollIntervalMs))
@@ -191,25 +194,25 @@ async function pollRadiologyUploadStatus(uploadUuid, fileSizeBytes = 0) {
         if (status === 'completed' || status === 'partial_no_pacs') {
             dicomUpload.value.progress = 100
             dicomUpload.value.statusText = status === 'completed'
-                ? 'Procesamiento completado. Actualizando estudios...'
-                : 'ZIP guardado, visor local listo. PACS no respondió — sin acceso a Healthcare API.'
+                ? tr('Procesamiento completado. Actualizando estudios...')
+                : tr('ZIP guardado, visor local listo. PACS no respondió — sin acceso a Healthcare API.')
             dicomUpload.value.inProgress = false
             dicomZipFile.value = null
             emit('subido', { status })
             return
         }
         if (status === 'partial_no_gcs') {
-            throw new Error(upload.error_message || 'No se pudo guardar el estudio en el almacenamiento de expedientes de Exclie. Reintenta en unos minutos.')
+            throw new Error(upload.error_message || tr('No se pudo guardar el estudio en el almacenamiento de expedientes de Exclie. Reintenta en unos minutos.'))
         }
         if (status === 'failed') {
-            throw new Error(upload.error_message || 'Falló el procesamiento del estudio DICOM.')
+            throw new Error(upload.error_message || tr('Falló el procesamiento del estudio DICOM.'))
         }
 
         const elapsed = Math.floor((attempts * pollIntervalMs) / 60000)
-        dicomUpload.value.statusText = `Procesando en servidor... ${elapsed} min transcurridos`
+        dicomUpload.value.statusText = tr`Procesando en servidor... ${elapsed} min transcurridos`
     }
 
-    throw new Error(`Timeout (${maxMinutes} min) esperando el procesamiento DICOM. Puedes refrescar manualmente.`)
+    throw new Error(tr`Timeout (${maxMinutes} min) esperando el procesamiento DICOM. Puedes refrescar manualmente.`)
 }
 </script>
 

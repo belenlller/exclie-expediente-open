@@ -4,6 +4,9 @@ import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import DeleteConsultationDialog from '@/Components/V2/DeleteConsultationDialog.vue';
 import { useServerSearch } from '@/composables/useServerSearch';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 
 const props = defineProps({
@@ -65,7 +68,7 @@ function formatDate(dateString) {
 
 // Get patient name with null safety
 function getPatientName(consultation) {
-    if (!consultation.patient) return 'Paciente eliminado';
+    if (!consultation.patient) return tr('Paciente eliminado');
     const p = consultation.patient;
     return `${p.first_name} ${p.paternal_last_name} ${p.maternal_last_name || ''}`.trim();
 }
@@ -79,7 +82,7 @@ function getDoctorName(consultation) {
     if (consultation.created_by_user) {
         return consultation.created_by_user.name;
     }
-    return 'Médico no asignado';
+    return tr('Médico no asignado');
 }
 
 // Get primary diagnosis (unified Gen 3)
@@ -113,12 +116,12 @@ const rows = computed(() => props.consultations.data || []);
 
 // Las mismas columnas que antes se podían ordenar; ahora el orden lo hace el servidor.
 const headers = [
-    { title: 'Fecha', key: 'consulted_at', width: '12rem' },
-    { title: 'Paciente', key: 'patient', width: '15rem' },
-    { title: 'Médico', key: 'doctor', width: '15rem' },
-    { title: 'Diagnóstico Principal', key: 'diagnosis' },
-    { title: 'Signos', key: 'vitals', width: '10rem' },
-    { title: 'Acciones', key: 'actions', width: '12rem', sortable: false },
+    { title: tr('Fecha'), key: 'consulted_at', width: '12rem' },
+    { title: tr('Paciente'), key: 'patient', width: '15rem' },
+    { title: tr('Médico'), key: 'doctor', width: '15rem' },
+    { title: tr('Diagnóstico Principal'), key: 'diagnosis' },
+    { title: tr('Signos'), key: 'vitals', width: '10rem' },
+    { title: tr('Acciones'), key: 'actions', width: '12rem', sortable: false },
 ];
 
 function goToCreate() {
@@ -156,7 +159,7 @@ function confirmDelete(reason) {
 
     <LayoutV2 title="Consultas Médicas">
         <template #breadcrumbs>
-            <span>Inicio</span>
+            <span v-contexto:navegacion>Inicio</span>
             <span style="margin: 0 6px; opacity: 0.5;">/</span>
             <span style="font-weight: 500;">Consultas</span>
         </template>

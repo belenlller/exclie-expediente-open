@@ -2,6 +2,9 @@
 import { ref, computed, onMounted } from 'vue';
 import axios from 'axios';
 import { useDate } from 'vuetify';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Array, default: () => [] },
@@ -73,7 +76,7 @@ async function saveCustomVaccine() {
         customVaccineForm.value = { name: '', code: '', manufacturer: '', description: '' };
     } catch (e) {
         console.error('Error saving custom vaccine:', e);
-        alert('Error al guardar la vacuna personalizada.');
+        alert(tr('Error al guardar la vacuna personalizada.'));
     } finally {
         savingCustom.value = false;
     }
@@ -110,7 +113,7 @@ const vaccines = computed({
 // Add vaccine to list
 function addVaccine() {
     if (!newVaccine.value.vaccine_name.trim()) {
-        alert('El nombre de la vacuna es requerido');
+        alert(tr('El nombre de la vacuna es requerido'));
         return;
     }
 
@@ -311,7 +314,7 @@ function formatDate(date) {
                 <thead class="bg-grey-lighten-4">
                     <tr>
                         <th class="font-weight-bold">Vacuna</th>
-                        <th class="font-weight-bold">Dosis</th>
+                        <th class="font-weight-bold" v-contexto:vacuna>Dosis</th>
                         <th class="font-weight-bold">Fecha</th>
                         <th class="font-weight-bold">Lote</th>
                         <th class="font-weight-bold">Fabricante</th>
@@ -322,7 +325,7 @@ function formatDate(date) {
                 <tbody>
                     <tr v-for="(data, index) in vaccines" :key="index">
                         <td class="font-weight-medium text-body-2">{{ data.vaccine_name }}</td>
-                        <td class="text-body-2 text-medium-emphasis">{{ data.dose_type }}</td>
+                        <td class="text-body-2 text-medium-emphasis">{{ tr(data.dose_type) }}</td>
                         <td class="text-body-2 text-medium-emphasis">{{ formatDate(data.application_date) }}</td>
                         <td class="text-caption text-medium-emphasis">{{ data.lot_number || '-' }}</td>
                         <td class="text-caption text-medium-emphasis">{{ data.manufacturer || '-' }}</td>

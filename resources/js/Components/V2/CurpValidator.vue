@@ -3,6 +3,9 @@ import { ref, computed } from 'vue';
 import axios from 'axios';
 import { useSnackbar } from '@/composables/useSnackbar';
 import { curpPorConfirmar } from '@/Utils/curp';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: String, default: '' },
@@ -48,7 +51,7 @@ const statusIcon = computed(() => {
 async function onValidate() {
     const curp = (props.modelValue || '').toUpperCase().trim();
     if (curp.length !== 18) {
-        snackbar.error('La CURP debe tener 18 caracteres');
+        snackbar.error(tr('La CURP debe tener 18 caracteres'));
         return;
     }
 
@@ -63,7 +66,7 @@ async function onValidate() {
 
         if (data.status === 'valid') {
             if (data.cached) {
-                snackbar.success('CURP ya estaba verificada');
+                snackbar.success(tr('CURP ya estaba verificada'));
                 emit('verified', { curp, citizen: null });
                 return;
             }
@@ -80,16 +83,16 @@ async function onValidate() {
             if (hasDiff || !hasCurrent) {
                 showDiffDialog.value = true;
             } else {
-                snackbar.success('CURP validada. Datos coinciden con RENAPO');
+                snackbar.success(tr('CURP validada. Datos coinciden con RENAPO'));
             }
         } else if (data.status === 'invalid') {
-            snackbar.error(data.message || 'CURP no válida en RENAPO');
+            snackbar.error(data.message || tr('CURP no válida en RENAPO'));
         } else {
-            snackbar.warning(data.message || 'No se pudo validar — puedes continuar');
+            snackbar.warning(data.message || tr('No se pudo validar — puedes continuar'));
         }
     } catch (e) {
-        lastResult.value = { status: 'error', message: 'Error de conexión' };
-        snackbar.warning('No se pudo validar — puedes continuar');
+        lastResult.value = { status: 'error', message: tr('Error de conexión') };
+        snackbar.warning(tr('No se pudo validar — puedes continuar'));
     } finally {
         validating.value = false;
     }
@@ -100,12 +103,12 @@ const diffEntries = computed(() => {
     if (!citizen) return [];
 
     const fieldLabels = {
-        first_name: 'Nombres',
-        paternal_last_name: 'Apellido paterno',
-        maternal_last_name: 'Apellido materno',
-        sex: 'Sexo',
-        birth_date: 'Fecha de nacimiento',
-        nationality: 'Nacionalidad',
+        first_name: tr('Nombres'),
+        paternal_last_name: tr('Apellido paterno'),
+        maternal_last_name: tr('Apellido materno'),
+        sex: tr('Sexo'),
+        birth_date: tr('Fecha de nacimiento'),
+        nationality: tr('Nacionalidad'),
     };
 
     const entries = [];
@@ -143,9 +146,9 @@ async function applyRenapo() {
 
         emit('apply-renapo', citizen);
         showDiffDialog.value = false;
-        snackbar.success('Datos actualizados con información de RENAPO');
+        snackbar.success(tr('Datos actualizados con información de RENAPO'));
     } catch (e) {
-        snackbar.error('No se pudo aplicar los datos');
+        snackbar.error(tr('No se pudo aplicar los datos'));
     } finally {
         applying.value = false;
     }

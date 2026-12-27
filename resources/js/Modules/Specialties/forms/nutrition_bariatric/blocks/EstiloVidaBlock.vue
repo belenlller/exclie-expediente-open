@@ -1,5 +1,8 @@
 <script setup>
 import { useBlockModel } from './useBlockModel.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -8,9 +11,9 @@ const emit = defineEmits(['update:modelValue']);
 const { get, set, toNumber } = useBlockModel(props, emit);
 
 const suenoCalidadOptions = [
-    { title: 'Buena', value: 'buena' },
-    { title: 'Regular', value: 'regular' },
-    { title: 'Mala', value: 'mala' },
+    { title: tr('Buena'), value: 'buena' },
+    { title: tr('Regular'), value: 'regular' },
+    { title: tr('Mala'), value: 'mala' },
 ];
 </script>
 

@@ -1,6 +1,9 @@
 <script setup>
 import { ref, reactive } from 'vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
@@ -80,12 +83,12 @@ function save() {
 
   axios.post(route('clinical.patients.tax-profiles.store', props.patientId), { ...form })
     .then(() => {
-      snackbar.showSuccess('Datos fiscales guardados exitosamente')
+      snackbar.showSuccess(tr('Datos fiscales guardados exitosamente'))
       close()
     })
     .catch(error => {
       if (error.response?.status === 422) errors.value = error.response.data.errors || {}
-      snackbar.showError('Error al guardar los datos fiscales')
+      snackbar.showError(tr('Error al guardar los datos fiscales'))
     })
     .finally(() => { saving.value = false })
 }

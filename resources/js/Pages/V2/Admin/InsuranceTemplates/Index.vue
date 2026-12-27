@@ -5,6 +5,9 @@ import LayoutV2 from '@/Layouts/LayoutV2.vue';
 import { useSnackbar } from '@/composables/useSnackbar';
 import axios from 'axios';
 import { matchesSearch } from '@/Utils/searchText';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     templates: { type: Array, default: () => [] },
@@ -14,13 +17,13 @@ const snackbar = useSnackbar();
 const search = ref('');
 
 const headers = [
-    { title: 'Nombre', key: 'name', sortable: true },
-    { title: 'Método', key: 'render_method', sortable: true, align: 'center' },
-    { title: 'Campos', key: 'total_fields', sortable: true, align: 'center' },
-    { title: 'Progreso', key: 'progress', sortable: false, align: 'center' },
-    { title: 'Verificados', key: 'verified_fields', sortable: true, align: 'center' },
-    { title: 'Activa', key: 'is_active', sortable: true, align: 'center' },
-    { title: 'Acciones', key: 'actions', sortable: false, align: 'end' },
+    { title: tr('Nombre'), key: 'name', sortable: true },
+    { title: tr('Método'), key: 'render_method', sortable: true, align: 'center' },
+    { title: tr('Campos'), key: 'total_fields', sortable: true, align: 'center' },
+    { title: tr('Progreso'), key: 'progress', sortable: false, align: 'center' },
+    { title: tr('Verificados'), key: 'verified_fields', sortable: true, align: 'center' },
+    { title: tr('Activa'), key: 'is_active', sortable: true, align: 'center' },
+    { title: tr('Acciones'), key: 'actions', sortable: false, align: 'end' },
 ];
 
 // Filtro local sin distinguir acentos (el de Vuetify sí los distingue), sobre las mismas columnas
@@ -56,7 +59,7 @@ async function toggleActive(template) {
         template.is_active = !template.is_active;
         snackbar.success(`Template ${template.is_active ? 'activado' : 'desactivado'}`);
     } catch (e) {
-        snackbar.error('Error al cambiar el estado');
+        snackbar.error(tr('Error al cambiar el estado'));
     }
 }
 </script>

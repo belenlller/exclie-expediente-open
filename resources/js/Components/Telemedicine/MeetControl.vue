@@ -2,6 +2,9 @@
 import { ref, onMounted, computed } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import axios from 'axios';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
   appointmentId: {
@@ -63,7 +66,7 @@ const checkConnection = async () => {
 
 const createMeet = async () => {
   if (!isConnected.value) {
-    error.value = 'Debes conectar tu cuenta de Google Calendar primero';
+    error.value = tr('Debes conectar tu cuenta de Google Calendar primero');
     emit('error', error.value);
     return;
   }
@@ -78,12 +81,12 @@ const createMeet = async () => {
       eventId.value = response.data.data.event_id;
       emit('meet-created', response.data.data);
     } else {
-      error.value = response.data.message || 'Error al crear la videollamada';
+      error.value = response.data.message || tr('Error al crear la videollamada');
       emit('error', error.value);
     }
   } catch (err) {
     console.error('Error creating meet:', err);
-    error.value = err.response?.data?.message || 'Error al crear la videollamada';
+    error.value = err.response?.data?.message || tr('Error al crear la videollamada');
     if (err.response?.data?.action_required === 'connect_google') {
       isConnected.value = false;
     }
@@ -94,7 +97,7 @@ const createMeet = async () => {
 };
 
 const deleteMeet = async () => {
-  if (!confirm('¿Estás seguro de eliminar esta videollamada? Se eliminará también de Google Calendar.')) {
+  if (!confirm(tr('¿Estás seguro de eliminar esta videollamada? Se eliminará también de Google Calendar.'))) {
     return;
   }
   isDeleting.value = true;
@@ -108,12 +111,12 @@ const deleteMeet = async () => {
       eventId.value = null;
       emit('meet-deleted');
     } else {
-      error.value = response.data.message || 'Error al eliminar la videollamada';
+      error.value = response.data.message || tr('Error al eliminar la videollamada');
       emit('error', error.value);
     }
   } catch (err) {
     console.error('Error deleting meet:', err);
-    error.value = err.response?.data?.message || 'Error al eliminar la videollamada';
+    error.value = err.response?.data?.message || tr('Error al eliminar la videollamada');
     emit('error', error.value);
   } finally {
     isDeleting.value = false;

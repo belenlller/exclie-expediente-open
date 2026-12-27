@@ -17,6 +17,9 @@
  */
 import { ref, computed, watch, onMounted } from 'vue'
 import { usePage } from '@inertiajs/vue3'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   figure: { type: String, required: true },        // 'male' | 'female'
@@ -130,7 +133,7 @@ const cargarGeometria = async () => {
     cacheGeometria.set(clave, data)
     geometria.value = data
   } catch (e) {
-    error.value = 'No se pudo cargar el mapa anatómico.'
+    error.value = tr('No se pudo cargar el mapa anatómico.')
     console.error('DermatomeBodyMap:', e)
   } finally {
     cargando.value = false

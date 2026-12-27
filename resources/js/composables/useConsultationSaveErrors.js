@@ -6,6 +6,7 @@
 // nada en el navegador.
 import { ref } from 'vue'
 import { router } from '@inertiajs/vue3'
+import { tr } from '../i18n/interfaz/index.js'
 
 const STATUS_MESSAGES = {
     403: 'No tienes permiso para guardar esta consulta.',
@@ -16,11 +17,11 @@ const STATUS_MESSAGES = {
 }
 
 function statusMessage(status) {
-    if (STATUS_MESSAGES[status]) return STATUS_MESSAGES[status]
+    if (STATUS_MESSAGES[status]) return tr(STATUS_MESSAGES[status])
     if (status >= 500) {
-        return `El servidor no pudo guardar la consulta (error ${status}). Lo capturado sigue en pantalla: vuelve a intentarlo y, si se repite, avisa a soporte.`
+        return tr`El servidor no pudo guardar la consulta (error ${status}). Lo capturado sigue en pantalla: vuelve a intentarlo y, si se repite, avisa a soporte.`
     }
-    return `El servidor rechazó el guardado (error ${status ?? 'sin código'}). Lo capturado sigue en pantalla.`
+    return tr`El servidor rechazó el guardado (error ${status ?? tr('sin código')}). Lo capturado sigue en pantalla.`
 }
 
 export function useConsultationSaveErrors() {
@@ -61,11 +62,11 @@ export function useConsultationSaveErrors() {
                     const error = event.detail?.exception
                     if (error?.isAxiosError && !error.response) {
                         event.preventDefault()
-                        messages.value = ['No hubo conexión con el servidor y no se guardó. Lo capturado sigue en pantalla: revisa la red y vuelve a pulsar Guardar.']
+                        messages.value = [tr('No hubo conexión con el servidor y no se guardó. Lo capturado sigue en pantalla: revisa la red y vuelve a pulsar Guardar.')]
                         return
                     }
                     // Falla al procesar la respuesta: el guardado pudo haber pasado. Que se revise antes de repetirlo.
-                    messages.value = ['No se pudo confirmar si la consulta se guardó. Revisa la lista de consultas del paciente antes de volver a guardar.']
+                    messages.value = [tr('No se pudo confirmar si la consulta se guardó. Revisa la lista de consultas del paciente antes de volver a guardar.')]
                 })
 
                 return extra.onStart?.(visit)

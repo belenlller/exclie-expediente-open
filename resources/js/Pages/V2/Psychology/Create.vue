@@ -2,6 +2,9 @@
 import { Head, useForm } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr, trEn } = useLocale()
 
 const props = defineProps({
   patient: { type: Object, required: true },
@@ -22,8 +25,8 @@ const form = useForm({
 function submit(finalize = false) {
   form.finalize = finalize
   form.post(route('v2.psychology.notes.store', props.patient.id), {
-    onSuccess: () => snackbar.showSuccess(finalize ? 'Nota finalizada' : 'Borrador guardado'),
-    onError: () => snackbar.showError('No se pudo guardar la nota'),
+    onSuccess: () => snackbar.showSuccess(finalize ? tr('Nota finalizada') : tr('Borrador guardado')),
+    onError: () => snackbar.showError(tr('No se pudo guardar la nota')),
   })
 }
 
@@ -32,10 +35,10 @@ function patientName() {
 }
 
 const soapSections = [
-  { key: 'subjective', label: 'Subjetivo', hint: 'Motivo de consulta, Padecimiento actual', icon: 'mdi-account-voice' },
-  { key: 'objective', label: 'Objetivo', hint: 'Observacion, Examen mental', icon: 'mdi-eye-outline' },
-  { key: 'assessment', label: 'Analisis / Diagnostico', hint: 'Impresion clinica', icon: 'mdi-brain' },
-  { key: 'plan', label: 'Plan de Tratamiento', hint: 'Intervenciones, seguimiento', icon: 'mdi-clipboard-list-outline' },
+  { key: 'subjective', label: tr('Subjetivo'), hint: tr('Motivo de consulta, Padecimiento actual'), icon: 'mdi-account-voice' },
+  { key: 'objective', label: trEn('soap')('Objetivo'), hint: tr('Observacion, Examen mental'), icon: 'mdi-eye-outline' },
+  { key: 'assessment', label: tr('Analisis / Diagnostico'), hint: tr('Impresion clinica'), icon: 'mdi-brain' },
+  { key: 'plan', label: tr('Plan de Tratamiento'), hint: tr('Intervenciones, seguimiento'), icon: 'mdi-clipboard-list-outline' },
 ]
 </script>
 

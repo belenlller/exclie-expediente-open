@@ -5,6 +5,9 @@ import LayoutV2 from '@/Layouts/LayoutV2.vue';
 import ContentCard from '@/Components/Sakai/ContentCard.vue';
 import CurpValidator from '@/Components/V2/CurpValidator.vue';
 import { useRandomEntry } from '@/composables/useRandomEntry';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     patient: { type: Object, required: true },
@@ -17,16 +20,16 @@ const formAnimation = useRandomEntry();
 
 // Opciones para dropdowns
 const sexOptions = [
-    { label: 'Masculino', value: 'M' },
-    { label: 'Femenino', value: 'F' },
+    { label: tr('Masculino'), value: 'M' },
+    { label: tr('Femenino'), value: 'F' },
 ];
 
 const maritalStatusOptions = [
-    { label: 'Soltero/a', value: 'Soltero/a' },
-    { label: 'Casado/a', value: 'Casado/a' },
-    { label: 'Divorciado/a', value: 'Divorciado/a' },
-    { label: 'Viudo/a', value: 'Viudo/a' },
-    { label: 'Unión Libre', value: 'Unión Libre' },
+    { label: tr('Soltero/a'), value: 'Soltero/a' },
+    { label: tr('Casado/a'), value: 'Casado/a' },
+    { label: tr('Divorciado/a'), value: 'Divorciado/a' },
+    { label: tr('Viudo/a'), value: 'Viudo/a' },
+    { label: tr('Unión Libre'), value: 'Unión Libre' },
 ];
 
 const bloodTypeOptions = [
@@ -41,27 +44,27 @@ const bloodTypeOptions = [
 ];
 
 const relationshipOptions = [
-    { label: 'Padre', value: 'Padre' },
-    { label: 'Madre', value: 'Madre' },
-    { label: 'Esposo/a', value: 'Esposo/a' },
-    { label: 'Hijo/a', value: 'Hijo/a' },
-    { label: 'Hermano/a', value: 'Hermano/a' },
-    { label: 'Abuelo/a', value: 'Abuelo/a' },
-    { label: 'Tío/a', value: 'Tío/a' },
-    { label: 'Primo/a', value: 'Primo/a' },
-    { label: 'Amigo/a', value: 'Amigo/a' },
-    { label: 'Otro', value: 'Otro' },
+    { label: tr('Padre'), value: 'Padre' },
+    { label: tr('Madre'), value: 'Madre' },
+    { label: tr('Esposo/a'), value: 'Esposo/a' },
+    { label: tr('Hijo/a'), value: 'Hijo/a' },
+    { label: tr('Hermano/a'), value: 'Hermano/a' },
+    { label: tr('Abuelo/a'), value: 'Abuelo/a' },
+    { label: tr('Tío/a'), value: 'Tío/a' },
+    { label: tr('Primo/a'), value: 'Primo/a' },
+    { label: tr('Amigo/a'), value: 'Amigo/a' },
+    { label: tr('Otro'), value: 'Otro' },
 ];
 
 const educationLevelOptions = [
-    { label: 'Sin estudios', value: 'Sin estudios' },
-    { label: 'Primaria', value: 'Primaria' },
-    { label: 'Secundaria', value: 'Secundaria' },
-    { label: 'Preparatoria', value: 'Preparatoria' },
-    { label: 'Técnico', value: 'Técnico' },
-    { label: 'Licenciatura', value: 'Licenciatura' },
-    { label: 'Maestría', value: 'Maestría' },
-    { label: 'Doctorado', value: 'Doctorado' },
+    { label: tr('Sin estudios'), value: 'Sin estudios' },
+    { label: tr('Primaria'), value: 'Primaria' },
+    { label: tr('Secundaria'), value: 'Secundaria' },
+    { label: tr('Preparatoria'), value: 'Preparatoria' },
+    { label: tr('Técnico'), value: 'Técnico' },
+    { label: tr('Licenciatura'), value: 'Licenciatura' },
+    { label: tr('Maestría'), value: 'Maestría' },
+    { label: tr('Doctorado'), value: 'Doctorado' },
 ];
 
 // Form pre-filled with patient data
@@ -684,7 +687,7 @@ function cancel() {
                             <!-- Fila 2: Estado -->
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label for="address_state_id" class="block text-sm font-medium mb-2">
+                                    <label for="address_state_id" class="block text-sm font-medium mb-2" v-contexto:entidad>
                                         Estado
                                     </label>
                                     <v-autocomplete

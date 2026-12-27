@@ -6,6 +6,9 @@
 
 <script setup>
 import { computed } from 'vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   status: {
@@ -32,16 +35,16 @@ const colorMap = {
 }
 
 const labelMap = {
-  PRIMERA_VEZ: 'Primera vez',
-  SUBSECUENTE: 'Subsecuente',
-  ACTIVE: 'Activo',
-  PENDING: 'Pendiente',
-  INACTIVE: 'Inactivo',
-  CRITICO: 'Crítico',
-  OBSERVACION: 'Observación',
-  ESTABLE: 'Estable',
-  ALTA: 'Alta',
-  NUEVO: 'Nuevo',
+  PRIMERA_VEZ: tr('Primera vez'),
+  SUBSECUENTE: tr('Subsecuente'),
+  ACTIVE: tr('Activo'),
+  PENDING: tr('Pendiente'),
+  INACTIVE: tr('Inactivo'),
+  CRITICO: tr('Crítico'),
+  OBSERVACION: tr('Observación'),
+  ESTABLE: tr('Estable'),
+  ALTA: tr('Alta'),
+  NUEVO: tr('Nuevo'),
 }
 
 const color = computed(() => colorMap[props.status] || 'grey')

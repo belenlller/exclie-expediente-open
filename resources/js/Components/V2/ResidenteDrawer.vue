@@ -11,6 +11,9 @@ function renderMarkdown(text) {
 }
 
 import { activeAssistantDrawer } from '@/composables/useAssistantDrawers';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const page = usePage();
 
@@ -46,19 +49,19 @@ const AREA_PATTERNS = [
   { area: 'recibos', rx: /\/v2\/admin\/receipts/ },
   { area: 'admin', rx: /\/v2\/admin\// },
 ];
-const AREA_LABELS = { dietas: 'Dietas', agenda: 'Agenda', reportes: 'Reportes', recibos: 'Recibos', admin: 'Administración' };
+const AREA_LABELS = { dietas: tr('Dietas'), agenda: tr('Agenda'), reportes: tr('Reportes'), recibos: tr('Recibos'), admin: tr('Administración') };
 const area = computed(() => {
   if (scope.value !== 'consultorio') return null;
   return AREA_PATTERNS.find((p) => p.rx.test(page.url || ''))?.area || 'general';
 });
 
-const assistantName = computed(() => (isPatient.value ? 'MIP' : 'Residente'));
+const assistantName = computed(() => (isPatient.value ? 'MIP' : tr('Residente')));
 const assistantIcon = computed(() => (isPatient.value ? 'mdi-heart-pulse' : 'mdi-stethoscope'));
 const scopeLabel = computed(() => {
-  if (isPatient.value) return 'Mi expediente';
-  if (patientId.value) return `Paciente #${patientId.value}`;
+  if (isPatient.value) return tr('Mi expediente');
+  if (patientId.value) return tr`Paciente #${patientId.value}`;
   const a = AREA_LABELS[area.value];
-  return a ? `Consultorio · ${a}` : 'Consultorio';
+  return a ? tr`Consultorio · ${a}` : tr('Consultorio');
 });
 // La llave lleva el id del usuario: sessionStorage sobrevive al cerrar sesión en la misma pestaña, y en un equipo
 // compartido quien entra después heredaba el id de la plática del anterior (el servidor la rechaza con 404).
@@ -67,43 +70,43 @@ const scopeKey = computed(() => `residente.cid.${user.value?.id ?? 'anon'}.${sco
 // Saludo y sugerencias del empty state por scope/área
 const greeting = computed(() => {
   if (scope.value === 'mip') {
-    return 'Hola 👋 Soy tu MIP. Puedo explicarte tus resultados, tus consultas y tus medicamentos en palabras sencillas.';
+    return tr('Hola 👋 Soy tu MIP. Puedo explicarte tus resultados, tus consultas y tus medicamentos en palabras sencillas.');
   }
   if (scope.value === 'expediente') {
-    return 'Pregúntame sobre este paciente: evolución, resultados, resumen del caso… o pídeme que prepare algo del expediente:';
+    return tr('Pregúntame sobre este paciente: evolución, resultados, resumen del caso… o pídeme que prepare algo del expediente:');
   }
   switch (area.value) {
     case 'dietas':
       return 'Estás en Dietas. Puedo orientarte sobre el módulo (ingredientes, recetas, plantillas, planes, SMAE) y llevarte a donde necesites… o pregúntame por los números de tu consultorio.';
     case 'agenda':
-      return 'Estás en la Agenda. Pregúntame por tus citas de hoy o de cualquier fecha… o por los números de tu consultorio.';
+      return tr('Estás en la Agenda. Pregúntame por tus citas de hoy o de cualquier fecha… o por los números de tu consultorio.');
     case 'reportes':
-      return 'Estás en Reportes. Pregúntame por el corte de hoy, ingresos, consultas sin cobrar… o pídeme un recibo.';
+      return tr('Estás en Reportes. Pregúntame por el corte de hoy, ingresos, consultas sin cobrar… o pídeme un recibo.');
     case 'recibos':
-      return 'Estás en Recibos. Pídeme un recibo o pregúntame por tus cobros del día.';
+      return tr('Estás en Recibos. Pídeme un recibo o pregúntame por tus cobros del día.');
     default:
-      return 'Pregúntame por los números de tu consultorio: corte de hoy, ingresos, consultas sin cobrar… o pídeme un recibo.';
+      return tr('Pregúntame por los números de tu consultorio: corte de hoy, ingresos, consultas sin cobrar… o pídeme un recibo.');
   }
 });
 
 const suggestions = computed(() => {
   if (scope.value === 'mip') {
-    return ['Explícame mis últimos resultados', '¿Para qué son mis medicamentos?', 'Resume mi última consulta'];
+    return [tr('Explícame mis últimos resultados'), tr('¿Para qué son mis medicamentos?'), tr('Resume mi última consulta')];
   }
   if (scope.value === 'expediente') {
-    return ['Resumen del caso', '¿Cómo ha evolucionado?', 'Prepara la consulta de hoy', 'Prepara una receta', 'Prepara una orden de estudios', 'Quiero un informe de aseguradora', 'Registra antecedentes'];
+    return [tr('Resumen del caso'), tr('¿Cómo ha evolucionado?'), tr('Prepara la consulta de hoy'), tr('Prepara una receta'), tr('Prepara una orden de estudios'), tr('Quiero un informe de aseguradora'), tr('Registra antecedentes')];
   }
   switch (area.value) {
     case 'dietas':
-      return ['¿Cómo creo un plan de dieta?', '¿Qué es el catálogo SMAE?', 'Llévame a las plantillas de dieta'];
+      return [tr('¿Cómo creo un plan de dieta?'), tr('¿Qué es el catálogo SMAE?'), tr('Llévame a las plantillas de dieta')];
     case 'agenda':
-      return ['¿Qué citas tengo hoy?', 'Agenda de mañana', 'Corte de hoy'];
+      return [tr('¿Qué citas tengo hoy?'), tr('Agenda de mañana'), tr('Corte de hoy')];
     case 'reportes':
-      return ['Corte de hoy', 'Ingresos del mes', 'Hazme un recibo'];
+      return [tr('Corte de hoy'), tr('Ingresos del mes'), tr('Hazme un recibo')];
     case 'recibos':
-      return ['Hazme un recibo', '¿Cuánto cobré hoy?'];
+      return [tr('Hazme un recibo'), tr('¿Cuánto cobré hoy?')];
     default:
-      return ['Corte de hoy', 'Ingresos del mes', '¿Qué citas tengo hoy?', 'Hazme un recibo'];
+      return [tr('Corte de hoy'), tr('Ingresos del mes'), tr('¿Qué citas tengo hoy?'), tr('Hazme un recibo')];
   }
 });
 
@@ -240,7 +243,7 @@ async function send() {
       messages.value = [{
         role: 'assistant',
         text: '',
-        error: 'Esa plática ya no existe o no es de tu cuenta. Empezamos una nueva: tu mensaje quedó en la caja, envíalo otra vez.',
+        error: tr('Esa plática ya no existe o no es de tu cuenta. Empezamos una nueva: tu mensaje quedó en la caja, envíalo otra vez.'),
       }];
       if (!input.value) input.value = text;
       return;
@@ -248,7 +251,7 @@ async function send() {
 
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
-      throw new Error(body.message || `Error ${res.status}`);
+      throw new Error(body.message || tr`Error ${res.status}`);
     }
 
     const cid = res.headers.get('X-Conversation-Id');
@@ -285,10 +288,10 @@ async function send() {
 
     extractDraft(assistant);
     if (!assistant.text && !assistant.draft && !assistant.error) {
-      assistant.error = 'Sin respuesta. Intenta de nuevo.';
+      assistant.error = tr('Sin respuesta. Intenta de nuevo.');
     }
   } catch (e) {
-    assistant.error = e.message || 'No se pudo contactar al Residente.';
+    assistant.error = e.message || tr('No se pudo contactar al Residente.');
   } finally {
     sending.value = false;
     scrollDown();
@@ -315,9 +318,9 @@ async function confirmDraft(message) {
       // El paciente o la consulta no está entre los que este usuario puede ver, o la consulta es de otro paciente (el
       // servidor no distingue a propósito). Confirmar otra vez daría lo mismo: se retira el borrador y no se crea nada.
       message.draft = null;
-      message.error = 'No se creó el recibo: ese paciente o esa consulta no está entre los que puedes ver. Pídele al Residente un borrador nuevo.';
+      message.error = tr('No se creó el recibo: ese paciente o esa consulta no está entre los que puedes ver. Pídele al Residente un borrador nuevo.');
     } else {
-      message.error = e.response?.data?.message || 'No se pudo crear el recibo.';
+      message.error = e.response?.data?.message || tr('No se pudo crear el recibo.');
     }
   } finally {
     confirming.value = false;
@@ -429,7 +432,7 @@ async function onFileSelected(e) {
     };
   } catch (err) {
     placeholder.text = '';
-    placeholder.error = err.response?.data?.message || 'No se pudo subir el archivo.';
+    placeholder.error = err.response?.data?.message || tr('No se pudo subir el archivo.');
   } finally {
     uploading.value = false;
     scrollDown();
@@ -452,7 +455,7 @@ async function confirmAttachment(message) {
     message.attachmentSaved = { ...data, interpretable: a.destination === 'result' && a.interpretable };
     message.attachment = null;
   } catch (err) {
-    message.error = err.response?.data?.message || 'No se pudo guardar el adjunto.';
+    message.error = err.response?.data?.message || tr('No se pudo guardar el adjunto.');
   } finally {
     savingAttachment.value = false;
     scrollDown();
@@ -469,7 +472,7 @@ async function interpretResult(message) {
     message.attachmentSaved.interpretable = false;
     messages.value.push({ role: 'assistant', text: data.summary, error: null });
   } catch (err) {
-    message.error = err.response?.data?.message || 'No se pudo interpretar el resultado.';
+    message.error = err.response?.data?.message || tr('No se pudo interpretar el resultado.');
   } finally {
     message.interpreting = false;
     scrollDown();
@@ -519,7 +522,7 @@ async function toggleMic() {
     mediaRecorder.start();
     recording.value = true;
   } catch {
-    messages.value.push({ role: 'assistant', text: '', error: 'No hay acceso al micrófono. Revisa los permisos del navegador.' });
+    messages.value.push({ role: 'assistant', text: '', error: tr('No hay acceso al micrófono. Revisa los permisos del navegador.') });
     scrollDown();
   }
 }
@@ -769,7 +772,7 @@ async function toggleMic() {
                   />
                   <v-select
                     v-model="m.attachment.consultation_id"
-                    :items="[{ id: null, label: 'Sin consulta' }, ...m.attachment.consultations]"
+                    :items="[{ id: null, label: tr('Sin consulta') }, ...m.attachment.consultations]"
                     item-title="label"
                     item-value="id"
                     label="Ligar a consulta (trazabilidad)"

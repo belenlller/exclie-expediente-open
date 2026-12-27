@@ -1,5 +1,8 @@
 <script setup>
 import { computed } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -43,15 +46,15 @@ function updateRango(index, field, value) {
 }
 
 const tipoLesionOptions = [
-    { title: 'Fractura', value: 'fractura' },
-    { title: 'Luxaci\u00f3n', value: 'luxacion' },
-    { title: 'Esguince', value: 'esguince' },
-    { title: 'Contusi\u00f3n', value: 'contusion' },
-    { title: 'Tendinitis', value: 'tendinitis' },
-    { title: 'Desgarro muscular', value: 'desgarro_muscular' },
-    { title: 'Lesi\u00f3n ligamentaria', value: 'lesion_ligamentaria' },
-    { title: 'Hernia discal', value: 'hernia_discal' },
-    { title: 'Otro', value: 'otro' },
+    { title: tr('Fractura'), value: 'fractura' },
+    { title: tr('Luxaci\u00f3n'), value: 'luxacion' },
+    { title: tr('Esguince'), value: 'esguince' },
+    { title: tr('Contusi\u00f3n'), value: 'contusion' },
+    { title: tr('Tendinitis'), value: 'tendinitis' },
+    { title: tr('Desgarro muscular'), value: 'desgarro_muscular' },
+    { title: tr('Lesi\u00f3n ligamentaria'), value: 'lesion_ligamentaria' },
+    { title: tr('Hernia discal'), value: 'hernia_discal' },
+    { title: tr('Otro'), value: 'otro' },
 ];
 
 const regiones = [
@@ -66,28 +69,28 @@ const regiones = [
 ];
 
 const lateralidadOptions = [
-    { title: 'Derecho', value: 'derecho' },
-    { title: 'Izquierdo', value: 'izquierdo' },
-    { title: 'Bilateral', value: 'bilateral' },
-    { title: 'N/A', value: 'na' },
+    { title: tr('Derecho'), value: 'derecho' },
+    { title: tr('Izquierdo'), value: 'izquierdo' },
+    { title: tr('Bilateral'), value: 'bilateral' },
+    { title: tr('N/A'), value: 'na' },
 ];
 
 const mecanismoOptions = [
-    { title: 'Ca\u00edda de altura', value: 'caida_altura' },
-    { title: 'Ca\u00edda de propia altura', value: 'caida_propia_altura' },
-    { title: 'Accidente vehicular', value: 'accidente_vehicular' },
-    { title: 'Trauma directo', value: 'trauma_directo' },
-    { title: 'Torsi\u00f3n', value: 'torsion' },
-    { title: 'Sobreuso', value: 'sobreuso' },
-    { title: 'Deportivo', value: 'deportivo' },
-    { title: 'Otro', value: 'otro' },
+    { title: tr('Ca\u00edda de altura'), value: 'caida_altura' },
+    { title: tr('Ca\u00edda de propia altura'), value: 'caida_propia_altura' },
+    { title: tr('Accidente vehicular'), value: 'accidente_vehicular' },
+    { title: tr('Trauma directo'), value: 'trauma_directo' },
+    { title: tr('Torsi\u00f3n'), value: 'torsion' },
+    { title: tr('Sobreuso'), value: 'sobreuso' },
+    { title: tr('Deportivo'), value: 'deportivo' },
+    { title: tr('Otro'), value: 'otro' },
 ];
 
 const planTratamientoOptions = [
-    { title: 'Conservador', value: 'conservador' },
-    { title: 'Quir\u00fargico', value: 'quirurgico' },
-    { title: 'Rehabilitaci\u00f3n', value: 'rehabilitacion' },
-    { title: 'Mixto', value: 'mixto' },
+    { title: tr('Conservador'), value: 'conservador' },
+    { title: tr('Quir\u00fargico'), value: 'quirurgico' },
+    { title: tr('Rehabilitaci\u00f3n'), value: 'rehabilitacion' },
+    { title: tr('Mixto'), value: 'mixto' },
 ];
 
 const clasificacionSistemaOptions = [
@@ -95,7 +98,7 @@ const clasificacionSistemaOptions = [
     { title: 'Neer', value: 'Neer' },
     { title: 'Garden', value: 'Garden' },
     { title: 'Salter-Harris', value: 'Salter-Harris' },
-    { title: 'Otro', value: 'Otro' },
+    { title: tr('Otro'), value: 'Otro' },
 ];
 
 // EVA color helper

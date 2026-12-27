@@ -19,6 +19,9 @@
 <script setup>
 import { ref, onMounted, watch, onUnmounted } from 'vue'
 import { useTheme } from 'vuetify'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   dailyUsage: { type: Array, default: () => [] },
@@ -51,7 +54,7 @@ async function renderChart() {
     data: {
       labels,
       datasets: [{
-        label: 'Cr\u00e9ditos consumidos',
+        label: tr('Cr\u00e9ditos consumidos'),
         data,
         backgroundColor: isDark ? 'rgba(0, 137, 123, 0.6)' : 'rgba(0, 137, 123, 0.5)',
         borderColor: 'rgba(0, 137, 123, 1)',
@@ -68,7 +71,7 @@ async function renderChart() {
           callbacks: {
             afterLabel: (ctx) => {
               const item = props.dailyUsage[ctx.dataIndex]
-              return `${item.peticiones} peticiones \u00b7 ${item.tokens.toLocaleString()} tokens`
+              return tr`${item.peticiones} peticiones \u00b7 ${item.tokens.toLocaleString()} tokens`
             },
           },
         },
@@ -76,7 +79,7 @@ async function renderChart() {
       scales: {
         y: {
           beginAtZero: true,
-          title: { display: true, text: 'Cr\u00e9ditos', color: textColor },
+          title: { display: true, text: tr('Cr\u00e9ditos'), color: textColor },
           grid: { color: gridColor },
           ticks: { color: textColor },
         },

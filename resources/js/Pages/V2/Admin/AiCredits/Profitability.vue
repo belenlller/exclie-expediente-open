@@ -183,6 +183,9 @@
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { Head, Link } from '@inertiajs/vue3'
 import { useTheme } from 'vuetify'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   perModel: Array,
@@ -192,10 +195,10 @@ const props = defineProps({
 
 // --- Navegacion admin tabs ---
 const adminTabs = [
-  { name: 'dashboard', label: 'Dashboard', icon: 'mdi-view-dashboard', href: route('v2.admin.ai-credits.dashboard') },
-  { name: 'users', label: 'Usuarios', icon: 'mdi-account-group', href: route('v2.admin.ai-credits.users') },
-  { name: 'models', label: 'Modelos', icon: 'mdi-robot', href: route('v2.admin.ai-credits.models') },
-  { name: 'profitability', label: 'Rentabilidad', icon: 'mdi-chart-areaspline', href: route('v2.admin.ai-credits.profitability') },
+  { name: 'dashboard', label: tr('Dashboard'), icon: 'mdi-view-dashboard', href: route('v2.admin.ai-credits.dashboard') },
+  { name: 'users', label: tr('Usuarios'), icon: 'mdi-account-group', href: route('v2.admin.ai-credits.users') },
+  { name: 'models', label: tr('Modelos'), icon: 'mdi-robot', href: route('v2.admin.ai-credits.models') },
+  { name: 'profitability', label: tr('Rentabilidad'), icon: 'mdi-chart-areaspline', href: route('v2.admin.ai-credits.profitability') },
 ]
 
 function isCurrentPage(name) {
@@ -222,21 +225,21 @@ const avgCostPerRequest = computed(() => {
 
 // --- Table headers ---
 const perModelHeaders = [
-  { title: 'Modelo', key: 'model_name' },
-  { title: 'Proveedor', key: 'provider' },
-  { title: 'Peticiones', key: 'peticiones', align: 'end' },
-  { title: 'Creditos', key: 'creditos', align: 'end' },
-  { title: 'Costo USD', key: 'costo_usd', align: 'end' },
-  { title: 'Tokens', key: 'tokens', align: 'end' },
-  { title: 'Costo/Peticion', key: 'costo_por_peticion', align: 'end' },
-  { title: 'Creditos/Peticion', key: 'creditos_por_peticion', align: 'end' },
+  { title: tr('Modelo'), key: 'model_name' },
+  { title: tr('Proveedor'), key: 'provider' },
+  { title: tr('Peticiones'), key: 'peticiones', align: 'end' },
+  { title: tr('Creditos'), key: 'creditos', align: 'end' },
+  { title: tr('Costo USD'), key: 'costo_usd', align: 'end' },
+  { title: tr('Tokens'), key: 'tokens', align: 'end' },
+  { title: tr('Costo/Peticion'), key: 'costo_por_peticion', align: 'end' },
+  { title: tr('Creditos/Peticion'), key: 'creditos_por_peticion', align: 'end' },
 ]
 
 const perFeatureHeaders = [
-  { title: 'Servicio', key: 'label' },
-  { title: 'Peticiones', key: 'peticiones', align: 'end' },
-  { title: 'Creditos', key: 'creditos', align: 'end' },
-  { title: 'Costo USD', key: 'costo_usd', align: 'end' },
+  { title: tr('Servicio'), key: 'label' },
+  { title: tr('Peticiones'), key: 'peticiones', align: 'end' },
+  { title: tr('Creditos'), key: 'creditos', align: 'end' },
+  { title: tr('Costo USD'), key: 'costo_usd', align: 'end' },
 ]
 
 // --- Monthly Trend Chart ---
@@ -262,7 +265,7 @@ async function renderChart() {
       labels: props.monthlyTrend.map(m => m.mes),
       datasets: [
         {
-          label: 'Creditos',
+          label: tr('Creditos'),
           data: props.monthlyTrend.map(m => m.creditos),
           backgroundColor: isDark ? 'rgba(0,137,123,0.6)' : 'rgba(0,137,123,0.5)',
           borderColor: 'rgba(0,137,123,1)',
@@ -272,7 +275,7 @@ async function renderChart() {
           order: 2,
         },
         {
-          label: 'Costo USD',
+          label: tr('Costo USD'),
           data: props.monthlyTrend.map(m => m.costo_usd),
           type: 'line',
           borderColor: isDark ? 'rgba(239,83,80,0.9)' : 'rgba(211,47,47,0.9)',
@@ -306,7 +309,7 @@ async function renderChart() {
           type: 'linear',
           position: 'left',
           beginAtZero: true,
-          title: { display: true, text: 'Creditos', color: textColor },
+          title: { display: true, text: tr('Creditos'), color: textColor },
           grid: { color: gridColor },
           ticks: { color: textColor },
         },

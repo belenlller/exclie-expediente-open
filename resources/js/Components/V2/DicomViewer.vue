@@ -2,6 +2,9 @@
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import axios from 'axios';
 import wadoLoaderBundleUrl from 'cornerstone-wado-image-loader/dist/cornerstoneWADOImageLoaderNoWebWorkers.bundle.min.js?url';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
   study: { type: Object, required: true },
@@ -47,10 +50,10 @@ function loadWadoLoaderScript() {
     if (existing) {
       existing.addEventListener('load', () => {
         cornerstoneWADOImageLoader = window.cornerstoneWADOImageLoader;
-        if (!cornerstoneWADOImageLoader) { reject(new Error('No se pudo inicializar cornerstoneWADOImageLoader.')); return; }
+        if (!cornerstoneWADOImageLoader) { reject(new Error(tr('No se pudo inicializar cornerstoneWADOImageLoader.'))); return; }
         resolve(cornerstoneWADOImageLoader);
       }, { once: true });
-      existing.addEventListener('error', () => reject(new Error('No se pudo cargar el bundle DICOM del visor.')), { once: true });
+      existing.addEventListener('error', () => reject(new Error(tr('No se pudo cargar el bundle DICOM del visor.'))), { once: true });
       return;
     }
 
@@ -60,10 +63,10 @@ function loadWadoLoaderScript() {
     script.dataset.cornerstoneWadoLoader = '1';
     script.onload = () => {
       cornerstoneWADOImageLoader = window.cornerstoneWADOImageLoader;
-      if (!cornerstoneWADOImageLoader) { reject(new Error('No se pudo inicializar cornerstoneWADOImageLoader.')); return; }
+      if (!cornerstoneWADOImageLoader) { reject(new Error(tr('No se pudo inicializar cornerstoneWADOImageLoader.'))); return; }
       resolve(cornerstoneWADOImageLoader);
     };
-    script.onerror = () => reject(new Error('No se pudo cargar el bundle DICOM del visor.'));
+    script.onerror = () => reject(new Error(tr('No se pudo cargar el bundle DICOM del visor.')));
     document.head.appendChild(script);
   });
 
@@ -119,12 +122,12 @@ function getSafeDicomFilename(entryName, index) {
 async function loadLocalStudy() {
   await setupCornerstone();
   const localUrl = props.study?.file_url;
-  if (!localUrl) throw new Error('No se encontr\u00f3 URL del archivo DICOM local.');
+  if (!localUrl) throw new Error(tr('No se encontr\u00f3 URL del archivo DICOM local.'));
 
   const response = await axios.get(localUrl, { responseType: 'arraybuffer' });
   const contentType = response?.headers?.['content-type'];
   const bytes = response?.data;
-  if (!bytes) throw new Error('No se pudo descargar el archivo DICOM.');
+  if (!bytes) throw new Error(tr('No se pudo descargar el archivo DICOM.'));
 
   imageIds.value = [];
   info.value = '';
@@ -133,13 +136,13 @@ async function loadLocalStudy() {
     await setupZipSupport();
     const zip = await JSZip.loadAsync(bytes);
     const entries = Object.values(zip.files).filter((entry) => !entry.dir);
-    if (entries.length === 0) throw new Error('El ZIP no contiene archivos para procesar.');
+    if (entries.length === 0) throw new Error(tr('El ZIP no contiene archivos para procesar.'));
 
     const likelyByName = entries.filter((entry) => isLikelyDicomName(entry.name));
     const fallbackBinary = entries.filter((entry) => !isLikelyDicomName(entry.name));
     const candidates = likelyByName.length > 0 ? [...likelyByName, ...fallbackBinary] : entries;
     const limited = candidates.slice(0, MAX_LOCAL_IMAGES);
-    if (candidates.length > MAX_LOCAL_IMAGES) info.value = `Se cargaron ${MAX_LOCAL_IMAGES} im\u00e1genes para mantener rendimiento.`;
+    if (candidates.length > MAX_LOCAL_IMAGES) info.value = tr`Se cargaron ${MAX_LOCAL_IMAGES} im\u00e1genes para mantener rendimiento.`;
 
     let detectedDicomCount = 0;
     for (let i = 0; i < limited.length; i += 1) {
@@ -154,16 +157,16 @@ async function loadLocalStudy() {
       const imageId = cornerstoneWADOImageLoader.wadouri.fileManager.add(dicomFile);
       imageIds.value.push(imageId);
     }
-    if (detectedDicomCount > 0) info.value = `${detectedDicomCount} im\u00e1genes DICOM detectadas en el ZIP (${entries.length} archivos analizados).`;
+    if (detectedDicomCount > 0) info.value = tr`${detectedDicomCount} im\u00e1genes DICOM detectadas en el ZIP (${entries.length} archivos analizados).`;
   } else {
     const typed = new Uint8Array(bytes);
-    if (!hasDicomPreamble(typed) && !isLikelyDicomName(props.study?.description) && !isDicomByParsing(typed)) throw new Error('El archivo no parece ser un DICOM v\u00e1lido.');
+    if (!hasDicomPreamble(typed) && !isLikelyDicomName(props.study?.description) && !isDicomByParsing(typed)) throw new Error(tr('El archivo no parece ser un DICOM v\u00e1lido.'));
     const dicomFile = new File([typed], props.study?.description || 'image.dcm', { type: 'application/dicom' });
     const imageId = cornerstoneWADOImageLoader.wadouri.fileManager.add(dicomFile);
     imageIds.value = [imageId];
   }
 
-  if (imageIds.value.length === 0) throw new Error('No se encontraron im\u00e1genes DICOM dentro del archivo ZIP.');
+  if (imageIds.value.length === 0) throw new Error(tr('No se encontraron im\u00e1genes DICOM dentro del archivo ZIP.'));
 }
 
 async function loadStudy() {
@@ -178,15 +181,15 @@ async function loadStudy() {
     if (isLocalStudy.value) {
       await loadLocalStudy();
     } else {
-      if (!props.study?.study_instance_uid || !props.study?.patient_id) { error.value = 'El estudio no tiene identificadores v\u00e1lidos para visor DICOM.'; return; }
+      if (!props.study?.study_instance_uid || !props.study?.patient_id) { error.value = tr('El estudio no tiene identificadores v\u00e1lidos para visor DICOM.'); return; }
       await setupCornerstone();
       const seriesResp = await axios.get(route('imaging.series', props.study.study_instance_uid), { params: { patient_id: props.study.patient_id } });
       const series = Array.isArray(seriesResp.data?.series) ? seriesResp.data.series : [];
-      if (series.length === 0 || !series[0]?.series_instance_uid) throw new Error('El estudio no contiene series disponibles.');
+      if (series.length === 0 || !series[0]?.series_instance_uid) throw new Error(tr('El estudio no contiene series disponibles.'));
       currentSeriesUid.value = series[0].series_instance_uid;
       const instancesResp = await axios.get(route('imaging.instances', { studyUid: props.study.study_instance_uid, seriesUid: currentSeriesUid.value }), { params: { patient_id: props.study.patient_id } });
       const instances = Array.isArray(instancesResp.data?.instances) ? instancesResp.data.instances : [];
-      if (instances.length === 0) throw new Error('No se encontraron instancias DICOM para esta serie.');
+      if (instances.length === 0) throw new Error(tr('No se encontraron instancias DICOM para esta serie.'));
       imageIds.value = instances.map((instance) => instance?.sop_instance_uid).filter(Boolean).map((sopUid) => `wadouri:${route('imaging.proxy-dicom', { study_uid: props.study.study_instance_uid, series_uid: currentSeriesUid.value, instance_uid: sopUid, patient_id: props.study.patient_id })}`);
     }
     loading.value = false;
@@ -194,7 +197,7 @@ async function loadStudy() {
     await ensureViewportEnabled();
     await renderFirstAvailableImage();
   } catch (err) {
-    error.value = err?.response?.data?.error || err?.message || 'No se pudo cargar el estudio DICOM.';
+    error.value = err?.response?.data?.error || err?.message || tr('No se pudo cargar el estudio DICOM.');
   } finally {
     loading.value = false;
   }
@@ -223,7 +226,7 @@ async function renderFirstAvailableImage() {
       return;
     } catch (err) { lastError = err; }
   }
-  throw new Error(`No se pudo decodificar ninguna imagen DICOM del estudio.${lastError?.message ? ` Detalle: ${lastError.message}` : ''}`);
+  throw new Error(tr`No se pudo decodificar ninguna imagen DICOM del estudio.${lastError?.message ? tr` Detalle: ${lastError.message}` : ''}`);
 }
 
 function nextImage() { if (currentImageIndex.value >= imageIds.value.length - 1) return; currentImageIndex.value += 1; renderCurrentImage().catch(() => {}); }

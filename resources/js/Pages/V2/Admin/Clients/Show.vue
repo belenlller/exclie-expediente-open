@@ -19,13 +19,13 @@ const activeTab = ref('info')
 // Helpers
 const planColors = { free: 'default', basic: 'info', professional: 'primary', enterprise: 'warning' }
 const statusColors = { active: 'success', trial: 'info', inactive: 'default', suspended: 'error' }
-const statusLabels = { active: 'Activo', trial: 'Trial', inactive: 'Inactivo', suspended: 'Suspendido' }
+const statusLabels = { active: tr('Activo'), trial: tr('Trial'), inactive: tr('Inactivo'), suspended: tr('Suspendido') }
 const planLabels = { free: 'Free', basic: 'Basic', professional: 'Professional', enterprise: 'Enterprise' }
-const roleLabels = { recepcionista: 'Recepcionista', enfermero: 'Enfermero/a', auxiliar: 'Auxiliar', administrador: 'Administrador', otro: 'Otro' }
+const roleLabels = { recepcionista: tr('Recepcionista'), enfermero: tr('Enfermero/a'), auxiliar: tr('Auxiliar'), administrador: tr('Administrador'), otro: tr('Otro') }
 const templateStatusColors = { pending: 'default', in_progress: 'info', review: 'warning', approved: 'success', rejected: 'error', delivered: 'primary' }
-const templateStatusLabels = { pending: 'Pendiente', in_progress: 'En progreso', review: 'En revisión', approved: 'Aprobado', rejected: 'Rechazado', delivered: 'Entregado' }
+const templateStatusLabels = { pending: tr('Pendiente'), in_progress: tr('En progreso'), review: tr('En revisión'), approved: tr('Aprobado'), rejected: tr('Rechazado'), delivered: tr('Entregado') }
 const paymentStatusColors = { pending: 'warning', completed: 'success', failed: 'error', refunded: 'info' }
-const paymentStatusLabels = { pending: 'Pendiente', completed: 'Completado', failed: 'Fallido', refunded: 'Reembolsado' }
+const paymentStatusLabels = { pending: tr('Pendiente'), completed: tr('Completado'), failed: tr('Fallido'), refunded: tr('Reembolsado') }
 const priorityColors = { low: 'default', normal: 'info', high: 'warning', urgent: 'error' }
 
 function formatDate(d) {
@@ -58,8 +58,8 @@ const infoForm = useForm({
 
 function saveInfo() {
     infoForm.put(route('v2.admin.clients.update', props.client.id), {
-        onSuccess: () => snackbar.showSuccess('Cliente actualizado'),
-        onError: () => snackbar.showError('Error al actualizar'),
+        onSuccess: () => snackbar.showSuccess(tr('Cliente actualizado')),
+        onError: () => snackbar.showError(tr('Error al actualizar')),
     })
 }
 
@@ -104,13 +104,13 @@ function openOfficeEdit(office) {
 function submitOffice() {
     if (editingOffice.value) {
         officeForm.put(route('v2.admin.clients.offices.update', [props.client.id, editingOffice.value.id]), {
-            onSuccess: () => { officeDialogOpen.value = false; snackbar.showSuccess('Consultorio actualizado') },
-            onError: () => snackbar.showError('Error al guardar'),
+            onSuccess: () => { officeDialogOpen.value = false; snackbar.showSuccess(tr('Consultorio actualizado')) },
+            onError: () => snackbar.showError(tr('Error al guardar')),
         })
     } else {
         officeForm.post(route('v2.admin.clients.offices.store', props.client.id), {
-            onSuccess: () => { officeDialogOpen.value = false; snackbar.showSuccess('Consultorio creado') },
-            onError: () => snackbar.showError('Error al crear'),
+            onSuccess: () => { officeDialogOpen.value = false; snackbar.showSuccess(tr('Consultorio creado')) },
+            onError: () => snackbar.showError(tr('Error al crear')),
         })
     }
 }
@@ -119,7 +119,7 @@ async function deleteOffice(office) {
     const confirmed = await confirmDelete(office.name)
     if (confirmed) {
         router.delete(route('v2.admin.clients.offices.destroy', [props.client.id, office.id]), {
-            onSuccess: () => snackbar.showSuccess('Consultorio eliminado'),
+            onSuccess: () => snackbar.showSuccess(tr('Consultorio eliminado')),
         })
     }
 }
@@ -143,8 +143,8 @@ function openStaffCreate() {
 
 function submitStaff() {
     staffForm.post(route('v2.admin.clients.staff.store', props.client.id), {
-        onSuccess: () => { staffDialogOpen.value = false; snackbar.showSuccess('Personal agregado') },
-        onError: () => snackbar.showError('Error al agregar personal'),
+        onSuccess: () => { staffDialogOpen.value = false; snackbar.showSuccess(tr('Personal agregado')) },
+        onError: () => snackbar.showError(tr('Error al agregar personal')),
     })
 }
 
@@ -152,7 +152,7 @@ async function removeStaff(member) {
     const confirmed = await confirmDelete(member.user?.name || 'este miembro')
     if (confirmed) {
         router.delete(route('v2.admin.clients.staff.destroy', [props.client.id, member.id]), {
-            onSuccess: () => snackbar.showSuccess('Personal desactivado'),
+            onSuccess: () => snackbar.showSuccess(tr('Personal desactivado')),
         })
     }
 }
@@ -179,8 +179,8 @@ function openPaymentCreate() {
 
 function submitPayment() {
     paymentForm.post(route('v2.admin.clients.payments.store', props.client.id), {
-        onSuccess: () => { paymentDialogOpen.value = false; snackbar.showSuccess('Pago registrado') },
-        onError: () => snackbar.showError('Error al registrar pago'),
+        onSuccess: () => { paymentDialogOpen.value = false; snackbar.showSuccess(tr('Pago registrado')) },
+        onError: () => snackbar.showError(tr('Error al registrar pago')),
     })
 }
 
@@ -213,13 +213,13 @@ const totalPayments = (props.client.payments || [])
                     Consultorios
                     <v-badge :content="client.offices?.length || 0" color="primary" inline />
                 </v-tab>
-                <v-tab value="staff" prepend-icon="mdi-account-group">
+                <v-tab value="staff" prepend-icon="mdi-account-group" v-contexto:equipo>
                     Personal
                     <v-badge :content="client.staff?.length || 0" color="primary" inline />
                 </v-tab>
                 <v-tab value="templates" prepend-icon="mdi-file-document-edit">Plantillas</v-tab>
                 <v-tab value="payments" prepend-icon="mdi-cash-multiple">Cobranza</v-tab>
-                <v-tab value="activity" prepend-icon="mdi-history">Actividad</v-tab>
+                <v-tab value="activity" prepend-icon="mdi-history" v-contexto:bitacora>Actividad</v-tab>
             </v-tabs>
 
             <v-divider />
@@ -252,7 +252,7 @@ const totalPayments = (props.client.payments || [])
                                     <v-select v-model="infoForm.plan" :items="['free', 'basic', 'professional', 'enterprise']" label="Plan" variant="outlined" />
                                 </v-col>
                                 <v-col cols="12" md="3">
-                                    <v-select v-model="infoForm.status" :items="['active', 'inactive', 'suspended', 'trial']" label="Estado" variant="outlined" />
+                                    <v-select v-model="infoForm.status" :items="['active', 'inactive', 'suspended', 'trial']" label="Estado" v-contexto:estatus variant="outlined" />
                                 </v-col>
                                 <v-col cols="12" md="3">
                                     <v-text-field v-model.number="infoForm.monthly_rate" label="Tarifa mensual" variant="outlined" type="number" prefix="$" />
@@ -347,7 +347,7 @@ const totalPayments = (props.client.payments || [])
                                     <th>Email</th>
                                     <th>Rol</th>
                                     <th>Consultorio</th>
-                                    <th>Estado</th>
+                                    <th v-contexto:estatus>Estado</th>
                                     <th class="text-center">Acciones</th>
                                 </tr>
                             </thead>
@@ -389,7 +389,7 @@ const totalPayments = (props.client.payments || [])
                                 <tr>
                                     <th>Título</th>
                                     <th>Tipo</th>
-                                    <th>Estado</th>
+                                    <th v-contexto:estatus>Estado</th>
                                     <th>Prioridad</th>
                                     <th>Solicitado por</th>
                                     <th>Fecha límite</th>
@@ -444,8 +444,8 @@ const totalPayments = (props.client.payments || [])
                                     <th>Concepto</th>
                                     <th class="text-end">Monto</th>
                                     <th>Método</th>
-                                    <th>Estado</th>
-                                    <th>Referencia</th>
+                                    <th v-contexto:estatus>Estado</th>
+                                    <th v-contexto:pago>Referencia</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -499,7 +499,7 @@ const totalPayments = (props.client.payments || [])
                                 <v-text-field v-model="officeForm.city" label="Ciudad" variant="outlined" />
                             </v-col>
                             <v-col cols="12" md="4">
-                                <v-text-field v-model="officeForm.state" label="Estado" variant="outlined" />
+                                <v-text-field v-model="officeForm.state" label="Estado" v-contexto:entidad variant="outlined" />
                             </v-col>
                             <v-col cols="12" md="4">
                                 <v-text-field v-model="officeForm.postal_code" label="C.P." variant="outlined" maxlength="10" />
@@ -545,11 +545,11 @@ const totalPayments = (props.client.payments || [])
                                 <v-select
                                     v-model="staffForm.staff_role"
                                     :items="[
-                                        { title: 'Recepcionista', value: 'recepcionista' },
-                                        { title: 'Enfermero/a', value: 'enfermero' },
-                                        { title: 'Auxiliar', value: 'auxiliar' },
-                                        { title: 'Administrador', value: 'administrador' },
-                                        { title: 'Otro', value: 'otro' },
+                                        { title: tr('Recepcionista'), value: 'recepcionista' },
+                                        { title: tr('Enfermero/a'), value: 'enfermero' },
+                                        { title: tr('Auxiliar'), value: 'auxiliar' },
+                                        { title: tr('Administrador'), value: 'administrador' },
+                                        { title: tr('Otro'), value: 'otro' },
                                     ]"
                                     label="Rol *"
                                     variant="outlined"
@@ -559,7 +559,7 @@ const totalPayments = (props.client.payments || [])
                             <v-col cols="12" md="6">
                                 <v-select
                                     v-model="staffForm.office_id"
-                                    :items="[{ title: 'Sin asignar', value: null }, ...(client.offices || []).map(o => ({ title: o.name, value: o.id }))]"
+                                    :items="[{ title: tr('Sin asignar'), value: null }, ...(client.offices || []).map(o => ({ title: o.name, value: o.id }))]"
                                     label="Consultorio"
                                     variant="outlined"
                                 />
@@ -599,10 +599,10 @@ const totalPayments = (props.client.payments || [])
                                 <v-select
                                     v-model="paymentForm.payment_method"
                                     :items="[
-                                        { title: 'Transferencia', value: 'transfer' },
+                                        { title: tr('Transferencia'), value: 'transfer' },
                                         { title: 'Stripe', value: 'stripe' },
-                                        { title: 'Efectivo', value: 'cash' },
-                                        { title: 'Otro', value: 'other' },
+                                        { title: tr('Efectivo'), value: 'cash' },
+                                        { title: tr('Otro'), value: 'other' },
                                     ]"
                                     label="Método de pago *"
                                     variant="outlined"
@@ -613,7 +613,7 @@ const totalPayments = (props.client.payments || [])
                                 <v-text-field v-model="paymentForm.concept" label="Concepto *" variant="outlined" :error-messages="paymentForm.errors.concept" />
                             </v-col>
                             <v-col cols="12" md="6">
-                                <v-text-field v-model="paymentForm.reference" label="Referencia" variant="outlined" />
+                                <v-text-field v-model="paymentForm.reference" label="Referencia" v-contexto:pago variant="outlined" />
                             </v-col>
                             <v-col cols="12" md="6">
                                 <v-text-field v-model="paymentForm.paid_at" label="Fecha de pago" variant="outlined" type="date" />
@@ -628,10 +628,10 @@ const totalPayments = (props.client.payments || [])
                                 <v-select
                                     v-model="paymentForm.status"
                                     :items="[
-                                        { title: 'Completado', value: 'completed' },
-                                        { title: 'Pendiente', value: 'pending' },
-                                        { title: 'Fallido', value: 'failed' },
-                                        { title: 'Reembolsado', value: 'refunded' },
+                                        { title: tr('Completado'), value: 'completed' },
+                                        { title: tr('Pendiente'), value: 'pending' },
+                                        { title: tr('Fallido'), value: 'failed' },
+                                        { title: tr('Reembolsado'), value: 'refunded' },
                                     ]"
                                     label="Estado"
                                     variant="outlined"

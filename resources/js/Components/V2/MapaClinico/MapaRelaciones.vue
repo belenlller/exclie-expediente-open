@@ -12,6 +12,9 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { dia, fechaCorta, suave } from './escala.js'
 import { nodosMapa, acomodoMapa, curva, encendidos, coincide, normal, nombreDe, visitaCoincide } from './datos.js'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     idx: { type: Object, required: true },
@@ -98,9 +101,9 @@ const lineas = computed(() => {
 })
 
 const titulosColumna = computed(() => [
-    { texto: 'Diagnósticos', x: acomodo.value.xs[0] },
-    { texto: 'Tratamiento', x: acomodo.value.xs[1] },
-    { texto: 'Seguimiento', x: acomodo.value.xs[2] },
+    { texto: tr('Diagnósticos'), x: acomodo.value.xs[0] },
+    { texto: tr('Tratamiento'), x: acomodo.value.xs[1] },
+    { texto: tr('Seguimiento'), x: acomodo.value.xs[2] },
 ])
 
 function elegirNodo(n) {
@@ -122,7 +125,7 @@ const fechasRepetidas = computed(() => {
 })
 function textoVisita(v) {
     const hora = fechasRepetidas.value[v.date] > 1 && v.time ? ` ${v.time}` : ''
-    return `${fechaCorta(dia(v.date), anioHoy.value)}${hora}${v.first_time ? ' · Primera vez' : ''}${v.surgical_note ? ' · Cirugía' : ''}`
+    return `${fechaCorta(dia(v.date), anioHoy.value)}${hora}${v.first_time ? tr(' · Primera vez') : ''}${v.surgical_note ? tr(' · Cirugía') : ''}`
 }
 const fichaApagada = (v) => !!q.value && !visitaCoincide(v, q.value, props.idx)
 
@@ -192,14 +195,14 @@ const pie = computed(() => {
     const s = props.seleccion
     if (reproduciendo.value && s?.tipo === 'visita') {
         const v = props.idx.visitaPorId.get(s.id)
-        return v ? `Recorriendo las visitas: ${v.indice + 1} de ${visitas.value.length}. Toca cualquier cosa para detener.` : ''
+        return v ? tr`Recorriendo las visitas: ${v.indice + 1} de ${visitas.value.length}. Toca cualquier cosa para detener.` : ''
     }
     if (s?.tipo === 'visita') {
         const v = props.idx.visitaPorId.get(s.id)
-        return v ? `Encendido lo que se anotó en la visita del ${fechaCorta(dia(v.date), anioHoy.value)} (${v.indice + 1} de ${visitas.value.length}).` : ''
+        return v ? tr`Encendido lo que se anotó en la visita del ${fechaCorta(dia(v.date), anioHoy.value)} (${v.indice + 1} de ${visitas.value.length}).` : ''
     }
-    if (s?.key) return `Encendido lo que se relaciona con ${nombreDe(s.key, props.idx)}.`
-    return 'Toca un diagnóstico, un tratamiento o una visita: se enciende lo que se relaciona y lo demás se apaga.'
+    if (s?.key) return tr`Encendido lo que se relaciona con ${nombreDe(s.key, props.idx)}.`
+    return tr('Toca un diagnóstico, un tratamiento o una visita: se enciende lo que se relaciona y lo demás se apaga.')
 })
 
 defineExpose({ detener })

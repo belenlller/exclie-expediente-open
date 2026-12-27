@@ -1,4 +1,7 @@
 <script setup>
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 // Especialidad: el mismo selector, formulario y módulo visual de la pestaña «Especialidad» de hoy, o el selector
 // de tipo gineco-obstétrico y la nota «especialidad primero» cuando el médico los tiene configurados.
 // Los formularios de Modules/Specialties se usan tal cual.
@@ -55,7 +58,7 @@ const props = defineProps({
         />
 
         <div v-if="esp.specialtyVisualComponent.value && form.specialty_code" class="cd-visual">
-            <div class="cd-visual__t">Módulo visual · {{ esp.inlineSpecialty.value ? esp.inlineSpecialtyTitle.value : esp.specialtyEntry.value?.label }}</div>
+            <div class="cd-visual__t">Módulo visual · {{ esp.inlineSpecialty.value ? esp.inlineSpecialtyTitle.value : tr(esp.specialtyEntry.value?.label) }}</div>
             <component
                 :is="esp.specialtyVisualComponent.value"
                 v-model="form.specialty_visual_data"

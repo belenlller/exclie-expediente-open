@@ -2,6 +2,9 @@
 import { ref, computed } from 'vue'
 import { Head } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   routes: { type: Array, default: () => [] },
@@ -40,21 +43,21 @@ function getMethodColor(method) {
 }
 
 const typeOptions = [
-  { title: 'Todos', value: 'all' },
+  { title: tr('Todos'), value: 'all' },
   { title: 'Web', value: 'web' },
   { title: 'API', value: 'api' },
 ]
 
 const roleOptions = computed(() => [
-  { title: 'Todos', value: 'all' },
+  { title: tr('Todos'), value: 'all' },
   ...props.roles.map((r) => ({ title: r.name, value: r.name })),
 ])
 
 const statCards = computed(() => [
-  { label: 'Total de Rutas', value: props.stats.totalRoutes, color: 'primary', icon: 'mdi-routes' },
-  { label: 'Rutas Web', value: props.stats.webRoutes, color: 'success', icon: 'mdi-web' },
-  { label: 'Roles', value: props.stats.totalRoles, color: 'warning', icon: 'mdi-shield-account' },
-  { label: 'Permisos', value: props.stats.totalPermissions, color: 'info', icon: 'mdi-key' },
+  { label: tr('Total de Rutas'), value: props.stats.totalRoutes, color: 'primary', icon: 'mdi-routes' },
+  { label: tr('Rutas Web'), value: props.stats.webRoutes, color: 'success', icon: 'mdi-web' },
+  { label: tr('Roles'), value: props.stats.totalRoles, color: 'warning', icon: 'mdi-shield-account' },
+  { label: tr('Permisos'), value: props.stats.totalPermissions, color: 'info', icon: 'mdi-key' },
 ])
 </script>
 

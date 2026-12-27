@@ -1,5 +1,8 @@
 <script setup>
 import { computed } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 /**
  * Vista de resultados (read-only) de una aplicación de cuestionario.
@@ -25,7 +28,7 @@ const adaptiveByDomain = computed(() => {
     const subs = raw.value?.adaptive_subdomains ?? {};
     const groups = new Map();
     for (const [code, result] of Object.entries(subs)) {
-        const dom = domainNameOf(code) || 'Dominio';
+        const dom = domainNameOf(code) || tr('Dominio');
         if (!groups.has(dom)) groups.set(dom, []);
         groups.get(dom).push({ code, name: nameOf(code), ...result });
     }
@@ -46,7 +49,7 @@ const recRows = computed(() =>
     Object.entries(recommendations.value)
         .filter(([, v]) => v && String(v).trim() !== '')
         .map(([code, text]) => ({
-            label: code === 'global' ? 'Generales' : nameOf(code),
+            label: code === 'global' ? tr('Generales') : nameOf(code),
             text,
         }))
 );

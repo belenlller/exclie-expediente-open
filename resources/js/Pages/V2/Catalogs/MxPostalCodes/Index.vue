@@ -3,6 +3,9 @@ import { ref, watch } from 'vue'
 import { Head, router } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import EmptyState from '@/Components/V2/EmptyState.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr, trEn } = useLocale()
 
 const props = defineProps({
   q: { type: String, default: '' },
@@ -13,11 +16,11 @@ const query = ref(props.q || '')
 watch(() => props.q, (v) => (query.value = v || ''))
 
 const headers = [
-  { title: 'CP', key: 'postal_code', width: 100 },
-  { title: 'Colonia', key: 'settlement' },
-  { title: 'Tipo', key: 'settlement_type', width: 140 },
-  { title: 'Municipio', key: 'municipality', sortable: false, width: 180 },
-  { title: 'Estado', key: 'state', sortable: false, width: 180 },
+  { title: tr('CP'), key: 'postal_code', width: 100 },
+  { title: tr('Colonia'), key: 'settlement' },
+  { title: tr('Tipo'), key: 'settlement_type', width: 140 },
+  { title: tr('Municipio'), key: 'municipality', sortable: false, width: 180 },
+  { title: trEn('entidad')('Estado'), key: 'state', sortable: false, width: 180 },
 ]
 
 function runSearch() {

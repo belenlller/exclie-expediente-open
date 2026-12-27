@@ -1,6 +1,9 @@
 <script setup>
 import { ref, reactive, onMounted, onUnmounted, computed, nextTick } from 'vue'
 import { useTheme } from 'vuetify'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const emit = defineEmits(['game-over', 'back'])
 
@@ -439,9 +442,9 @@ function draw() {
     ctx.font = 'bold 24px "Inter", "Roboto", sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillText('PAUSA', canvasW / 2, canvasH / 2 - 14)
+    ctx.fillText(tr('PAUSA'), canvasW / 2, canvasH / 2 - 14)
     ctx.font = '14px "Inter", "Roboto", sans-serif'
-    ctx.fillText('Presiona P para continuar', canvasW / 2, canvasH / 2 + 14)
+    ctx.fillText(tr('Presiona P para continuar'), canvasW / 2, canvasH / 2 + 14)
   }
 
   // Game over overlay
@@ -452,11 +455,11 @@ function draw() {
     ctx.font = 'bold 26px "Inter", "Roboto", sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillText('FIN DEL JUEGO', canvasW / 2, canvasH / 2 - 30)
+    ctx.fillText(tr('FIN DEL JUEGO'), canvasW / 2, canvasH / 2 - 30)
     ctx.fillStyle = '#FFFFFF'
     ctx.font = '16px "Inter", "Roboto", sans-serif'
-    ctx.fillText(`Puntos: ${score.value}`, canvasW / 2, canvasH / 2 + 4)
-    ctx.fillText(`Nivel: ${level.value}  |  Lineas: ${linesCleared.value}`, canvasW / 2, canvasH / 2 + 28)
+    ctx.fillText(tr`Puntos: ${score.value}`, canvasW / 2, canvasH / 2 + 4)
+    ctx.fillText(tr`Nivel: ${level.value}  |  Lineas: ${linesCleared.value}`, canvasW / 2, canvasH / 2 + 28)
   }
 }
 

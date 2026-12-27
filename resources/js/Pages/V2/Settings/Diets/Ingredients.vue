@@ -5,6 +5,9 @@ import EmptyState from '@/Components/V2/EmptyState.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
 import { Head, router, usePage } from '@inertiajs/vue3'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineProps({
   organizationId: { type: Number, required: true },
@@ -51,11 +54,11 @@ async function bulkDeleteSelected() {
   if (!selectedFoods.value.length) return
   const ownCount = selectedFoods.value.filter(f => Number(f.created_by_user_id) === currentUserId.value).length
   if (ownCount === 0) {
-    snackbar.showError('Solo puedes borrar ingredientes que tú creaste.')
+    snackbar.showError(tr('Solo puedes borrar ingredientes que tú creaste.'))
     return
   }
   const note = ownCount < selectedFoods.value.length
-    ? ` (${selectedFoods.value.length - ownCount} no son tuyos y se omitirán)`
+    ? tr` (${selectedFoods.value.length - ownCount} no son tuyos y se omitirán)`
     : ''
   const ok = await confirm.open('Borrar ingredientes', `¿Borrar ${ownCount} ingrediente${ownCount !== 1 ? 's' : ''}?${note}`)
   if (!ok) return
@@ -69,7 +72,7 @@ async function bulkDeleteSelected() {
     selectedFoods.value = []
     await fetchFoods(paginator.page)
   } catch (e) {
-    snackbar.showError(e.response?.data?.message || 'No se pudo borrar.')
+    snackbar.showError(e.response?.data?.message || tr('No se pudo borrar.'))
   } finally {
     bulkDeleting.value = false
   }
@@ -100,7 +103,7 @@ const aiImportAllSelected = computed({
 
 async function runAiImportPreview() {
   if (!aiImportFile.value && !aiImportText.value.trim()) {
-    snackbar.showError('Sube un archivo o pega texto.')
+    snackbar.showError(tr('Sube un archivo o pega texto.'))
     return
   }
   aiImportLoading.value = true
@@ -115,7 +118,7 @@ async function runAiImportPreview() {
     })
     const items = res.data.preview || []
     if (items.length === 0) {
-      snackbar.showError(res.data.message || 'No se detectaron ingredientes.')
+      snackbar.showError(res.data.message || tr('No se detectaron ingredientes.'))
       return
     }
     // Default: all selected.
@@ -133,7 +136,7 @@ async function confirmAiImport() {
     .filter(p => p._selected)
     .map(({ _selected, ...rest }) => rest)
   if (items.length === 0) {
-    snackbar.showError('Selecciona al menos un ingrediente.')
+    snackbar.showError(tr('Selecciona al menos un ingrediente.'))
     return
   }
   aiImportLoading.value = true
@@ -144,7 +147,7 @@ async function confirmAiImport() {
     showAiImportDialog.value = false
     await fetchFoods(1)
   } catch (e) {
-    snackbar.showError(e.response?.data?.message || 'Error al importar.')
+    snackbar.showError(e.response?.data?.message || tr('Error al importar.'))
   } finally {
     aiImportLoading.value = false
   }
@@ -154,12 +157,12 @@ async function confirmAiImport() {
 const showMealTypeDialog = ref(false)
 const selectedMealType = ref('comida')
 const mealTypeOptions = [
-  { title: 'Desayuno', value: 'desayuno' },
-  { title: 'Colacion AM', value: 'colacion1' },
-  { title: 'Comida', value: 'comida' },
-  { title: 'Colacion PM', value: 'colacion2' },
-  { title: 'Cena', value: 'cena' },
-  { title: 'Post-entreno', value: 'post-entreno' },
+  { title: tr('Desayuno'), value: 'desayuno' },
+  { title: tr('Colacion AM'), value: 'colacion1' },
+  { title: tr('Comida'), value: 'comida' },
+  { title: tr('Colacion PM'), value: 'colacion2' },
+  { title: tr('Cena'), value: 'cena' },
+  { title: tr('Post-entreno'), value: 'post-entreno' },
 ]
 
 const showRecipeDialog = ref(false)
@@ -218,7 +221,7 @@ async function fetchFoods(page = 1) {
     paginator.last_page = res.data.last_page
     paginator.total = res.data.total
   } catch {
-    snackbar.showError('No se pudieron cargar ingredientes.')
+    snackbar.showError(tr('No se pudieron cargar ingredientes.'))
   } finally {
     loading.value = false
   }
@@ -245,25 +248,25 @@ async function saveFood() {
     const payload = { name: foodForm.name, brand: foodForm.brand || null, family: foodForm.family || null, synonyms: synonymsArray.value, serving_size: foodForm.serving_size ?? 100, serving_unit: foodForm.serving_unit || 'g', kcal: Number(foodForm.kcal ?? 0), protein_g: Number(foodForm.protein_g ?? 0), carbs_g: Number(foodForm.carbs_g ?? 0), fat_g: Number(foodForm.fat_g ?? 0), fiber_g: Number(foodForm.fiber_g ?? 0), sodium_mg: Number(foodForm.sodium_mg ?? 0), is_active: true }
     if (foodForm.id) {
       await window.axios.put('/nutrition/foods/' + foodForm.id, payload)
-      snackbar.showSuccess('Ingrediente actualizado.')
+      snackbar.showSuccess(tr('Ingrediente actualizado.'))
     } else {
       await window.axios.post('/nutrition/foods', payload)
-      snackbar.showSuccess('Ingrediente creado.')
+      snackbar.showSuccess(tr('Ingrediente creado.'))
     }
     showFoodDialog.value = false
     await fetchFoods(paginator.page)
-  } catch { snackbar.showError('No se pudo guardar el ingrediente.') }
+  } catch { snackbar.showError(tr('No se pudo guardar el ingrediente.')) }
   finally { savingFood.value = false }
 }
 
 async function deactivateFood(row) {
-  const ok = await confirm.open('Desactivar ingrediente', `Desactivar "${row.name}"?`)
+  const ok = await confirm.open(tr('Desactivar ingrediente'), tr`Desactivar "${row.name}"?`)
   if (!ok) return
   try {
     await window.axios.delete('/nutrition/foods/' + row.id)
-    snackbar.showSuccess('Ingrediente desactivado.')
+    snackbar.showSuccess(tr('Ingrediente desactivado.'))
     await fetchFoods(paginator.page)
-  } catch { snackbar.showError('No se pudo desactivar.') }
+  } catch { snackbar.showError(tr('No se pudo desactivar.')) }
 }
 
 /* Portions */
@@ -283,25 +286,25 @@ async function savePortion() {
     const payload = { label: portionForm.label, qty: Number(portionForm.qty ?? 1), unit: portionForm.unit || null, grams_equivalent: Number(portionForm.grams_equivalent ?? 0), is_default: !!portionForm.is_default, sort_order: Number(portionForm.sort_order ?? 0) }
     if (portionForm.id) {
       await window.axios.put('/nutrition/foods/' + portionFood.value.id + '/portions/' + portionForm.id, payload)
-      snackbar.showSuccess('Porcion actualizada.')
+      snackbar.showSuccess(tr('Porcion actualizada.'))
     } else {
       await window.axios.post('/nutrition/foods/' + portionFood.value.id + '/portions', payload)
-      snackbar.showSuccess('Porcion creada.')
+      snackbar.showSuccess(tr('Porcion creada.'))
     }
     showPortionDialog.value = false
     await fetchFoods(paginator.page)
-  } catch { snackbar.showError('No se pudo guardar la porcion.') }
+  } catch { snackbar.showError(tr('No se pudo guardar la porcion.')) }
   finally { savingPortion.value = false }
 }
 
 async function deletePortion(food, portion) {
-  const ok = await confirm.open('Eliminar porcion', `Eliminar "${portion.label}"?`)
+  const ok = await confirm.open(tr('Eliminar porcion'), tr`Eliminar "${portion.label}"?`)
   if (!ok) return
   try {
     await window.axios.delete('/nutrition/foods/' + food.id + '/portions/' + portion.id)
-    snackbar.showSuccess('Porcion eliminada.')
+    snackbar.showSuccess(tr('Porcion eliminada.'))
     await fetchFoods(paginator.page)
-  } catch { snackbar.showError('No se pudo eliminar la porcion.') }
+  } catch { snackbar.showError(tr('No se pudo eliminar la porcion.')) }
 }
 
 /* Recipe from selection */
@@ -352,9 +355,9 @@ async function saveRecipe() {
   try {
     const payload = { name: recipeForm.name, meal_type: recipeForm.meal_type || null, tags: tagsArray.value.length ? tagsArray.value : null, instructions: recipeForm.instructions || null, portions: Number(recipeForm.portions ?? 1), items: recipeForm.items.map((it) => ({ food_id: it.food ? it.food.id : null, portion_id: it.portion_id || null, quantity: Number(it.quantity ?? 1), unit: it.unit || null, grams: it.grams != null && it.grams !== '' ? Number(it.grams) : null, notes: it.notes || null })) }
     await window.axios.post('/nutrition/recipes', payload)
-    snackbar.showSuccess('Receta creada.')
+    snackbar.showSuccess(tr('Receta creada.'))
     showRecipeDialog.value = false; selectedFoods.value = []
-  } catch { snackbar.showError('No se pudo guardar la receta.') }
+  } catch { snackbar.showError(tr('No se pudo guardar la receta.')) }
   finally { savingRecipe.value = false }
 }
 
@@ -368,9 +371,9 @@ async function confirmAiGeneration() {
   try {
     const foodIds = selectedFoods.value.map((f) => f.id)
     await window.axios.post('/nutrition/recipes/ai-generate', { food_ids: foodIds, meal_type: selectedMealType.value })
-    snackbar.showSuccess('Receta generada con IA a partir de tu seleccion.')
+    snackbar.showSuccess(tr('Receta generada con IA a partir de tu seleccion.'))
     selectedFoods.value = []
-  } catch (e) { snackbar.showError(e.response?.data?.message || 'No se pudo generar la receta con IA.') }
+  } catch (e) { snackbar.showError(e.response?.data?.message || tr('No se pudo generar la receta con IA.')) }
   finally { aiLoading.value = false }
 }
 
@@ -390,7 +393,7 @@ onMounted(() => fetchFoods(1))
 
 <template>
   <Head title="Ingredientes" />
-  <LayoutV2>
+  <LayoutV2 v-contexto:nutricion>
     <template #title>Dietas - Ingredientes</template>
 
     <!-- Header -->

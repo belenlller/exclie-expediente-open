@@ -8,6 +8,9 @@
 import { computed, ref, watch } from 'vue';
 import { useDisplay } from 'vuetify';
 import axios from 'axios';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const MAX = 10;
 const VISIBLE = 10;
@@ -38,20 +41,20 @@ const error = ref('');
 const result = ref(null);
 
 const codeOptions = [
-    { value: 'auto', title: 'Según el formato' },
-    { value: 'cie10', title: 'CIE-10' },
-    { value: 'cie11', title: 'CIE-11' },
-    { value: 'both', title: 'Ambos' },
+    { value: 'auto', title: tr('Según el formato') },
+    { value: 'cie10', title: tr('CIE-10') },
+    { value: 'cie11', title: tr('CIE-11') },
+    { value: 'both', title: tr('Ambos') },
 ];
 
-const systemLabel = { icd10: 'CIE-10', icd11: 'CIE-11', custom: 'Sin código' };
+const systemLabel = { icd10: tr('CIE-10'), icd11: tr('CIE-11'), custom: tr('Sin código') };
 
 const checks = [
-    { key: 'diagnostico', label: 'Dx', title: 'Diagnóstico (codificado o en Análisis)' },
-    { key: 'codigo', label: 'CIE', title: 'Código CIE-10 o CIE-11' },
-    { key: 'exploracion', label: 'EF', title: 'Exploración física' },
-    { key: 'signos', label: 'SV', title: 'Signos vitales' },
-    { key: 'plan', label: 'Plan', title: 'Plan o tratamiento' },
+    { key: 'diagnostico', label: 'Dx', title: tr('Diagnóstico (codificado o en Análisis)') },
+    { key: 'codigo', label: 'CIE', title: tr('Código CIE-10 o CIE-11') },
+    { key: 'exploracion', label: 'EF', title: tr('Exploración física') },
+    { key: 'signos', label: 'SV', title: tr('Signos vitales') },
+    { key: 'plan', label: 'Plan', title: tr('Plan o tratamiento') },
 ];
 
 const visibleConsultations = computed(() =>
@@ -63,7 +66,7 @@ const principal = computed(() => byId.value[principalId.value] || null);
 const activeInsurance = computed(() => props.insurances.find((i) => i.is_active) || null);
 
 function fmtDate(iso) {
-    if (!iso) return 'Sin fecha';
+    if (!iso) return tr('Sin fecha');
     return new Date(iso).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
@@ -121,7 +124,7 @@ function suggest() {
         (d) => (d.code && codes.has(`${d.system}:${norm(d.code)}`)) || texts.has(norm(d.description)),
     ));
     if (!related.length) {
-        error.value = 'No encontré otras consultas con el mismo diagnóstico. Selecciónalas a mano.';
+        error.value = tr('No encontré otras consultas con el mismo diagnóstico. Selecciónalas a mano.');
         return;
     }
     error.value = '';
@@ -136,20 +139,20 @@ const warnings = computed(() => {
     const c = principal.value?.completeness;
     if (!principal.value) return list;
     if (!c?.diagnostico) {
-        list.push({ type: 'error', text: 'La consulta principal no tiene diagnóstico (ni codificado ni en Análisis). Captúralo o elige otra como principal.' });
+        list.push({ type: 'error', text: tr('La consulta principal no tiene diagnóstico (ni codificado ni en Análisis). Captúralo o elige otra como principal.') });
         return list;
     }
-    if (c.dx_texto) list.push({ type: 'warning', text: 'El diagnóstico de la consulta principal está solo en texto. La IA propondrá los códigos CIE-10/CIE-11 (verificados contra el catálogo oficial): revísalos en el resultado.' });
-    else if (!c.codigo) list.push({ type: 'warning', text: 'El diagnóstico de la consulta principal no tiene código CIE-10 ni CIE-11. La IA propondrá uno; verifícalo.' });
-    if (!c.exploracion) list.push({ type: 'warning', text: 'La consulta principal no tiene exploración física.' });
-    if (!c.signos) list.push({ type: 'warning', text: 'La consulta principal no tiene signos vitales.' });
-    if (!c.plan) list.push({ type: 'warning', text: 'La consulta principal no tiene plan ni receta.' });
-    if (selected.value.length === 1) list.push({ type: 'info', text: 'Solo elegiste la consulta principal: el informe tendrá poca historia del padecimiento.' });
+    if (c.dx_texto) list.push({ type: 'warning', text: tr('El diagnóstico de la consulta principal está solo en texto. La IA propondrá los códigos CIE-10/CIE-11 (verificados contra el catálogo oficial): revísalos en el resultado.') });
+    else if (!c.codigo) list.push({ type: 'warning', text: tr('El diagnóstico de la consulta principal no tiene código CIE-10 ni CIE-11. La IA propondrá uno; verifícalo.') });
+    if (!c.exploracion) list.push({ type: 'warning', text: tr('La consulta principal no tiene exploración física.') });
+    if (!c.signos) list.push({ type: 'warning', text: tr('La consulta principal no tiene signos vitales.') });
+    if (!c.plan) list.push({ type: 'warning', text: tr('La consulta principal no tiene plan ni receta.') });
+    if (selected.value.length === 1) list.push({ type: 'info', text: tr('Solo elegiste la consulta principal: el informe tendrá poca historia del padecimiento.') });
 
     const start = activeInsurance.value?.effective_date;
     const onset = onsetDate.value || null;
     if (start && onset && new Date(onset) < new Date(start)) {
-        list.push({ type: 'warning', text: 'La fecha de inicio es anterior a la vigencia de la póliza: la aseguradora puede considerarlo preexistente.' });
+        list.push({ type: 'warning', text: tr('La fecha de inicio es anterior a la vigencia de la póliza: la aseguradora puede considerarlo preexistente.') });
     }
     return list;
 });
@@ -181,8 +184,8 @@ async function generate() {
     } catch (e) {
         step.value = 'select';
         error.value = e.code === 'ECONNABORTED'
-            ? 'El informe tardó más de 5 minutos. Intenta de nuevo.'
-            : (e.response?.data?.error || e.response?.data?.message || 'No se pudo generar el informe.');
+            ? tr('El informe tardó más de 5 minutos. Intenta de nuevo.')
+            : (e.response?.data?.error || e.response?.data?.message || tr('No se pudo generar el informe.'));
     }
 }
 
@@ -279,7 +282,7 @@ function download() {
                                     label
                                     :color="c.completeness?.[k.key] ? 'success' : 'default'"
                                     :variant="c.completeness?.[k.key] ? 'tonal' : 'outlined'"
-                                    :title="`${k.title}: ${c.completeness?.[k.key] ? 'sí' : 'falta'}`"
+                                    :title="`${k.title}: ${c.completeness?.[k.key] ? tr('sí') : tr('falta')}`"
                                 >
                                     {{ k.label }}
                                 </v-chip>

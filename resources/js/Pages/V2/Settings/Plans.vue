@@ -5,6 +5,9 @@ import EmptyState from '@/Components/V2/EmptyState.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
 import { Head, router, usePage } from '@inertiajs/vue3'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineProps({
   organizationId: { type: Number, required: true },
@@ -26,9 +29,9 @@ const showKanban = ref(false)
 const kanbanPlan = ref(null)
 const kanbanLoading = ref(false)
 
-const mealTypeLabels = { desayuno: 'Desayuno', colacion1: 'Colacion AM', comida: 'Comida', colacion2: 'Colacion PM', cena: 'Cena', 'post-entreno': 'Post-entreno' }
+const mealTypeLabels = { desayuno: tr('Desayuno'), colacion1: tr('Colacion AM'), comida: tr('Comida'), colacion2: tr('Colacion PM'), cena: tr('Cena'), 'post-entreno': tr('Post-entreno') }
 const mealTypeColors = { desayuno: 'amber', colacion1: 'lime', comida: 'info', colacion2: 'purple', cena: 'indigo', 'post-entreno': 'error' }
-const dayNames = ['Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sabado', 'Domingo']
+const dayNames = [tr('Lunes'), tr('Martes'), tr('Miercoles'), tr('Jueves'), tr('Viernes'), tr('Sabado'), tr('Domingo')]
 
 function fmtDate(value) {
   if (!value) return ''
@@ -56,7 +59,7 @@ async function fetchPlans(page = 1) {
     paginator.last_page = res.data.last_page
     paginator.total = res.data.total
   } catch {
-    snackbar.showError('No se pudieron cargar los planes.')
+    snackbar.showError(tr('No se pudieron cargar los planes.'))
   } finally {
     loading.value = false
   }
@@ -70,7 +73,7 @@ async function openKanban(plan) {
     const res = await window.axios.get('/nutrition/plans/' + plan.id)
     kanbanPlan.value = res.data
   } catch {
-    snackbar.showError('No se pudo cargar el plan.')
+    snackbar.showError(tr('No se pudo cargar el plan.'))
     showKanban.value = false
   } finally {
     kanbanLoading.value = false
@@ -101,17 +104,17 @@ function viewPdf(plan) {
 
 async function deletePlan(plan) {
   if (!isMine(plan)) {
-    snackbar.showError('Solo puedes borrar planes que tú creaste.')
+    snackbar.showError(tr('Solo puedes borrar planes que tú creaste.'))
     return
   }
-  const ok = await confirm.open('Borrar plan', `¿Borrar "${plan.title}"?`)
+  const ok = await confirm.open(tr('Borrar plan'), tr`¿Borrar "${plan.title}"?`)
   if (!ok) return
   try {
     await window.axios.delete('/nutrition/plans/' + plan.id)
-    snackbar.showSuccess('Plan borrado.')
+    snackbar.showSuccess(tr('Plan borrado.'))
     await fetchPlans(paginator.page)
   } catch {
-    snackbar.showError('No se pudo borrar.')
+    snackbar.showError(tr('No se pudo borrar.'))
   }
 }
 

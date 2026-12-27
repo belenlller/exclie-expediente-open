@@ -1,5 +1,8 @@
 <script setup>
 import { computed } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { trEn } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -24,11 +27,11 @@ function get(section, key, fallback = null) {
 }
 
 const placentaOptions = [
-    { title: 'Anterior', value: 'anterior' },
-    { title: 'Posterior', value: 'posterior' },
-    { title: 'F\u00fandica', value: 'fundica' },
-    { title: 'Previa', value: 'previa' },
-    { title: 'Lateral', value: 'lateral' },
+    { title: trEn('placenta')('Anterior'), value: 'anterior' },
+    { title: trEn('placenta')('Posterior'), value: 'posterior' },
+    { title: trEn('placenta')('F\u00fandica'), value: 'fundica' },
+    { title: trEn('placenta')('Previa'), value: 'previa' },
+    { title: trEn('placenta')('Lateral'), value: 'lateral' },
 ];
 </script>
 

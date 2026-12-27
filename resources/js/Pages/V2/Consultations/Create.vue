@@ -13,6 +13,9 @@ import ConsultationSaveErrors from '@/Components/V2/ConsultationSaveErrors.vue';
 import { useConsultationSaveErrors } from '@/composables/useConsultationSaveErrors';
 import { useUnsavedChangesGuard } from '@/composables/useUnsavedChangesGuard';
 import ProbarConsultaNueva from '@/Components/V2/ConsultaDocumento/ProbarConsultaNueva.vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 // Editar datos de la paciente sin salir de la consulta (una médica usuaria, 2026-10-20).
 const patientEditOpen = ref(false);
@@ -200,7 +203,7 @@ function doSubmit() {
 
 async function startDictation() {
     if (!form.patient_id) {
-        errorSnackbarMsg.value = 'Selecciona un paciente para iniciar el Dictado Inteligente.';
+        errorSnackbarMsg.value = tr('Selecciona un paciente para iniciar el Dictado Inteligente.');
         errorSnackbar.value = true;
         return;
     }
@@ -216,7 +219,7 @@ async function startDictation() {
         window.open(url, '_blank', 'noopener,noreferrer');
     } catch (error) {
         console.error('Error iniciando dictado:', error);
-        errorSnackbarMsg.value = error.response?.data?.message || 'No se pudo iniciar el Dictado Inteligente.';
+        errorSnackbarMsg.value = error.response?.data?.message || tr('No se pudo iniciar el Dictado Inteligente.');
         errorSnackbar.value = true;
     } finally {
         dictationLoading.value = false;

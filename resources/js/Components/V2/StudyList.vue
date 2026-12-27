@@ -1,6 +1,9 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import axios from 'axios';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     patient: { type: Object, required: true },
@@ -16,24 +19,24 @@ const pendingUploads = ref([]);
 const modalityConfig = {
     'CT': { color: 'blue', label: 'CT' },
     'MR': { color: 'purple', label: 'MRI' },
-    'XR': { color: 'orange', label: 'X-Ray' },
-    'CR': { color: 'orange', label: 'X-Ray' },
-    'DX': { color: 'orange', label: 'X-Ray' },
-    'US': { color: 'green', label: 'Ultrasound' },
-    'NM': { color: 'teal', label: 'Nuclear Med' },
+    'XR': { color: 'orange', label: tr('X-Ray') },
+    'CR': { color: 'orange', label: tr('X-Ray') },
+    'DX': { color: 'orange', label: tr('X-Ray') },
+    'US': { color: 'green', label: tr('Ultrasound') },
+    'NM': { color: 'teal', label: tr('Nuclear Med') },
     'PT': { color: 'red', label: 'PET' },
-    'MG': { color: 'pink', label: 'Mammography' },
-    'OT': { color: 'grey', label: 'Otro' },
+    'MG': { color: 'pink', label: tr('Mammography') },
+    'OT': { color: 'grey', label: tr('Otro') },
 };
 
 const uploadStatusConfig = {
-    initiated:        { color: 'grey',    label: 'Iniciado' },
-    uploading:        { color: 'info',    label: 'Subiendo' },
-    processing:       { color: 'info',    label: 'Procesando' },
-    completed:        { color: 'success', label: 'Completado' },
-    partial_no_pacs:  { color: 'warning', label: 'Visor local OK, sin PACS' },
-    partial_no_gcs:   { color: 'error',   label: 'Solo local — reintentar' },
-    failed:           { color: 'error',   label: 'Falló' },
+    initiated:        { color: 'grey',    label: tr('Iniciado') },
+    uploading:        { color: 'info',    label: tr('Subiendo') },
+    processing:       { color: 'info',    label: tr('Procesando') },
+    completed:        { color: 'success', label: tr('Completado') },
+    partial_no_pacs:  { color: 'warning', label: tr('Visor local OK, sin PACS') },
+    partial_no_gcs:   { color: 'error',   label: tr('Solo local — reintentar') },
+    failed:           { color: 'error',   label: tr('Falló') },
 };
 
 function getUploadStatusConfig(status) {
@@ -41,11 +44,11 @@ function getUploadStatusConfig(status) {
 }
 
 const headers = [
-    { title: 'Fecha', key: 'study_date', width: '120px' },
-    { title: 'Modalidad', key: 'modalities', width: '140px', sortable: false },
-    { title: 'Descripción', key: 'description' },
-    { title: 'Imágenes', key: 'number_of_instances', width: '100px' },
-    { title: 'Acciones', key: 'actions', width: '200px', sortable: false },
+    { title: tr('Fecha'), key: 'study_date', width: '120px' },
+    { title: tr('Modalidad'), key: 'modalities', width: '140px', sortable: false },
+    { title: tr('Descripción'), key: 'description' },
+    { title: tr('Imágenes'), key: 'number_of_instances', width: '100px' },
+    { title: tr('Acciones'), key: 'actions', width: '200px', sortable: false },
 ];
 
 async function loadStudies() {
@@ -58,10 +61,10 @@ async function loadStudies() {
             studies.value = response.data.studies;
             pendingUploads.value = Array.isArray(response.data.pending_uploads) ? response.data.pending_uploads : [];
         } else {
-            error.value = response.data.error || 'Error al cargar estudios';
+            error.value = response.data.error || tr('Error al cargar estudios');
         }
     } catch (err) {
-        error.value = err.response?.data?.error || 'Error de conexi\u00f3n';
+        error.value = err.response?.data?.error || tr('Error de conexi\u00f3n');
     } finally {
         loading.value = false;
     }
@@ -80,7 +83,7 @@ function getModalityConfig(mod) {
 }
 
 function formatDate(dateString) {
-    if (!dateString) return 'Sin fecha';
+    if (!dateString) return tr('Sin fecha');
     const date = new Date(dateString);
     return date.toLocaleDateString('es-MX', { year: 'numeric', month: 'short', day: 'numeric' });
 }

@@ -1,5 +1,8 @@
 <script setup>
 import { useBlockModel } from './useBlockModel.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -8,26 +11,26 @@ const emit = defineEmits(['update:modelValue']);
 const { get, set, getDeep, setDeep, toNumber } = useBlockModel(props, emit);
 
 const tipoCirugiaOptions = [
-    { title: 'Manga', value: 'manga' },
-    { title: 'Bypass', value: 'bypass' },
-    { title: 'Banda', value: 'banda' },
-    { title: 'Otros', value: 'otros' },
+    { title: tr('Manga'), value: 'manga' },
+    { title: tr('Bypass'), value: 'bypass' },
+    { title: tr('Banda'), value: 'banda' },
+    { title: tr('Otros'), value: 'otros' },
 ];
 
 const sintomas = [
-    { key: 'dumping', label: 'Dumping' },
-    { key: 'reflujo', label: 'Reflujo' },
-    { key: 'vomito', label: 'Vómito' },
-    { key: 'intolerancias', label: 'Intolerancias' },
-    { key: 'estrenimiento', label: 'Estreñimiento' },
-    { key: 'diarrea', label: 'Diarrea' },
+    { key: 'dumping', label: tr('Dumping') },
+    { key: 'reflujo', label: tr('Reflujo') },
+    { key: 'vomito', label: tr('Vómito') },
+    { key: 'intolerancias', label: tr('Intolerancias') },
+    { key: 'estrenimiento', label: tr('Estreñimiento') },
+    { key: 'diarrea', label: tr('Diarrea') },
 ];
 
 const suplItems = [
-    { key: 'multivitaminico', label: 'Multivitamínico' },
-    { key: 'calcio_vitd', label: 'Calcio/Vit D' },
-    { key: 'b12', label: 'B12' },
-    { key: 'hierro', label: 'Hierro' },
+    { key: 'multivitaminico', label: tr('Multivitamínico') },
+    { key: 'calcio_vitd', label: tr('Calcio/Vit D') },
+    { key: 'b12', label: tr('B12') },
+    { key: 'hierro', label: tr('Hierro') },
 ];
 </script>
 

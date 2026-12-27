@@ -2,6 +2,7 @@
 // «años anteriores» plegados. Sin Vue, para probarlo con node --test (tests/js/expedienteLinea.test.mjs).
 
 import { leerFecha, nombreMes, mesesEntre, claveEvento } from './fechas.js'
+import { tr } from '../../../i18n/interfaz/index.js'
 
 /** Meses sin actividad a partir de los cuales se rotula el hueco. */
 export const MESES_PAUSA = 3
@@ -39,7 +40,7 @@ export function armarRenglones(eventos, { filtro = 'all', anteriores = false, an
         if (conPausas && fechaPrevia) {
             const meses = mesesEntre(fecha, fechaPrevia)
             if (meses >= MESES_PAUSA) {
-                out.push({ tipo: 'pausa', key: `pausa_${claveEvento(e)}`, meses, texto: `${meses} meses sin visitas` })
+                out.push({ tipo: 'pausa', key: `pausa_${claveEvento(e)}`, meses, texto: tr`${meses} meses sin visitas` })
             }
         }
         const mes = `${fecha.getFullYear()}-${fecha.getMonth()}`
@@ -55,7 +56,7 @@ export function armarRenglones(eventos, { filtro = 'all', anteriores = false, an
     }
 
     if (plegados > 0) {
-        out.push({ tipo: 'antes', key: 'antes', plegados, texto: `${corte - 1} y antes · ${plegados} ${plegados === 1 ? 'evento' : 'eventos'}` })
+        out.push({ tipo: 'antes', key: 'antes', plegados, texto: tr`${corte - 1} y antes · ${plegados} ${plegados === 1 ? tr('evento') : tr('eventos')}` })
     }
     return out
 }

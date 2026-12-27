@@ -1,5 +1,8 @@
 <script setup>
 import { computed, watchEffect } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -35,12 +38,12 @@ const bmi = computed(() => antrop.value?.imc ?? null);
 const bmiInfo = computed(() => {
     const v = Number(bmi.value);
     if (!Number.isFinite(v)) return { label: '\u2014', color: 'grey' };
-    if (v < 18.5) return { label: 'Bajo peso', color: 'info' };
-    if (v < 25) return { label: 'Normal', color: 'success' };
-    if (v < 30) return { label: 'Sobrepeso', color: 'warning' };
-    if (v < 35) return { label: 'Obesidad I', color: 'orange' };
-    if (v < 40) return { label: 'Obesidad II', color: 'error' };
-    return { label: 'Obesidad III', color: 'error' };
+    if (v < 18.5) return { label: tr('Bajo peso'), color: 'info' };
+    if (v < 25) return { label: tr('Normal'), color: 'success' };
+    if (v < 30) return { label: tr('Sobrepeso'), color: 'warning' };
+    if (v < 35) return { label: tr('Obesidad I'), color: 'orange' };
+    if (v < 40) return { label: tr('Obesidad II'), color: 'error' };
+    return { label: tr('Obesidad III'), color: 'error' };
 });
 
 // ====== 1. Fenotipo dominante ======
@@ -76,10 +79,10 @@ const consentPct = computed(() => Math.min(100, (consentCount.value / 5) * 100))
 const elegibilidadInfo = computed(() => {
     const v = Number(bmi.value);
     if (!Number.isFinite(v)) return { color: 'grey', label: '\u2014' };
-    if (v >= 40) return { color: 'success', label: 'Elegible' };
-    if (v >= 35) return { color: 'info', label: 'Comorbilidad requerida' };
-    if (v >= 30) return { color: 'warning', label: 'Selectivo' };
-    return { color: 'grey', label: 'No elegible' };
+    if (v >= 40) return { color: 'success', label: tr('Elegible') };
+    if (v >= 35) return { color: 'info', label: tr('Comorbilidad requerida') };
+    if (v >= 30) return { color: 'warning', label: tr('Selectivo') };
+    return { color: 'grey', label: tr('No elegible') };
 });
 
 // ====== 6. Contraindicaciones farmacológicas ======
@@ -93,9 +96,9 @@ function countContraindicaciones(claseObj) {
 }
 const contraindicacionesRows = computed(() => [
     { clase: 'GLP-1', count: countContraindicaciones(farmacoData.value?.glp1) },
-    { clase: 'Naltrexona/Bupropión', count: countContraindicaciones(farmacoData.value?.naltrexona_bupropion) },
-    { clase: 'Orlistat', count: countContraindicaciones(farmacoData.value?.orlistat) },
-    { clase: 'Simpaticomiméticos', count: countContraindicaciones(farmacoData.value?.simpaticomimeticos) },
+    { clase: tr('Naltrexona/Bupropión'), count: countContraindicaciones(farmacoData.value?.naltrexona_bupropion) },
+    { clase: tr('Orlistat'), count: countContraindicaciones(farmacoData.value?.orlistat) },
+    { clase: tr('Simpaticomiméticos'), count: countContraindicaciones(farmacoData.value?.simpaticomimeticos) },
 ]);
 
 // ====== 7. Checklist prequirúrgico ======
@@ -220,7 +223,7 @@ const showChecklist = computed(() => {
                     <tr>
                         <th class="text-left">Clase</th>
                         <th class="text-center">Conteo</th>
-                        <th class="text-center">Estado</th>
+                        <th class="text-center" v-contexto:estatus>Estado</th>
                     </tr>
                 </thead>
                 <tbody>

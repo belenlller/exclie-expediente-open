@@ -5,6 +5,9 @@ import LayoutV2 from '@/Layouts/LayoutV2.vue';
 import { useSnackbar } from '@/composables/useSnackbar';
 import axios from 'axios';
 import { matchesSearch } from '@/Utils/searchText';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     template: { type: Object, required: true },
@@ -65,84 +68,84 @@ const pdfUrl = computed(() => {
 });
 
 const headers = [
-    { title: 'Campo PDF', key: 'pdf_field_name', sortable: true, width: '240px', minWidth: '240px' },
-    { title: 'Pág.', key: 'page', sortable: true, align: 'center', width: '70px' },
-    { title: 'Concepto Clínico', key: 'clinical_field', sortable: false, width: '320px', minWidth: '280px' },
-    { title: 'Formato', key: 'format_rule', sortable: false, width: '160px', minWidth: '140px' },
-    { title: 'Transform', key: 'transform', sortable: false, width: '200px', minWidth: '180px' },
-    { title: 'Verif.', key: 'is_verified', sortable: true, align: 'center', width: '80px' },
+    { title: tr('Campo PDF'), key: 'pdf_field_name', sortable: true, width: '240px', minWidth: '240px' },
+    { title: tr('Pág.'), key: 'page', sortable: true, align: 'center', width: '70px' },
+    { title: tr('Concepto Clínico'), key: 'clinical_field', sortable: false, width: '320px', minWidth: '280px' },
+    { title: tr('Formato'), key: 'format_rule', sortable: false, width: '160px', minWidth: '140px' },
+    { title: tr('Transform'), key: 'transform', sortable: false, width: '200px', minWidth: '180px' },
+    { title: tr('Verif.'), key: 'is_verified', sortable: true, align: 'center', width: '80px' },
     { title: '', key: 'actions', sortable: false, align: 'center', width: '70px' },
 ];
 
 // Mapeo de categorías y etiquetas en español
 const categoryConfig = [
-    { prefix: 'patient.', label: 'Paciente' },
-    { prefix: 'doctor.', label: 'Médico' },
-    { prefix: 'consultation.', label: 'Consulta' },
-    { prefix: 'vitals.', label: 'Signos vitales' },
-    { prefix: 'insurance.', label: 'Seguro' },
-    { prefix: 'history.', label: 'Antecedentes' },
-    { prefix: 'hospital.', label: 'Hospital' },
-    { prefix: 'other.', label: 'Otros' },
+    { prefix: 'patient.', label: tr('Paciente') },
+    { prefix: 'doctor.', label: tr('Médico') },
+    { prefix: 'consultation.', label: tr('Consulta') },
+    { prefix: 'vitals.', label: tr('Signos vitales') },
+    { prefix: 'insurance.', label: tr('Seguro') },
+    { prefix: 'history.', label: tr('Antecedentes') },
+    { prefix: 'hospital.', label: tr('Hospital') },
+    { prefix: 'other.', label: tr('Otros') },
 ];
 
 const fieldLabelsEs = {
-    'patient.full_name': 'Nombre completo',
-    'patient.first_name': 'Nombre(s)',
-    'patient.last_name': 'Apellidos',
-    'patient.paternal_last_name': 'Apellido paterno',
-    'patient.maternal_last_name': 'Apellido materno',
-    'patient.birth_date': 'Fecha de nacimiento',
-    'patient.age': 'Edad',
-    'patient.sex': 'Sexo',
-    'patient.curp': 'CURP',
-    'patient.phone': 'Teléfono',
-    'patient.email': 'Correo',
-    'patient.address': 'Dirección',
-    'patient.blood_type': 'Tipo de sangre',
-    'doctor.full_name': 'Nombre completo',
-    'doctor.specialty': 'Especialidad',
-    'doctor.license': 'Cédula profesional',
-    'doctor.phone': 'Teléfono',
-    'doctor.email': 'Correo',
-    'doctor.address': 'Dirección',
-    'doctor.rfc': 'RFC',
-    'consultation.date': 'Fecha de consulta',
-    'consultation.chief_complaint': 'Motivo de consulta',
-    'consultation.symptoms': 'Síntomas',
-    'consultation.physical_exam': 'Exploración física',
-    'consultation.diagnosis_code': 'Código diagnóstico (CIE)',
-    'consultation.diagnosis_description': 'Diagnóstico (descripción)',
-    'consultation.treatment': 'Tratamiento',
-    'consultation.prognosis': 'Pronóstico',
-    'consultation.notes': 'Notas',
-    'vitals.weight': 'Peso',
-    'vitals.height': 'Estatura',
-    'vitals.bmi': 'IMC',
-    'vitals.blood_pressure': 'Presión arterial',
-    'vitals.heart_rate': 'Frecuencia cardiaca',
-    'vitals.respiratory_rate': 'Frecuencia respiratoria',
-    'vitals.temperature': 'Temperatura',
-    'vitals.spo2': 'SpO₂',
-    'vitals.glucose': 'Glucosa',
-    'insurance.policy_number': 'Número de póliza',
-    'insurance.certificate': 'Certificado',
-    'insurance.company': 'Compañía',
-    'history.pathological': 'Patológicos',
-    'history.non_pathological': 'No patológicos',
-    'history.hereditary': 'Heredofamiliares',
-    'history.allergies': 'Alergias',
-    'history.medications': 'Medicamentos actuales',
-    'history.surgical': 'Quirúrgicos',
-    'history.obstetric': 'Gineco-obstétricos',
-    'hospital.name': 'Nombre del hospital',
-    'hospital.admission_date': 'Fecha de ingreso',
-    'hospital.discharge_date': 'Fecha de egreso',
-    'hospital.stay_type': 'Tipo de estancia',
-    'other.date_today': 'Fecha de hoy',
-    'other.signature_doctor': 'Firma del médico',
-    'other.signature_patient': 'Firma del paciente',
-    'other.observations': 'Observaciones',
+    'patient.full_name': tr('Nombre completo'),
+    'patient.first_name': tr('Nombre(s)'),
+    'patient.last_name': tr('Apellidos'),
+    'patient.paternal_last_name': tr('Apellido paterno'),
+    'patient.maternal_last_name': tr('Apellido materno'),
+    'patient.birth_date': tr('Fecha de nacimiento'),
+    'patient.age': tr('Edad'),
+    'patient.sex': tr('Sexo'),
+    'patient.curp': tr('CURP'),
+    'patient.phone': tr('Teléfono'),
+    'patient.email': tr('Correo'),
+    'patient.address': tr('Dirección'),
+    'patient.blood_type': tr('Tipo de sangre'),
+    'doctor.full_name': tr('Nombre completo'),
+    'doctor.specialty': tr('Especialidad'),
+    'doctor.license': tr('Cédula profesional'),
+    'doctor.phone': tr('Teléfono'),
+    'doctor.email': tr('Correo'),
+    'doctor.address': tr('Dirección'),
+    'doctor.rfc': tr('RFC'),
+    'consultation.date': tr('Fecha de consulta'),
+    'consultation.chief_complaint': tr('Motivo de consulta'),
+    'consultation.symptoms': tr('Síntomas'),
+    'consultation.physical_exam': tr('Exploración física'),
+    'consultation.diagnosis_code': tr('Código diagnóstico (CIE)'),
+    'consultation.diagnosis_description': tr('Diagnóstico (descripción)'),
+    'consultation.treatment': tr('Tratamiento'),
+    'consultation.prognosis': tr('Pronóstico'),
+    'consultation.notes': tr('Notas'),
+    'vitals.weight': tr('Peso'),
+    'vitals.height': tr('Estatura'),
+    'vitals.bmi': tr('IMC'),
+    'vitals.blood_pressure': tr('Presión arterial'),
+    'vitals.heart_rate': tr('Frecuencia cardiaca'),
+    'vitals.respiratory_rate': tr('Frecuencia respiratoria'),
+    'vitals.temperature': tr('Temperatura'),
+    'vitals.spo2': tr('SpO₂'),
+    'vitals.glucose': tr('Glucosa'),
+    'insurance.policy_number': tr('Número de póliza'),
+    'insurance.certificate': tr('Certificado'),
+    'insurance.company': tr('Compañía'),
+    'history.pathological': tr('Patológicos'),
+    'history.non_pathological': tr('No patológicos'),
+    'history.hereditary': tr('Heredofamiliares'),
+    'history.allergies': tr('Alergias'),
+    'history.medications': tr('Medicamentos actuales'),
+    'history.surgical': tr('Quirúrgicos'),
+    'history.obstetric': tr('Gineco-obstétricos'),
+    'hospital.name': tr('Nombre del hospital'),
+    'hospital.admission_date': tr('Fecha de ingreso'),
+    'hospital.discharge_date': tr('Fecha de egreso'),
+    'hospital.stay_type': tr('Tipo de estancia'),
+    'other.date_today': tr('Fecha de hoy'),
+    'other.signature_doctor': tr('Firma del médico'),
+    'other.signature_patient': tr('Firma del paciente'),
+    'other.observations': tr('Observaciones'),
 };
 
 function prettifySuffix(suffix) {
@@ -152,7 +155,7 @@ function prettifySuffix(suffix) {
 }
 
 function labelFor(field) {
-    if (field === '_skip') return 'No mapear (omitir)';
+    if (field === '_skip') return tr('No mapear (omitir)');
     if (fieldLabelsEs[field]) return fieldLabelsEs[field];
     const dot = field.indexOf('.');
     if (dot === -1) return field;
@@ -161,7 +164,7 @@ function labelFor(field) {
 
 function categoryLabel(field) {
     const cat = categoryConfig.find(c => field.startsWith(c.prefix));
-    return cat ? cat.label : 'Otros';
+    return cat ? cat.label : tr('Otros');
 }
 
 // Items agrupados para v-autocomplete
@@ -183,7 +186,7 @@ const clinicalFieldItems = computed(() => {
         f => !categoryConfig.some(c => f.startsWith(c.prefix)),
     );
     if (uncategorized.length > 0) {
-        items.push({ type: 'subheader', title: 'Acciones' });
+        items.push({ type: 'subheader', title: tr('Acciones') });
         for (const f of uncategorized) {
             items.push({ title: labelFor(f), value: f });
         }
@@ -241,9 +244,9 @@ async function saveRow(row) {
                 is_verified: row.is_verified,
             },
         );
-        snackbar.success('Campo guardado');
+        snackbar.success(tr('Campo guardado'));
     } catch (e) {
-        const msg = e?.response?.data?.message || 'Error al guardar el campo';
+        const msg = e?.response?.data?.message || tr('Error al guardar el campo');
         snackbar.error(msg);
     } finally {
         savingId.value = null;
@@ -254,10 +257,10 @@ async function autoMap() {
     autoMapping.value = true;
     try {
         await axios.post(route('v2.admin.insurance-templates.auto-map', props.template.id));
-        snackbar.success('Auto-mapeo completado. Recargando...');
+        snackbar.success(tr('Auto-mapeo completado. Recargando...'));
         router.reload({ only: ['fieldMaps'] });
     } catch (e) {
-        snackbar.error('Error en el auto-mapeo con IA');
+        snackbar.error(tr('Error en el auto-mapeo con IA'));
     } finally {
         autoMapping.value = false;
     }
@@ -391,7 +394,7 @@ async function autoMap() {
 
                         <v-select
                             v-model="pageFilter"
-                            :items="[{ title: 'Todas las páginas', value: null }, ...availablePages.map(p => ({ title: `Página ${p}`, value: p }))]"
+                            :items="[{ title: tr('Todas las páginas'), value: null }, ...availablePages.map(p => ({ title: tr`Página ${p}`, value: p }))]"
                             density="compact"
                             variant="outlined"
                             hide-details

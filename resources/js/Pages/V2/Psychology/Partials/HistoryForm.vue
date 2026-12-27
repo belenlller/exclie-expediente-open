@@ -1,6 +1,9 @@
 <script setup>
 import { useForm } from '@inertiajs/vue3'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   patient: { type: Object, required: true },
@@ -17,17 +20,17 @@ const form = useForm({
 })
 
 const fields = [
-  { key: 'family_history', label: 'Antecedentes Heredofamiliares', icon: 'mdi-family-tree' },
-  { key: 'medical_history', label: 'Antecedentes Personales Patologicos', icon: 'mdi-hospital-box-outline' },
-  { key: 'substance_use', label: 'Uso de Sustancias (Alcohol, Tabaco, Drogas)', icon: 'mdi-flask-outline' },
-  { key: 'social_history', label: 'Historia Social / Antecedentes No Patologicos', icon: 'mdi-account-group-outline' },
+  { key: 'family_history', label: tr('Antecedentes Heredofamiliares'), icon: 'mdi-family-tree' },
+  { key: 'medical_history', label: tr('Antecedentes Personales Patologicos'), icon: 'mdi-hospital-box-outline' },
+  { key: 'substance_use', label: tr('Uso de Sustancias (Alcohol, Tabaco, Drogas)'), icon: 'mdi-flask-outline' },
+  { key: 'social_history', label: tr('Historia Social / Antecedentes No Patologicos'), icon: 'mdi-account-group-outline' },
 ]
 
 function submit() {
   form.post(route('clinical.psychology.history.store', props.patient.id), {
     preserveScroll: true,
-    onSuccess: () => snackbar.showSuccess('Historia guardada'),
-    onError: () => snackbar.showError('No se pudo guardar'),
+    onSuccess: () => snackbar.showSuccess(tr('Historia guardada')),
+    onError: () => snackbar.showError(tr('No se pudo guardar')),
   })
 }
 </script>

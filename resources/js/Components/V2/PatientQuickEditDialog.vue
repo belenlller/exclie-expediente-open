@@ -2,6 +2,9 @@
 import { ref, watch } from 'vue';
 import { useForm } from '@inertiajs/vue3';
 import { useSnackbar } from '@/composables/useSnackbar';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 // Editar foto, nombre y contacto de la paciente sin salir de la consulta o del expediente
 // (comentario de una médica usuaria, 2026-10-20: "tengo que salirme del expediente para cambiar el teléfono").
@@ -68,11 +71,11 @@ function submit() {
         preserveScroll: true,
         preserveState: true,
         onSuccess: () => {
-            snackbar.show('Datos de la paciente actualizados', 'success');
+            snackbar.show(tr('Datos de la paciente actualizados'), 'success');
             emit('saved');
             close();
         },
-        onError: (errors) => snackbar.show(String(Object.values(errors)[0] || 'No se pudo guardar'), 'error'),
+        onError: (errors) => snackbar.show(String(Object.values(errors)[0] || tr('No se pudo guardar')), 'error'),
     });
 }
 </script>
@@ -103,7 +106,7 @@ function submit() {
                         <v-text-field v-model="form.first_name" label="Nombre(s)" variant="outlined" density="compact" :error-messages="form.errors.first_name" />
                     </v-col>
                     <v-col cols="12" sm="4">
-                        <v-select v-model="form.sex" :items="[{ title: 'Femenino', value: 'F' }, { title: 'Masculino', value: 'M' }]" label="Sexo" variant="outlined" density="compact" :error-messages="form.errors.sex" />
+                        <v-select v-model="form.sex" :items="[{ title: tr('Femenino'), value: 'F' }, { title: tr('Masculino'), value: 'M' }]" label="Sexo" variant="outlined" density="compact" :error-messages="form.errors.sex" />
                     </v-col>
                     <v-col cols="12" sm="6">
                         <v-text-field v-model="form.paternal_last_name" label="Apellido paterno" variant="outlined" density="compact" :error-messages="form.errors.paternal_last_name" />

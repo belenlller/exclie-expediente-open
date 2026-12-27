@@ -4,6 +4,9 @@ import { Head, useForm, router } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import CrudPage from '@/Components/V2/CrudPage.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   services: { type: Object, required: true },
@@ -15,10 +18,10 @@ const crudPage = ref(null)
 const selectedType = ref(props.filters?.type || null)
 
 const headers = [
-  { title: 'Código', key: 'code', width: 120 },
-  { title: 'Nombre', key: 'name' },
-  { title: 'Tipo', key: 'type', width: 130 },
-  { title: 'Precio', key: 'price', width: 140, align: 'end' },
+  { title: tr('Código'), key: 'code', width: 120 },
+  { title: tr('Nombre'), key: 'name' },
+  { title: tr('Tipo'), key: 'type', width: 130 },
+  { title: tr('Precio'), key: 'price', width: 140, align: 'end' },
 ]
 
 const form = useForm({
@@ -50,18 +53,18 @@ function handleSave(editingItem) {
   form[isEditing ? 'put' : 'post'](url, {
     onSuccess: () => {
       crudPage.value?.closeDialog()
-      snackbar.showSuccess(isEditing ? 'Servicio actualizado' : 'Servicio creado')
+      snackbar.showSuccess(isEditing ? tr('Servicio actualizado') : tr('Servicio creado'))
     },
     onError: () => {
-      snackbar.showError('No se pudo guardar el servicio')
+      snackbar.showError(tr('No se pudo guardar el servicio'))
     },
   })
 }
 
 function handleDelete({ item }) {
   router.delete(route('admin.services.destroy', item.id), {
-    onSuccess: () => snackbar.showSuccess('Servicio eliminado'),
-    onError: () => snackbar.showError('No se pudo eliminar'),
+    onSuccess: () => snackbar.showSuccess(tr('Servicio eliminado')),
+    onError: () => snackbar.showError(tr('No se pudo eliminar')),
   })
 }
 
@@ -92,7 +95,7 @@ function formatPrice(value) {
       :filters="filters"
       search-placeholder="Buscar por nombre o código..."
       create-label="Nuevo Servicio"
-      :form-title="(isEditing) => isEditing ? 'Editar Servicio' : 'Nuevo Servicio'"
+      :form-title="(isEditing) => isEditing ? tr('Editar Servicio') : tr('Nuevo Servicio')"
       :form-width="500"
       empty-icon="mdi-medical-bag"
       empty-text="No se encontraron servicios"
@@ -103,7 +106,7 @@ function formatPrice(value) {
       <template #filters>
         <v-select
           v-model="selectedType"
-          :items="[{ title: 'Servicio', value: 'service' }, { title: 'Producto', value: 'product' }]"
+          :items="[{ title: tr('Servicio'), value: 'service' }, { title: tr('Producto'), value: 'product' }]"
           label="Tipo"
           variant="outlined"
           density="compact"
@@ -147,7 +150,7 @@ function formatPrice(value) {
 
             <v-select
               v-model="form.type"
-              :items="[{ title: 'Servicio', value: 'service' }, { title: 'Producto', value: 'product' }]"
+              :items="[{ title: tr('Servicio'), value: 'service' }, { title: tr('Producto'), value: 'product' }]"
               label="Tipo"
               variant="outlined"
               :error-messages="form.errors.type"

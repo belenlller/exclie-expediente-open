@@ -7,6 +7,9 @@ import ClinicalBackground from '@/Components/V2/ClinicalBackground.vue'
 import EmptyState from '@/Components/V2/EmptyState.vue'
 import DateTextField from '@/Components/V2/DateTextField.vue'
 import { matchesSearch } from '@/Utils/searchText'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     patient: { type: Object, required: true },
@@ -23,12 +26,12 @@ const search = ref('')
 const typeFilter = ref(null)
 
 const typeOptions = [
-    { title: 'Todos', value: null },
-    { title: 'Patológico', value: 'PATOLOGICO' },
-    { title: 'No patológico', value: 'NO_PATOLOGICO' },
-    { title: 'Quirúrgico', value: 'QUIRURGICO' },
-    { title: 'Ginecológico', value: 'GINECOLOGICO' },
-    { title: 'Heredofamiliar', value: 'HEREDOFAMILIAR' },
+    { title: tr('Todos'), value: null },
+    { title: tr('Patológico'), value: 'PATOLOGICO' },
+    { title: tr('No patológico'), value: 'NO_PATOLOGICO' },
+    { title: tr('Quirúrgico'), value: 'QUIRURGICO' },
+    { title: tr('Ginecológico'), value: 'GINECOLOGICO' },
+    { title: tr('Heredofamiliar'), value: 'HEREDOFAMILIAR' },
 ]
 
 const filtered = computed(() => {
@@ -134,57 +137,57 @@ const form = useForm({
 })
 
 const mpfOptions = [
-    { title: 'Ninguno', value: '' },
-    { title: 'DIU', value: 'DIU' },
-    { title: 'Implante subdérmico', value: 'Implante subdérmico' },
-    { title: 'OTB', value: 'OTB' },
-    { title: 'Hormonal oral', value: 'Hormonal oral' },
-    { title: 'Hormonal inyectable', value: 'Hormonal inyectable' },
-    { title: 'Parche transdérmico', value: 'Parche transdérmico' },
-    { title: 'Anillo vaginal', value: 'Anillo vaginal' },
-    { title: 'Preservativo', value: 'Preservativo' },
-    { title: 'Vasectomía (pareja)', value: 'Vasectomía (pareja)' },
-    { title: 'Ritmo/Natural', value: 'Ritmo/Natural' },
-    { title: 'Otro', value: 'Otro' },
+    { title: tr('Ninguno'), value: '' },
+    { title: tr('DIU'), value: 'DIU' },
+    { title: tr('Implante subdérmico'), value: 'Implante subdérmico' },
+    { title: tr('OTB'), value: 'OTB' },
+    { title: tr('Hormonal oral'), value: 'Hormonal oral' },
+    { title: tr('Hormonal inyectable'), value: 'Hormonal inyectable' },
+    { title: tr('Parche transdérmico'), value: 'Parche transdérmico' },
+    { title: tr('Anillo vaginal'), value: 'Anillo vaginal' },
+    { title: tr('Preservativo'), value: 'Preservativo' },
+    { title: tr('Vasectomía (pareja)'), value: 'Vasectomía (pareja)' },
+    { title: tr('Ritmo/Natural'), value: 'Ritmo/Natural' },
+    { title: tr('Otro'), value: 'Otro' },
 ]
 
 const dismenorreaOptions = [
-    { title: 'Ninguna', value: 'Ninguna' },
-    { title: 'Leve', value: 'Leve' },
-    { title: 'Moderada', value: 'Moderada' },
-    { title: 'Severa', value: 'Severa' },
+    { title: tr('Ninguna'), value: 'Ninguna' },
+    { title: tr('Leve'), value: 'Leve' },
+    { title: tr('Moderada'), value: 'Moderada' },
+    { title: tr('Severa'), value: 'Severa' },
 ]
 
 const boolOptions = [
-    { title: 'Sí', value: true },
-    { title: 'No', value: false },
+    { title: tr('Sí'), value: true },
+    { title: tr('No'), value: false },
 ]
 
 // Acceso rápido propio de cada tipo: con el filtro en un tipo solo salen las suyas.
 const quickByType = {
     PATOLOGICO: [
-        { label: 'Diabetes', description: 'Diabetes Mellitus' },
-        { label: 'Hipertensión', description: 'Hipertensión arterial' },
-        { label: 'Alergias', description: 'Alergias' },
-        { label: 'Asma', description: 'Asma' },
-        { label: 'Hipotiroidismo', description: 'Hipotiroidismo' },
+        { label: tr('Diabetes'), description: 'Diabetes Mellitus' },
+        { label: tr('Hipertensión'), description: 'Hipertensión arterial' },
+        { label: tr('Alergias'), description: 'Alergias' },
+        { label: tr('Asma'), description: 'Asma' },
+        { label: tr('Hipotiroidismo'), description: 'Hipotiroidismo' },
     ],
     NO_PATOLOGICO: [
-        { label: 'Tabaquismo', description: 'Tabaquismo' },
-        { label: 'Alcoholismo', description: 'Alcoholismo' },
-        { label: 'Toxicomanías', description: 'Toxicomanías' },
+        { label: tr('Tabaquismo'), description: 'Tabaquismo' },
+        { label: tr('Alcoholismo'), description: 'Alcoholismo' },
+        { label: tr('Toxicomanías'), description: 'Toxicomanías' },
     ],
     QUIRURGICO: [
-        { label: 'Cesárea', description: 'Cesárea' },
-        { label: 'OTB', description: 'OTB' },
-        { label: 'Apendicectomía', description: 'Apendicectomía' },
-        { label: 'Colecistectomía', description: 'Colecistectomía' },
+        { label: tr('Cesárea'), description: 'Cesárea' },
+        { label: tr('OTB'), description: 'OTB' },
+        { label: tr('Apendicectomía'), description: 'Apendicectomía' },
+        { label: tr('Colecistectomía'), description: 'Colecistectomía' },
     ],
     HEREDOFAMILIAR: [
-        { label: 'Cáncer de mama', description: 'Cáncer de mama' },
-        { label: 'Cáncer de ovario', description: 'Cáncer de ovario' },
-        { label: 'Cáncer cervicouterino', description: 'Cáncer cervicouterino' },
-        { label: 'Diabetes', description: 'Diabetes Mellitus' },
+        { label: tr('Cáncer de mama'), description: 'Cáncer de mama' },
+        { label: tr('Cáncer de ovario'), description: 'Cáncer de ovario' },
+        { label: tr('Cáncer cervicouterino'), description: 'Cáncer cervicouterino' },
+        { label: tr('Diabetes'), description: 'Diabetes Mellitus' },
     ],
 }
 
@@ -204,11 +207,11 @@ watch(() => form.antecedent_type, () => {
 })
 
 const quickAntecedents = [
-    { label: 'Diabetes', type: 'PATOLOGICO', description: 'Diabetes Mellitus' },
-    { label: 'Hipertension', type: 'PATOLOGICO', description: 'Hipertension Arterial' },
-    { label: 'Alergias', type: 'PATOLOGICO', description: 'Alergias' },
-    { label: 'Tabaquismo', type: 'NO_PATOLOGICO', description: 'Tabaquismo' },
-    { label: 'Alcoholismo', type: 'NO_PATOLOGICO', description: 'Alcoholismo' },
+    { label: tr('Diabetes'), type: 'PATOLOGICO', description: 'Diabetes Mellitus' },
+    { label: tr('Hipertension'), type: 'PATOLOGICO', description: 'Hipertension Arterial' },
+    { label: tr('Alergias'), type: 'PATOLOGICO', description: 'Alergias' },
+    { label: tr('Tabaquismo'), type: 'NO_PATOLOGICO', description: 'Tabaquismo' },
+    { label: tr('Alcoholismo'), type: 'NO_PATOLOGICO', description: 'Alcoholismo' },
 ]
 
 const deniedDescriptions = computed(() => {
@@ -286,7 +289,7 @@ async function denyAllCommon() {
 
     const pending = pendingQuickDenials.value
     if (pending.length === 0) {
-        snackbar.show('Los antecedentes comunes ya fueron negados', 'info')
+        snackbar.show(tr('Los antecedentes comunes ya fueron negados'), 'info')
         return
     }
 
@@ -317,7 +320,7 @@ async function denyAllCommon() {
     }
 
     denyingAll.value = false
-    snackbar.show(`${total} antecedente(s) negado(s) correctamente`, 'success')
+    snackbar.show(tr`${total} antecedente(s) negado(s) correctamente`, 'success')
     emit('updated')
 }
 
@@ -371,7 +374,7 @@ function submit() {
         preserveState: true,
         onSuccess: () => {
             dialogOpen.value = false
-            snackbar.show('Antecedente actualizado correctamente', 'success')
+            snackbar.show(tr('Antecedente actualizado correctamente'), 'success')
             emit('updated')
         },
         onError: () => { dateFields.forEach(f => { form[f] = originals[f] }) },
@@ -379,7 +382,7 @@ function submit() {
 }
 
 async function destroyRow(row) {
-    const ok = await confirmDialog.confirm({ message: '¿Eliminar este antecedente?' })
+    const ok = await confirmDialog.confirm({ message: tr('¿Eliminar este antecedente?') })
     if (!ok) return
     router.delete(route('v2.patients.antecedents.destroy', [props.patient.id, row.id]), {
         preserveScroll: true,
@@ -405,17 +408,17 @@ function getTypeColor(type) {
 }
 
 function getTypeLabel(type) {
-    const map = { PATOLOGICO: 'Patológico', NO_PATOLOGICO: 'No patológico', QUIRURGICO: 'Quirúrgico', GINECOLOGICO: 'Ginecológico', HEREDOFAMILIAR: 'Heredofamiliar' }
+    const map = { PATOLOGICO: tr('Patológico'), NO_PATOLOGICO: tr('No patológico'), QUIRURGICO: tr('Quirúrgico'), GINECOLOGICO: tr('Ginecológico'), HEREDOFAMILIAR: tr('Heredofamiliar') }
     return map[type] || type
 }
 
 function formatGyneInfo(a) {
     const parts = []
-    if (a.menarca != null) parts.push(`Menarca: ${a.menarca}a`)
-    if (a.ivsa != null) parts.push(`IVSA: ${a.ivsa}a`)
+    if (a.menarca != null) parts.push(tr`Menarca: ${a.menarca}a`)
+    if (a.ivsa != null) parts.push(tr`IVSA: ${a.ivsa}a`)
     const furFmt = formatDateMx(a.fur)
-    if (furFmt) parts.push(`FUR: ${furFmt}`)
-    if (a.mpf) parts.push(`MPF: ${a.mpf}`)
+    if (furFmt) parts.push(tr`FUR: ${furFmt}`)
+    if (a.mpf) parts.push(tr`MPF: ${a.mpf}`)
     const gpa = []
     if (a.gestas != null) gpa.push(`G:${a.gestas}`)
     if (a.partos != null) gpa.push(`P:${a.partos}`)
@@ -423,10 +426,10 @@ function formatGyneInfo(a) {
     if (a.abortos != null) gpa.push(`A:${a.abortos}`)
     if (a.embarazos_ectopicos != null) gpa.push(`E:${a.embarazos_ectopicos}`)
     if (gpa.length) parts.push(gpa.join(' '))
-    if (a.ciclos_regulares != null) parts.push(a.ciclos_regulares ? 'Regulares' : 'Irregulares')
-    if (a.dismenorrea && a.dismenorrea !== 'Ninguna') parts.push(`Dism: ${a.dismenorrea}`)
+    if (a.ciclos_regulares != null) parts.push(a.ciclos_regulares ? tr('Regulares') : tr('Irregulares'))
+    if (a.dismenorrea && a.dismenorrea !== 'Ninguna') parts.push(tr`Dism: ${a.dismenorrea}`)
     if (a.pap_resultado) parts.push(`PAP: ${a.pap_resultado}`)
-    if (a.mamografia_resultado) parts.push(`Mamogr: ${a.mamografia_resultado}`)
+    if (a.mamografia_resultado) parts.push(tr`Mamogr: ${a.mamografia_resultado}`)
     return parts.length > 0 ? parts.join(' | ') : null
 }
 </script>
@@ -588,7 +591,7 @@ function formatGyneInfo(a) {
                                 <v-select v-model="form.ciclos_regulares" :items="boolOptions" label="Ciclos regulares" variant="outlined" density="compact" clearable />
                             </v-col>
                             <v-col cols="6" sm="4">
-                                <v-text-field v-model="form.ritmo" label="Ritmo" variant="outlined" density="compact" placeholder="ej. 28 x 4" />
+                                <v-text-field v-model="form.ritmo" label="Ritmo" v-contexto:ginecologia variant="outlined" density="compact" placeholder="ej. 28 x 4" />
                             </v-col>
                         </v-row>
                         <v-row dense>

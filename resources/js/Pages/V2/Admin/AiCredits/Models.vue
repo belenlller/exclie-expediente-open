@@ -202,6 +202,9 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { Head, Link, useForm } from '@inertiajs/vue3'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr, trEn } = useLocale()
 
 const props = defineProps({
   models: Array,
@@ -209,10 +212,10 @@ const props = defineProps({
 
 // --- Navegacion admin tabs ---
 const adminTabs = [
-  { name: 'dashboard', label: 'Dashboard', icon: 'mdi-view-dashboard', href: route('v2.admin.ai-credits.dashboard') },
-  { name: 'users', label: 'Usuarios', icon: 'mdi-account-group', href: route('v2.admin.ai-credits.users') },
-  { name: 'models', label: 'Modelos', icon: 'mdi-robot', href: route('v2.admin.ai-credits.models') },
-  { name: 'profitability', label: 'Rentabilidad', icon: 'mdi-chart-areaspline', href: route('v2.admin.ai-credits.profitability') },
+  { name: 'dashboard', label: tr('Dashboard'), icon: 'mdi-view-dashboard', href: route('v2.admin.ai-credits.dashboard') },
+  { name: 'users', label: tr('Usuarios'), icon: 'mdi-account-group', href: route('v2.admin.ai-credits.users') },
+  { name: 'models', label: tr('Modelos'), icon: 'mdi-robot', href: route('v2.admin.ai-credits.models') },
+  { name: 'profitability', label: tr('Rentabilidad'), icon: 'mdi-chart-areaspline', href: route('v2.admin.ai-credits.profitability') },
 ]
 
 function isCurrentPage(name) {
@@ -225,17 +228,17 @@ const totalUsage = computed(() => props.models.reduce((sum, m) => sum + m.usage_
 
 // --- Table headers ---
 const headers = [
-  { title: 'Modelo', key: 'display_name' },
-  { title: 'Slug', key: 'slug' },
-  { title: 'Proveedor', key: 'provider_name' },
-  { title: 'Model String', key: 'model_string' },
-  { title: 'Precio Input USD/1M', key: 'provider_input_price', align: 'end' },
-  { title: 'Precio Output USD/1M', key: 'provider_output_price', align: 'end' },
-  { title: 'Cr/1K Input', key: 'credits_per_1k_input', align: 'end' },
-  { title: 'Cr/1K Output', key: 'credits_per_1k_output', align: 'end' },
-  { title: 'Estado', key: 'is_active', align: 'center' },
-  { title: 'Usos', key: 'usage_count', align: 'end' },
-  { title: 'Acciones', key: 'actions', sortable: false, align: 'center' },
+  { title: tr('Modelo'), key: 'display_name' },
+  { title: tr('Slug'), key: 'slug' },
+  { title: tr('Proveedor'), key: 'provider_name' },
+  { title: tr('Model String'), key: 'model_string' },
+  { title: tr('Precio Input USD/1M'), key: 'provider_input_price', align: 'end' },
+  { title: tr('Precio Output USD/1M'), key: 'provider_output_price', align: 'end' },
+  { title: tr('Cr/1K Input'), key: 'credits_per_1k_input', align: 'end' },
+  { title: tr('Cr/1K Output'), key: 'credits_per_1k_output', align: 'end' },
+  { title: trEn('estatus')('Estado'), key: 'is_active', align: 'center' },
+  { title: tr('Usos'), key: 'usage_count', align: 'end' },
+  { title: tr('Acciones'), key: 'actions', sortable: false, align: 'center' },
 ]
 
 // --- Edit dialog ---

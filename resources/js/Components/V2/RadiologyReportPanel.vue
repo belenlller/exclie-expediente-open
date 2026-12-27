@@ -4,6 +4,9 @@ import axios from 'axios';
 import { usePage } from '@inertiajs/vue3';
 import SignDocumentButton from '@/Components/V2/Signing/SignDocumentButton.vue';
 import IssuedDocumentsList from '@/Components/V2/Signing/IssuedDocumentsList.vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     patient: { type: Object, required: true },
@@ -55,31 +58,31 @@ const amendForm = ref({
 const amending = ref(false);
 
 const modalityOptions = [
-    { title: 'Radiografía (CR/DX)', value: 'CR' },
-    { title: 'Tomografía (CT)', value: 'CT' },
-    { title: 'Resonancia Magnética (MR)', value: 'MR' },
+    { title: tr('Radiografía (CR/DX)'), value: 'CR' },
+    { title: tr('Tomografía (CT)'), value: 'CT' },
+    { title: tr('Resonancia Magnética (MR)'), value: 'MR' },
     { title: 'PET/CT (PT)', value: 'PT' },
-    { title: 'Ultrasonido (US)', value: 'US' },
-    { title: 'Mastografía (MG)', value: 'MG' },
+    { title: tr('Ultrasonido (US)'), value: 'US' },
+    { title: tr('Mastografía (MG)'), value: 'MG' },
 ];
 
 const bodyPartOptions = [
-    { title: 'Tórax', value: 'CHEST' },
-    { title: 'Abdomen', value: 'ABDOMEN' },
-    { title: 'Cabeza', value: 'HEAD' },
-    { title: 'Cerebro', value: 'BRAIN' },
-    { title: 'Rodilla', value: 'KNEE' },
-    { title: 'Columna', value: 'SPINE' },
-    { title: 'Pelvis', value: 'PELVIS' },
-    { title: 'Extremidad Superior', value: 'UPPER_EXTREMITY' },
-    { title: 'Extremidad Inferior', value: 'LOWER_EXTREMITY' },
+    { title: tr('Tórax'), value: 'CHEST' },
+    { title: tr('Abdomen'), value: 'ABDOMEN' },
+    { title: tr('Cabeza'), value: 'HEAD' },
+    { title: tr('Cerebro'), value: 'BRAIN' },
+    { title: tr('Rodilla'), value: 'KNEE' },
+    { title: tr('Columna'), value: 'SPINE' },
+    { title: tr('Pelvis'), value: 'PELVIS' },
+    { title: tr('Extremidad Superior'), value: 'UPPER_EXTREMITY' },
+    { title: tr('Extremidad Inferior'), value: 'LOWER_EXTREMITY' },
 ];
 
 const statusConfig = {
-    draft: { color: 'warning', label: 'Borrador', icon: 'mdi-pencil-outline' },
-    reviewed: { color: 'info', label: 'Revisado', icon: 'mdi-eye-check' },
-    signed: { color: 'success', label: 'Firmado', icon: 'mdi-check-decagram' },
-    amended: { color: 'purple', label: 'Enmendado', icon: 'mdi-file-document-edit' },
+    draft: { color: 'warning', label: tr('Borrador'), icon: 'mdi-pencil-outline' },
+    reviewed: { color: 'info', label: tr('Revisado'), icon: 'mdi-eye-check' },
+    signed: { color: 'success', label: tr('Firmado'), icon: 'mdi-check-decagram' },
+    amended: { color: 'purple', label: tr('Enmendado'), icon: 'mdi-file-document-edit' },
 };
 
 const canSign = computed(() => selectedReport.value && ['draft', 'reviewed'].includes(selectedReport.value.status));
@@ -142,7 +145,7 @@ async function loadReports() {
             }
         }
     } catch (err) {
-        error.value = err.response?.data?.message || 'Error al cargar reportes';
+        error.value = err.response?.data?.message || tr('Error al cargar reportes');
     } finally {
         loading.value = false;
     }
@@ -181,7 +184,7 @@ async function generateCombo() {
         selectReport(report);
         emit('report-saved');
     } catch (err) {
-        error.value = err.response?.data?.message || 'Error al generar el informe combinado';
+        error.value = err.response?.data?.message || tr('Error al generar el informe combinado');
     } finally {
         comboLoading.value = false;
     }
@@ -189,7 +192,7 @@ async function generateCombo() {
 
 async function generateReport() {
     if (!generateForm.value.modality || !generateForm.value.body_part) {
-        error.value = 'Selecciona modalidad y región anatómica.';
+        error.value = tr('Selecciona modalidad y región anatómica.');
         return;
     }
 
@@ -207,7 +210,7 @@ async function generateReport() {
         emit('report-saved');
     } catch (err) {
         warming.value = !!err.response?.data?.warming;
-        error.value = err.response?.data?.message || 'Error al generar reporte';
+        error.value = err.response?.data?.message || tr('Error al generar reporte');
     } finally {
         generating.value = false;
     }
@@ -236,7 +239,7 @@ async function saveEdits() {
 
         emit('report-saved');
     } catch (err) {
-        error.value = err.response?.data?.message || 'Error al guardar cambios';
+        error.value = err.response?.data?.message || tr('Error al guardar cambios');
     } finally {
         saving.value = false;
     }
@@ -262,7 +265,7 @@ async function signReport() {
 
         emit('report-saved');
     } catch (err) {
-        error.value = err.response?.data?.message || 'Error al firmar reporte';
+        error.value = err.response?.data?.message || tr('Error al firmar reporte');
     } finally {
         signing.value = false;
     }
@@ -291,7 +294,7 @@ async function submitAmendment() {
 
         emit('report-saved');
     } catch (err) {
-        error.value = err.response?.data?.message || 'Error al crear enmienda';
+        error.value = err.response?.data?.message || tr('Error al crear enmienda');
     } finally {
         amending.value = false;
     }
@@ -650,7 +653,7 @@ function formatDate(dateString) {
                             variant="outlined"
                             density="compact"
                             rows="2"
-                            :rules="[v => !!v || 'La razón es obligatoria']"
+                            :rules="[v => !!v || tr('La razón es obligatoria')]"
                         />
                         <v-textarea
                             v-model="amendForm.new_findings"

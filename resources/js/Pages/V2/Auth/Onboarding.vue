@@ -3,6 +3,9 @@ import { Head, useForm, usePage } from '@inertiajs/vue3'
 import AuthShell from '@/Components/V2/Auth/AuthShell.vue'
 import { ref } from 'vue'
 import CurpValidator from '@/Components/V2/CurpValidator.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const page = usePage()
 
@@ -51,7 +54,7 @@ function submit() {
                     <!-- Stepper -->
                     <v-stepper
                         v-model="step"
-                        :items="['Contacto', 'Profesión', 'Confirmar']"
+                        :items="[tr('Contacto'), tr('Profesión'), tr('Confirmar')]"
                         flat
                         alt-labels
                         hide-actions

@@ -6,6 +6,9 @@
 import { ref, computed, watch } from 'vue'
 import axios from 'axios'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
@@ -56,7 +59,7 @@ async function sendWhatsapp(row) {
     const res = await axios.post(route('clinical.appointments.whatsapp-reminded', row.id))
     replaceRow(res.data.row)
   } catch (e) {
-    snackbar.showError('Se abrió WhatsApp, pero no se pudo marcar como recordado.')
+    snackbar.showError(tr('Se abrió WhatsApp, pero no se pudo marcar como recordado.'))
   } finally {
     busyId.value = null
   }
@@ -67,9 +70,9 @@ async function toggleOptOut(row) {
   try {
     const res = await axios.patch(route('clinical.appointments.reminder-opt-out', row.id), { opt_out: !row.opted_out })
     replaceRow(res.data.row)
-    snackbar.showSuccess(res.data.row.opted_out ? 'El paciente ya no recibirá recordatorios.' : 'Recordatorios reactivados para el paciente.')
+    snackbar.showSuccess(res.data.row.opted_out ? tr('El paciente ya no recibirá recordatorios.') : tr('Recordatorios reactivados para el paciente.'))
   } catch (e) {
-    snackbar.showError('No se pudo actualizar la preferencia del paciente.')
+    snackbar.showError(tr('No se pudo actualizar la preferencia del paciente.'))
   } finally {
     busyId.value = null
   }
@@ -80,18 +83,18 @@ async function toggleOrgSetting(enabled) {
   try {
     const res = await axios.patch(route('clinical.appointment-reminders.settings'), { enabled })
     panel.value.org_reminders_enabled = res.data.org_reminders_enabled
-    snackbar.showSuccess(enabled ? 'Recordatorios por correo activados.' : 'Recordatorios por correo desactivados para la organización.')
+    snackbar.showSuccess(enabled ? tr('Recordatorios por correo activados.') : tr('Recordatorios por correo desactivados para la organización.'))
   } catch (e) {
-    snackbar.showError('No se pudo cambiar la configuración.')
+    snackbar.showError(tr('No se pudo cambiar la configuración.'))
   } finally {
     savingSetting.value = false
   }
 }
 
 function contactLabel(row) {
-  if (row.opted_out) return { text: 'No desea recordatorios', color: 'grey', icon: 'mdi-bell-off-outline' }
-  if (row.contact === 'none') return { text: 'Sin forma de contacto', color: 'error', icon: 'mdi-phone-off-outline' }
-  if (row.contact === 'email') return { text: 'Solo correo', color: 'info', icon: 'mdi-email-outline' }
+  if (row.opted_out) return { text: tr('No desea recordatorios'), color: 'grey', icon: 'mdi-bell-off-outline' }
+  if (row.contact === 'none') return { text: tr('Sin forma de contacto'), color: 'error', icon: 'mdi-phone-off-outline' }
+  if (row.contact === 'email') return { text: tr('Solo correo'), color: 'info', icon: 'mdi-email-outline' }
   return { text: 'WhatsApp', color: 'success', icon: 'mdi-whatsapp' }
 }
 </script>

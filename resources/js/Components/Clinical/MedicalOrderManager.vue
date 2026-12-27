@@ -3,6 +3,9 @@ import { ref, computed, onMounted, nextTick } from 'vue';
 import { router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { htmlOrdenSeguro } from '@/Utils/htmlSeguro';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: {
@@ -26,10 +29,10 @@ const quillEditor = ref(null);
 
 // Order types
 const orderTypes = [
-    { title: 'Laboratorio', value: 'Laboratorio' },
-    { title: 'Gabinete', value: 'Gabinete' },
-    { title: 'Internamiento', value: 'Internamiento' },
-    { title: 'Otro', value: 'Otro' }
+    { title: tr('Laboratorio'), value: 'Laboratorio' },
+    { title: tr('Gabinete'), value: 'Gabinete' },
+    { title: tr('Internamiento'), value: 'Internamiento' },
+    { title: tr('Otro'), value: 'Otro' }
 ];
 
 // Quill editor options
@@ -45,7 +48,7 @@ const editorOptions = {
             ['clean']
         ]
     },
-    placeholder: 'Escriba las indicaciones médicas aquí...'
+    placeholder: tr('Escriba las indicaciones médicas aquí...')
 };
 
 // Computed
@@ -93,12 +96,12 @@ const openSaveTemplateDialog = () => {
 
 const saveTemplate = async () => {
     if (!newTemplateName.value.trim()) {
-        alert('Por favor ingrese un nombre para la plantilla');
+        alert(tr('Por favor ingrese un nombre para la plantilla'));
         return;
     }
 
     if (!editorContent.value || editorContent.value.trim() === '' || editorContent.value === '<p><br></p>') {
-        alert('Por favor escriba contenido en el editor antes de guardar');
+        alert(tr('Por favor escriba contenido en el editor antes de guardar'));
         return;
     }
 
@@ -114,7 +117,7 @@ const saveTemplate = async () => {
         newTemplateName.value = '';
     } catch (error) {
         console.error('Error saving template:', error);
-        alert('Error al guardar la plantilla: ' + (error.response?.data?.message || error.message));
+        alert(tr('Error al guardar la plantilla: ') + (error.response?.data?.message || error.message));
     } finally {
         saving.value = false;
     }
@@ -123,7 +126,7 @@ const saveTemplate = async () => {
 const deleteTemplate = async () => {
     if (!selectedTemplate.value) return;
 
-    if (!confirm('¿Está seguro de eliminar esta plantilla?')) {
+    if (!confirm(tr('¿Está seguro de eliminar esta plantilla?'))) {
         return;
     }
 

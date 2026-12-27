@@ -13,6 +13,9 @@ import { ref } from 'vue'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import { Head } from '@inertiajs/vue3'
 import DermatomeBodyMap from '@/Components/V2/Dermatomes/DermatomeBodyMap.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineProps({
   manifest: { type: Object, default: null },
@@ -28,7 +31,7 @@ const VISTAS = [
 ]
 
 const etiqueta = (v) =>
-  `${v.figure === 'male' ? 'Masculina' : 'Femenina'} · ${v.view === 'anterior' ? 'anterior' : 'posterior'}`
+  `${v.figure === 'male' ? tr('Masculina') : tr('Femenina')} · ${v.view === 'anterior' ? 'anterior' : 'posterior'}`
 
 const colorIou = (iou) => (iou >= 0.9 ? 'success' : iou >= 0.85 ? 'warning' : 'error')
 </script>

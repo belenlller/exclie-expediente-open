@@ -2,6 +2,9 @@
 import { ref, onMounted, computed, nextTick } from 'vue';
 import { loadStripe } from '@stripe/stripe-js';
 import axios from 'axios';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
   intentUrl: {
@@ -61,7 +64,7 @@ const initializePayment = async () => {
     const response = await axios.post(props.intentUrl);
 
     if (!response.data.success) {
-      throw new Error(response.data.message || 'Error al inicializar el pago');
+      throw new Error(response.data.message || tr('Error al inicializar el pago'));
     }
 
     clientSecret.value = response.data.clientSecret;
@@ -73,12 +76,12 @@ const initializePayment = async () => {
 
     const key = props.stripeKey || window.ExclieConfig?.stripeKey;
     if (!key) {
-      throw new Error('Stripe key no configurada');
+      throw new Error(tr('Stripe key no configurada'));
     }
 
     stripe.value = await loadStripe(key);
     if (!stripe.value) {
-      throw new Error('No se pudo cargar Stripe');
+      throw new Error(tr('No se pudo cargar Stripe'));
     }
 
     elements.value = stripe.value.elements({
@@ -112,12 +115,12 @@ const initializePayment = async () => {
     await nextTick();
 
     if (!paymentElementRef.value) {
-      throw new Error('No se pudo montar el formulario de pago. Recarga la página.');
+      throw new Error(tr('No se pudo montar el formulario de pago. Recarga la página.'));
     }
     await paymentElement.value.mount(paymentElementRef.value);
   } catch (err) {
     console.error('Error initializing payment:', err);
-    error.value = err.response?.data?.message || err.message || 'Error al inicializar el pago';
+    error.value = err.response?.data?.message || err.message || tr('Error al inicializar el pago');
     emit('payment-error', error.value);
     isLoading.value = false;
   }
@@ -125,7 +128,7 @@ const initializePayment = async () => {
 
 const submitPayment = async () => {
   if (!stripe.value || !elements.value) {
-    error.value = 'Stripe no está inicializado';
+    error.value = tr('Stripe no está inicializado');
     return;
   }
 
@@ -152,7 +155,7 @@ const submitPayment = async () => {
     });
   } catch (err) {
     console.error('Payment error:', err);
-    error.value = err.message || 'Error al procesar el pago';
+    error.value = err.message || tr('Error al procesar el pago');
     emit('payment-error', error.value);
   } finally {
     isProcessing.value = false;

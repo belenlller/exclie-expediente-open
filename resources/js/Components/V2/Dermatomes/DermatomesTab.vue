@@ -15,6 +15,9 @@ import DermatomeAssessmentEditor from './DermatomeAssessmentEditor.vue'
 import DermatomeMarkEditor from './DermatomeMarkEditor.vue'
 import DermatomeMarkList from './DermatomeMarkList.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 marked.setOptions({ breaks: true })
 
@@ -97,7 +100,7 @@ const cargarCatalogo = async () => {
     const { data } = await axios.get('/v2/dermatomes/catalog')
     catalogo.value = data?.data || []
   } catch (e) {
-    snackbar.error('No se pudo cargar el catálogo de dermatomas.')
+    snackbar.error(tr('No se pudo cargar el catálogo de dermatomas.'))
   }
 }
 
@@ -109,7 +112,7 @@ const cargarEvaluaciones = async () => {
     const borrador = evaluaciones.value.find((a) => !a.immutable)
     if (borrador) panelAbierto.value = [borrador.id]
   } catch (e) {
-    snackbar.error('No se pudieron cargar las evaluaciones.')
+    snackbar.error(tr('No se pudieron cargar las evaluaciones.'))
   } finally {
     cargando.value = false
   }
@@ -140,7 +143,7 @@ const crearEvaluacion = async () => {
       dialogoNueva.value = false
     }
   } catch (e) {
-    errorNueva.value = e.response?.data?.message || 'No se pudo crear la evaluación.'
+    errorNueva.value = e.response?.data?.message || tr('No se pudo crear la evaluación.')
   } finally {
     creando.value = false
   }
@@ -180,7 +183,7 @@ const guardarMarca = async (payload) => {
     }
     editorAbierto.value = false
   } catch (e) {
-    snackbar.error(e.response?.data?.message || 'No se pudo guardar la zona.')
+    snackbar.error(e.response?.data?.message || tr('No se pudo guardar la zona.'))
   }
 }
 
@@ -189,9 +192,9 @@ const quitarMarca = async (marca, evaluacion) => {
     await axios.delete(`/v2/dermatome-assessment-marks/${marca.id}`)
     evaluacion.marks = evaluacion.marks.filter((m) => m.id !== marca.id)
     editorAbierto.value = false
-    snackbar.success('Zona eliminada.')
+    snackbar.success(tr('Zona eliminada.'))
   } catch (e) {
-    snackbar.error('No se pudo eliminar la zona.')
+    snackbar.error(tr('No se pudo eliminar la zona.'))
   }
 }
 
@@ -204,20 +207,20 @@ const firmar = async (a) => {
     if (i >= 0 && data.data) evaluaciones.value.splice(i, 1, data.data)
     snackbar.success('Evaluación firmada. Queda inmutable (NOM-004).')
   } catch (e) {
-    snackbar.error(e.response?.data?.message || 'No se pudo firmar la evaluación.')
+    snackbar.error(e.response?.data?.message || tr('No se pudo firmar la evaluación.'))
   } finally {
     firmando[a.id] = false
   }
 }
 
 const eliminarBorrador = async (a) => {
-  if (!window.confirm(`¿Eliminar el borrador "${a.event_label}"?`)) return
+  if (!window.confirm(tr`¿Eliminar el borrador "${a.event_label}"?`)) return
   try {
     await axios.delete(`/v2/dermatome-assessments/${a.id}`)
     evaluaciones.value = evaluaciones.value.filter((x) => x.id !== a.id)
-    snackbar.success('Borrador eliminado.')
+    snackbar.success(tr('Borrador eliminado.'))
   } catch (e) {
-    snackbar.error('No se pudo eliminar el borrador.')
+    snackbar.error(tr('No se pudo eliminar el borrador.'))
   }
 }
 
@@ -227,7 +230,7 @@ const abrirResumenIa = async (a) => {
   iaError.value = null
   iaTexto.value = ''
   iaCache.value = false
-  iaTitulo.value = a.event_label || 'Evaluación'
+  iaTitulo.value = a.event_label || tr('Evaluación')
 
   try {
     const { data } = await axios.post(`/v2/dermatome-assessments/${a.id}/ai-summary`)
@@ -236,10 +239,10 @@ const abrirResumenIa = async (a) => {
       iaModelo.value = data.model || 'Gemini'
       iaCache.value = !!data.cached
     } else {
-      iaError.value = data?.error || 'La IA no pudo generar el resumen.'
+      iaError.value = data?.error || tr('La IA no pudo generar el resumen.')
     }
   } catch (e) {
-    iaError.value = e.response?.data?.error || 'No se pudo generar el resumen IA.'
+    iaError.value = e.response?.data?.error || tr('No se pudo generar el resumen IA.')
   } finally {
     iaCargando.value = false
   }

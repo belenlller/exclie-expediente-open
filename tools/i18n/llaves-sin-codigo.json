@@ -1,0 +1,23 @@
+{
+  "descripcion": "Llaves de los diccionarios de resources/js/i18n/interfaz que no son texto de una pantalla: llegan como dato. Cada una con su origen; la revisión (tools/i18n/revisar.mjs) no las da por muertas.",
+  "llaves": {
+    "urente": "No es texto de una pantalla: llega como dato desde app/Http/Requests/Clinical/StoreDermatomeMarkRequest.php.",
+    "punzante": "No es texto de una pantalla: llega como dato desde app/Http/Requests/Clinical/StoreDermatomeMarkRequest.php.",
+    "electrico": "No es texto de una pantalla: llega como dato desde app/Http/Requests/Clinical/StoreDermatomeMarkRequest.php.",
+    "sordo": "No es texto de una pantalla: llega como dato desde app/Http/Requests/Clinical/StoreDermatomeMarkRequest.php.",
+    "opresivo": "No es texto de una pantalla: llega como dato desde app/Http/Requests/Clinical/StoreDermatomeMarkRequest.php.",
+    "tirante": "No es texto de una pantalla: llega como dato desde app/Http/Requests/Clinical/StoreDermatomeMarkRequest.php.",
+    "pulsante": "No es texto de una pantalla: llega como dato desde app/Http/Requests/Clinical/StoreDermatomeMarkRequest.php.",
+    "lacerante": "No es texto de una pantalla: llega como dato desde app/Http/Requests/Clinical/StoreDermatomeMarkRequest.php.",
+    "frio": "No es texto de una pantalla: llega como dato desde app/Http/Requests/Clinical/StoreDermatomeMarkRequest.php.",
+    "hormigueo": "No es texto de una pantalla: llega como dato desde app/Http/Requests/Clinical/StoreDermatomeMarkRequest.php.",
+    "otro": "No es texto de una pantalla: llega como dato desde app/Domain/Clinical/Actions/AppendConsultationItemsAction.php.",
+    "ginecológica": "No es texto de una pantalla: llega como dato desde app/Ai/Tools/PatientContextTool.php.",
+    "obstétrica": "No es texto de una pantalla: llega como dato desde app/Ai/Tools/PatientContextTool.php.",
+    "1ra Dosis": "No es texto de una pantalla: llega como dato desde resources/js/Components/Clinical/VaccineManager.vue.",
+    "2da Dosis": "No es texto de una pantalla: llega como dato desde resources/js/Components/Clinical/VaccineManager.vue.",
+    "3ra Dosis": "No es texto de una pantalla: llega como dato desde resources/js/Components/Clinical/VaccineManager.vue.",
+    "4ta Dosis": "No es texto de una pantalla: llega como dato desde resources/js/Components/Clinical/VaccineManager.vue.",
+    "5ta Dosis": "No es texto de una pantalla: llega como dato desde resources/js/Components/Clinical/VaccineManager.vue."
+  }
+}

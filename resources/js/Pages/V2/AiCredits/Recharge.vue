@@ -3,6 +3,9 @@ import { ref, computed } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import LayoutV2 from '@/Layouts/LayoutV2.vue';
 import PaymentButton from '@/Components/Payments/PaymentButton.vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 defineOptions({ layout: LayoutV2 });
 
@@ -50,15 +53,15 @@ function handlePaymentSuccess() {
 }
 
 function handlePaymentError(err) {
-  paymentError.value = typeof err === 'string' ? err : (err?.message || 'Error al procesar el pago');
+  paymentError.value = typeof err === 'string' ? err : (err?.message || tr('Error al procesar el pago'));
 }
 
 const txTypeMap = {
-  recharge: { label: 'Recarga', color: 'success', icon: 'mdi-arrow-up-circle' },
-  bonus: { label: 'Bono', color: 'primary', icon: 'mdi-gift' },
-  adjustment: { label: 'Ajuste', color: 'info', icon: 'mdi-pencil' },
-  usage: { label: 'Consumo', color: 'warning', icon: 'mdi-arrow-down-circle' },
-  refund: { label: 'Reembolso', color: 'info', icon: 'mdi-undo' },
+  recharge: { label: tr('Recarga'), color: 'success', icon: 'mdi-arrow-up-circle' },
+  bonus: { label: tr('Bono'), color: 'primary', icon: 'mdi-gift' },
+  adjustment: { label: tr('Ajuste'), color: 'info', icon: 'mdi-pencil' },
+  usage: { label: tr('Consumo'), color: 'warning', icon: 'mdi-arrow-down-circle' },
+  refund: { label: tr('Reembolso'), color: 'info', icon: 'mdi-undo' },
 };
 </script>
 
@@ -199,7 +202,7 @@ const txTypeMap = {
           v-if="selectedPackage && !paymentSuccess"
           :stripe-key="stripeKey"
           :amount="selectedPackage.price_mxn"
-          :concept="`${selectedPackage.name} — ${formatCredits(selectedPackage.credits)} créditos`"
+          :concept="tr`${selectedPackage.name} — ${formatCredits(selectedPackage.credits)} créditos`"
           :intent-url="route('credits.recharge.intent', selectedPackage.id)"
           success-label="Tu compra de {amount} se procesó correctamente. Los créditos ya están en tu saldo."
           @payment-success="handlePaymentSuccess"

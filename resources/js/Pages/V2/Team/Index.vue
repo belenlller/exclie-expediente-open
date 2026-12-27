@@ -2,6 +2,9 @@
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import { Head, useForm, router } from '@inertiajs/vue3'
 import { ref } from 'vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     members: { type: Array, default: () => [] },
@@ -65,7 +68,7 @@ function formatDate(dateStr) {
         <template #title>Mi Equipo</template>
 
         <!-- Breadcrumbs -->
-        <v-breadcrumbs :items="[{ title: 'Mi Equipo', disabled: true }]" class="pa-0 mb-6">
+        <v-breadcrumbs :items="[{ title: tr('Mi Equipo'), disabled: true }]" class="pa-0 mb-6">
             <template #divider>
                 <v-icon size="16">mdi-chevron-right</v-icon>
             </template>

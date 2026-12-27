@@ -1,6 +1,9 @@
 <script setup>
 import { ref, computed, watch } from 'vue';
 import axios from 'axios';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 // Consultas anteriores de la paciente sin salir de la consulta abierta: fecha, peso y T/A en la
 // lista; la nota completa en un diálogo (comentario de una médica usuaria, 2026-10-20).
@@ -64,7 +67,7 @@ const num = (v) => (v === null || v === undefined || v === '' ? null : +v);
 function vitalsLine(c) {
     const parts = [];
     if (num(c.weight_kg)) parts.push(`${num(c.weight_kg)} kg`);
-    if (num(c.bp_systolic) && num(c.bp_diastolic)) parts.push(`T/A ${num(c.bp_systolic)}/${num(c.bp_diastolic)}`);
+    if (num(c.bp_systolic) && num(c.bp_diastolic)) parts.push(tr`T/A ${num(c.bp_systolic)}/${num(c.bp_diastolic)}`);
     return parts.join(' · ');
 }
 
@@ -72,15 +75,15 @@ const vitalRows = computed(() => {
     const c = detail.value;
     if (!c || c.error) return [];
     return [
-        ['Peso', num(c.weight_kg) && `${num(c.weight_kg)} kg`],
+        [tr('Peso'), num(c.weight_kg) && `${num(c.weight_kg)} kg`],
         ['Talla', num(c.height_m) && `${num(c.height_m)} m`],
-        ['IMC', num(c.bmi)],
-        ['T/A', num(c.bp_systolic) && num(c.bp_diastolic) && `${num(c.bp_systolic)}/${num(c.bp_diastolic)}`],
-        ['FC', num(c.pulse)],
-        ['FR', num(c.respiratory_rate)],
-        ['Temp', num(c.temperature_c) && `${num(c.temperature_c)} °C`],
-        ['SatO₂', num(c.oxygen_saturation) && `${num(c.oxygen_saturation)} %`],
-        ['Glucosa', num(c.glucose_mg_dl) && `${num(c.glucose_mg_dl)} mg/dL`],
+        [tr('IMC'), num(c.bmi)],
+        [tr('T/A'), num(c.bp_systolic) && num(c.bp_diastolic) && `${num(c.bp_systolic)}/${num(c.bp_diastolic)}`],
+        [tr('FC'), num(c.pulse)],
+        [tr('FR'), num(c.respiratory_rate)],
+        [tr('Temp'), num(c.temperature_c) && `${num(c.temperature_c)} °C`],
+        [tr('SatO₂'), num(c.oxygen_saturation) && `${num(c.oxygen_saturation)} %`],
+        [tr('Glucosa'), num(c.glucose_mg_dl) && `${num(c.glucose_mg_dl)} mg/dL`],
     ].filter(([, v]) => v);
 });
 </script>

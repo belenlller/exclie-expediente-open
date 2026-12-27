@@ -95,6 +95,9 @@
 
 <script setup>
 import { computed } from 'vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   date: { type: String, required: true },
@@ -142,7 +145,7 @@ const badgeColor = computed(() => {
 })
 
 const badgeLabel = computed(() => {
-  const map = { PRIMERA_VEZ: '1ra vez', SUBSECUENTE: 'Subsec.' }
+  const map = { PRIMERA_VEZ: tr('1ra vez'), SUBSECUENTE: tr('Subsec.') }
   return map[props.badge] || props.badge
 })
 
@@ -151,7 +154,7 @@ const reasonText = computed(() => {
   if (!c) return null
   const raw = c.reason || c.subjective || ''
   const text = raw.trim()
-  if (!text || text === 'x' || text === 'X' || text === '-' || text === '.') return 'Sin motivo registrado'
+  if (!text || text === 'x' || text === 'X' || text === '-' || text === '.') return tr('Sin motivo registrado')
   return text.length > 50 ? text.substring(0, 50) + '...' : text
 })
 

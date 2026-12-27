@@ -13,6 +13,9 @@ import ConsultationSaveErrors from '@/Components/V2/ConsultationSaveErrors.vue';
 import { useConsultationSaveErrors } from '@/composables/useConsultationSaveErrors';
 import { useUnsavedChangesGuard } from '@/composables/useUnsavedChangesGuard';
 import { useConfirmDialog } from '@/composables/useConfirmDialog';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     patients: { type: Array, default: () => [] },
@@ -164,10 +167,10 @@ const confirmDialog = useConfirmDialog();
 async function openDictation() {
     if (unsaved.hasUnsavedChanges()) {
         const ok = await confirmDialog.confirm({
-            title: 'Hay cambios sin guardar',
-            message: 'Si abres el Dictado Inteligente ahora, se pierden los cambios que hiciste en esta pantalla. Guárdalos primero o ábrelo sin guardar.',
-            confirmText: 'Abrir sin guardar',
-            cancelText: 'Seguir editando',
+            title: tr('Hay cambios sin guardar'),
+            message: tr('Si abres el Dictado Inteligente ahora, se pierden los cambios que hiciste en esta pantalla. Guárdalos primero o ábrelo sin guardar.'),
+            confirmText: tr('Abrir sin guardar'),
+            cancelText: tr('Seguir editando'),
             confirmColor: 'warning',
             icon: 'mdi-content-save-alert-outline',
         });
@@ -345,7 +348,7 @@ function submit() {
                                     </v-icon>
                                 </template>
                                 <v-list-item-title class="text-body-2">
-                                    <span class="font-weight-medium">
+                                    <span class="font-weight-medium" v-contexto:diagnostico>
                                         {{ diag.code_system === 'custom' ? 'Personal' : diag.code_system.toUpperCase() }}:
                                     </span>
                                     {{ diag.code_system !== 'custom' ? diag.code + ' - ' : '' }}{{ diag.description }}

@@ -1,5 +1,5 @@
 // 日本語 — です/ます調、控えめで安心感のある表現 (PLAN_ASIA §4)。
-// PENDIENTE: validación por hablante nativo antes de lanzar en Japón.
+// 日本語はAI翻訳で、継続的に改善しています。
 // Nota cultural: sugerencia 3 abre por sueño/cansancio (somatización).
 export default {
   'cd.empty_note': 'この診察には診断・薬・検査の記録がありません。',
@@ -117,7 +117,7 @@ export default {
   'acomp.credits_hint': '残りのExclieクレジット。無制限ではありません。緊急時は常に無料です。',
 
   // --- ポータル Index (F1 — 完全対応 2026-07-14)
-  // PENDIENTE: validación por hablante nativo antes de lanzar en Japón.
+  // 日本語はAI翻訳で、継続的に改善しています。
   'portal.doctor_search_subtitle': 'カルテを確認する患者を検索してください',
   'portal.search_placeholder': '氏名・ID番号・メールで患者を検索...',
   'portal.years': '歳',
@@ -266,7 +266,7 @@ export default {
   'vax.disclaimer': 'この記録はご本人による入力情報です。公式の予防接種手帳や医師が確認したカルテの代わりにはなりません。',
 
   // --- History.vue
-  // PENDIENTE: validación por hablante nativo antes de lanzar en Japón.
+  // 日本語はAI翻訳で、継続的に改善しています。
   'hist.title': '診察履歴',
   'hist.col_date': '日付',
   'hist.col_type': '種類',

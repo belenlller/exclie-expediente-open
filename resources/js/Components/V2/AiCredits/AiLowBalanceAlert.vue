@@ -18,6 +18,9 @@
 
 <script setup>
 import { computed, ref } from 'vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   balance: { type: Object, required: true },
@@ -43,8 +46,8 @@ const alertIcon = computed(() => {
 
 const alertTitle = computed(() => {
   if (props.balance.is_negative) return 'Saldo negativo'
-  if (props.balance.is_critical) return 'Cr\u00e9ditos casi agotados'
-  return 'Saldo bajo'
+  if (props.balance.is_critical) return tr('Cr\u00e9ditos casi agotados')
+  return tr('Saldo bajo')
 })
 
 const alertMessage = computed(() => {
@@ -52,8 +55,8 @@ const alertMessage = computed(() => {
     return `Tu saldo es de ${props.balance.balance} cr\u00e9ditos. Est\u00e1s usando cr\u00e9ditos de gracia. Las funciones de IA se desactivar\u00e1n al alcanzar el l\u00edmite.`
   }
   if (props.balance.is_critical) {
-    return `Te quedan ${props.balance.balance} cr\u00e9ditos. Recarga pronto para no interrumpir tu flujo de trabajo.`
+    return tr`Te quedan ${props.balance.balance} cr\u00e9ditos. Recarga pronto para no interrumpir tu flujo de trabajo.`
   }
-  return `Te quedan ${props.balance.balance} cr\u00e9ditos. Considera recargar para evitar interrupciones.`
+  return tr`Te quedan ${props.balance.balance} cr\u00e9ditos. Considera recargar para evitar interrupciones.`
 })
 </script>

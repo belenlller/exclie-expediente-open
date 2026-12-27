@@ -6,6 +6,9 @@ import { computed, reactive, ref } from 'vue'
 import { Head, Link, router } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import AvisoSimplificado from '@/Components/V2/Privacy/AvisoSimplificado.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr, trEn } = useLocale()
 
 defineOptions({ layout: LayoutV2 })
 
@@ -22,14 +25,14 @@ const props = defineProps({
 })
 
 const STEP_META = {
-  personales: { title: 'Datos personales', icon: 'mdi-account-outline', help: 'Así te identificará tu médico.' },
-  alergias: { title: 'Alergias', icon: 'mdi-alert-circle-outline', help: 'A medicamentos, alimentos, látex u otras sustancias.' },
-  patologicos: { title: 'Enfermedades', icon: 'mdi-heart-pulse', help: 'Enfermedades que tienes o has tenido.' },
-  quirurgicos: { title: 'Cirugías', icon: 'mdi-hospital-box-outline', help: 'Operaciones que te han hecho.' },
-  heredofamiliares: { title: 'Familia', icon: 'mdi-account-group-outline', help: 'Enfermedades de tus padres, abuelos o hermanos.' },
-  medicamentos: { title: 'Medicamentos', icon: 'mdi-pill', help: 'Lo que tomas actualmente, aunque no sea con receta.' },
-  habitos: { title: 'Hábitos', icon: 'mdi-run', help: 'Tabaco, alcohol y actividad física.' },
-  gineco: { title: 'Gineco-obstétricos', icon: 'mdi-human-female', help: 'Opcional. Puedes omitir este paso.' },
+  personales: { title: tr('Datos personales'), icon: 'mdi-account-outline', help: tr('Así te identificará tu médico.') },
+  alergias: { title: tr('Alergias'), icon: 'mdi-alert-circle-outline', help: tr('A medicamentos, alimentos, látex u otras sustancias.') },
+  patologicos: { title: tr('Enfermedades'), icon: 'mdi-heart-pulse', help: tr('Enfermedades que tienes o has tenido.') },
+  quirurgicos: { title: tr('Cirugías'), icon: 'mdi-hospital-box-outline', help: tr('Operaciones que te han hecho.') },
+  heredofamiliares: { title: trEn('antecedentes')('Familia'), icon: 'mdi-account-group-outline', help: tr('Enfermedades de tus padres, abuelos o hermanos.') },
+  medicamentos: { title: trEn('paciente')('Medicamentos'), icon: 'mdi-pill', help: tr('Lo que tomas actualmente, aunque no sea con receta.') },
+  habitos: { title: tr('Hábitos'), icon: 'mdi-run', help: tr('Tabaco, alcohol y actividad física.') },
+  gineco: { title: tr('Gineco-obstétricos'), icon: 'mdi-human-female', help: tr('Opcional. Puedes omitir este paso.') },
 }
 
 const clone = (v) => JSON.parse(JSON.stringify(v ?? null))
@@ -110,17 +113,17 @@ const fieldErr = (key) => errors.value[key] || null
 
 // ── Alergias ──
 const ALLERGY_TYPES = [
-  { title: 'Medicamento', value: 'MEDICAMENTO' },
-  { title: 'Alimento', value: 'ALIMENTO' },
-  { title: 'Ambiental (polen, polvo, animales)', value: 'AMBIENTAL' },
-  { title: 'Látex', value: 'LATEX' },
-  { title: 'Otro', value: 'OTRO' },
+  { title: trEn('paciente')('Medicamento'), value: 'MEDICAMENTO' },
+  { title: tr('Alimento'), value: 'ALIMENTO' },
+  { title: tr('Ambiental (polen, polvo, animales)'), value: 'AMBIENTAL' },
+  { title: tr('Látex'), value: 'LATEX' },
+  { title: tr('Otro'), value: 'OTRO' },
 ]
 const SEVERITIES = [
-  { title: 'Leve (comezón, ronchas)', value: 'LEVE' },
-  { title: 'Moderada', value: 'MODERADA' },
-  { title: 'Grave (hinchazón, falta de aire)', value: 'GRAVE' },
-  { title: 'Anafilaxia (choque, urgencias)', value: 'ANAFILAXIA' },
+  { title: tr('Leve (comezón, ronchas)'), value: 'LEVE' },
+  { title: tr('Moderada'), value: 'MODERADA' },
+  { title: tr('Grave (hinchazón, falta de aire)'), value: 'GRAVE' },
+  { title: tr('Anafilaxia (choque, urgencias)'), value: 'ANAFILAXIA' },
 ]
 function addAllergy() {
   state.alergias.no_known_allergies = false
@@ -158,7 +161,7 @@ function removeItem(step, index) {
   state[step].items.splice(index, 1)
 }
 
-const BLOOD_TYPES = computed(() => [{ title: 'No lo sé', value: null }, ...props.catalogs.blood_types.map((b) => ({ title: b, value: b }))])
+const BLOOD_TYPES = computed(() => [{ title: tr('No lo sé'), value: null }, ...props.catalogs.blood_types.map((b) => ({ title: b, value: b }))])
 </script>
 
 <template>

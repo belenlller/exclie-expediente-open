@@ -11,6 +11,9 @@ import { htmlOrdenSeguro } from '@/Utils/htmlSeguro'
 import PrintSheetDialog from '@/Components/V2/PrintSheetDialog.vue'
 import { fechaLegible, horaCorta } from './fechas'
 import { ligaSegura } from './lineaDeTiempo'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr, trEn } = useLocale()
 
 const props = defineProps({
     event: { type: Object, required: true },
@@ -48,8 +51,8 @@ async function cargar() {
     } catch (e) {
         if (mio !== pedido) return
         error.value = e?.response?.status === 403
-            ? 'No tienes permiso para ver el detalle de esta consulta.'
-            : 'No se pudo cargar la consulta. Revisa tu conexión e inténtalo de nuevo.'
+            ? tr('No tienes permiso para ver el detalle de esta consulta.')
+            : tr('No se pudo cargar la consulta. Revisa tu conexión e inténtalo de nuevo.')
     } finally {
         if (mio === pedido) cargando.value = false
     }
@@ -66,19 +69,19 @@ const cuando = computed(() => {
 
 const titulo = computed(() => {
     const e = props.event
-    if (esConsulta.value) return e.reason || detalle.value?.notes?.Motivo || 'Consulta'
-    if (e.type === 'biosignal') return (e.title || '').replace(/^Bioseñal:\s*/, '') || 'Registro de bioseñales'
-    if (e.type === 'radiology') return (e.title || '').replace(/^Radiología:\s*/, '') || 'Estudio de imagen'
-    return e.title || 'Resultado'
+    if (esConsulta.value) return e.reason || detalle.value?.notes?.Motivo || tr('Consulta')
+    if (e.type === 'biosignal') return (e.title || '').replace(/^Bioseñal:\s*/, '') || tr('Registro de bioseñales')
+    if (e.type === 'radiology') return (e.title || '').replace(/^Radiología:\s*/, '') || tr('Estudio de imagen')
+    return e.title || tr('Resultado')
 })
 
 const meta = computed(() => {
     const e = props.event
     if (esConsulta.value) {
-        const tipo = e.visit_kind === 'PRIMERA_VEZ' ? 'Consulta de primera vez' : 'Consulta subsecuente'
+        const tipo = e.visit_kind === 'PRIMERA_VEZ' ? tr('Consulta de primera vez') : tr('Consulta subsecuente')
         return [tipo, detalle.value?.doctor || e.subtitle].filter(Boolean).join(' · ')
     }
-    if (e.type === 'result') return 'Laboratorio'
+    if (e.type === 'result') return tr('Laboratorio')
     if (e.type === 'biosignal') return ['Bioseñales', e.subtitle].filter(Boolean).join(' · ')
     return ['Estudio de imagen', e.subtitle].filter(Boolean).join(' · ')
 })
@@ -88,18 +91,18 @@ const apartados = computed(() => {
     const n = detalle.value?.notes || {}
     const exploracion = [n['Exploración física'], n['Objetivo (O)']].filter(Boolean).join('\n\n')
     return [
-        ['Motivo', n.Motivo],
-        ['Padecimiento', n['Subjetivo (S)']],
-        ['Exploración', exploracion],
-        ['Análisis', n['Análisis (A)']],
-        ['Plan', n['Plan (P)']],
-        ['Notas', n.Notas],
+        [trEn('consulta')('Motivo'), n.Motivo],
+        [tr('Padecimiento'), n['Subjetivo (S)']],
+        [tr('Exploración'), exploracion],
+        [tr('Análisis'), n['Análisis (A)']],
+        [trEn('soap')('Plan'), n['Plan (P)']],
+        [tr('Notas'), n.Notas],
     ].filter(([, texto]) => texto)
 })
 
 const SIGNOS = [
-    ['bp', 'TA'], ['weight_kg', 'Peso', 'kg'], ['bmi', 'IMC'], ['pulse', 'Pulso', 'lpm'], ['temperature_c', 'Temp.', '°C'],
-    ['oxygen_saturation', 'SpO₂', '%'], ['respiratory_rate', 'Resp.', 'rpm'], ['glucose_mg_dl', 'Glucosa', 'mg/dL'],
+    ['bp', tr('TA')], ['weight_kg', tr('Peso'), 'kg'], ['bmi', tr('IMC')], ['pulse', tr('Pulso'), tr('lpm')], ['temperature_c', tr('Temp.'), '°C'],
+    ['oxygen_saturation', 'SpO₂', '%'], ['respiratory_rate', tr('Resp.'), tr('rpm')], ['glucose_mg_dl', tr('Glucosa'), 'mg/dL'],
 ]
 const signos = computed(() => {
     const d = detalle.value
@@ -124,7 +127,7 @@ const liga = computed(() => (props.event?.type === 'result' && !props.event.raw?
 const aviso = computed(() => {
     const f = props.resultFlags?.[props.event?.id]
     if (props.event?.type !== 'result' || !f) return ''
-    return f === 'alto' ? 'Valor alto, fuera de rango' : 'Valor bajo, fuera de rango'
+    return f === 'alto' ? tr('Valor alto, fuera de rango') : tr('Valor bajo, fuera de rango')
 })
 
 // Impresión: misma ruta y selector de hoja que la pestaña Recetas y la vista de la consulta.

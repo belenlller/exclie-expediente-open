@@ -1,5 +1,8 @@
 <script setup>
 import { useBlockModel } from './useBlockModel.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -8,26 +11,26 @@ const emit = defineEmits(['update:modelValue']);
 const { get, set } = useBlockModel(props, emit);
 
 const motivoOptions = [
-    { title: 'Control de peso', value: 'control_peso' },
-    { title: 'Bariatría (preop)', value: 'bariatria_preop' },
-    { title: 'Bariatría (postop)', value: 'bariatria_postop' },
-    { title: 'DM2 / Metabólico', value: 'dm2_metabolico' },
-    { title: 'Nutrición deportiva', value: 'deportiva' },
-    { title: 'Otro', value: 'otro' },
+    { title: tr('Control de peso'), value: 'control_peso' },
+    { title: tr('Bariatría (preop)'), value: 'bariatria_preop' },
+    { title: tr('Bariatría (postop)'), value: 'bariatria_postop' },
+    { title: tr('DM2 / Metabólico'), value: 'dm2_metabolico' },
+    { title: tr('Nutrición deportiva'), value: 'deportiva' },
+    { title: tr('Otro'), value: 'otro' },
 ];
 
 const objetivoOptions = [
-    { title: 'Perder peso', value: 'perder_peso' },
-    { title: 'Mantener peso', value: 'mantener_peso' },
-    { title: 'Ganar masa muscular', value: 'ganar_masa_muscular' },
-    { title: 'Mejorar laboratorios', value: 'mejorar_labs' },
-    { title: 'Postop: tolerancia / síntomas', value: 'postop_mejorar_tolerancia' },
+    { title: tr('Perder peso'), value: 'perder_peso' },
+    { title: tr('Mantener peso'), value: 'mantener_peso' },
+    { title: tr('Ganar masa muscular'), value: 'ganar_masa_muscular' },
+    { title: tr('Mejorar laboratorios'), value: 'mejorar_labs' },
+    { title: tr('Postop: tolerancia / síntomas'), value: 'postop_mejorar_tolerancia' },
 ];
 
 const prioridadOptions = [
-    { title: '1 (Alta)', value: 1 },
+    { title: tr('1 (Alta)'), value: 1 },
     { title: '2', value: 2 },
-    { title: '3 (Baja)', value: 3 },
+    { title: tr('3 (Baja)'), value: 3 },
 ];
 </script>
 

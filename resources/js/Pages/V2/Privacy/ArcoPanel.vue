@@ -3,6 +3,9 @@ import { ref, computed } from 'vue'
 import { Head, Link, useForm } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import EmptyState from '@/Components/V2/EmptyState.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineOptions({ layout: LayoutV2 })
 
@@ -29,12 +32,12 @@ function openDialog(r, action) {
 function submit() {
   form.patch(route('c26.privacy.arco.update', selected.value.id), { preserveScroll: true, onSuccess: () => { selected.value = null } })
 }
-const dialogTitle = computed(() => ({ respond: 'Responder solicitud', extend: 'Ampliar el plazo (una sola vez)', complete: 'Marcar como cumplida' }[form.action]))
+const dialogTitle = computed(() => ({ respond: tr('Responder solicitud'), extend: tr('Ampliar el plazo (una sola vez)'), complete: tr('Marcar como cumplida') }[form.action]))
 
 const STATUS = {
-  received: { label: 'Por responder', color: 'info' },
-  answered: { label: 'Procedente: por cumplir', color: 'primary' },
-  completed: { label: 'Cerrada', color: 'success' },
+  received: { label: tr('Por responder'), color: 'info' },
+  answered: { label: tr('Procedente: por cumplir'), color: 'primary' },
+  completed: { label: tr('Cerrada'), color: 'success' },
 }
 const fmt = (iso) => iso ? new Date(iso.length === 10 ? iso + 'T12:00:00' : iso).toLocaleDateString('es-MX', { year: 'numeric', month: 'short', day: 'numeric' }) : '—'
 </script>
@@ -85,7 +88,7 @@ const fmt = (iso) => iso ? new Date(iso.length === 10 ? iso + 'T12:00:00' : iso)
             <p v-if="r.response_text" class="text-body-2 text-medium-emphasis mb-1"><strong>{{ r.resolution_label }}:</strong> {{ r.response_text }}</p>
             <div class="d-flex flex-wrap ga-2 mt-2">
               <template v-if="r.status === 'received'">
-                <v-btn size="small" color="primary" variant="flat" @click="openDialog(r, 'respond')">Responder</v-btn>
+                <v-btn size="small" color="primary" variant="flat" v-contexto:solicitud @click="openDialog(r, 'respond')">Responder</v-btn>
                 <v-btn v-if="!r.extended" size="small" variant="outlined" @click="openDialog(r, 'extend')">Ampliar plazo</v-btn>
               </template>
               <v-btn v-if="r.status === 'answered'" size="small" color="success" variant="flat" @click="openDialog(r, 'complete')">Marcar como cumplida</v-btn>

@@ -1,5 +1,8 @@
 <script setup>
 import { computed, watch, onMounted } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -82,19 +85,19 @@ watch([sdg, fpp, trimester], ([s, f, t]) => {
 });
 
 const mpfOptions = [
-    { title: 'Ninguno', value: '' },
-    { title: 'DIU', value: 'DIU' },
-    { title: 'Implante', value: 'Implante' },
-    { title: 'OTB', value: 'OTB' },
-    { title: 'Hormonal oral', value: 'Hormonal oral' },
-    { title: 'Hormonal inyectable', value: 'Hormonal inyectable' },
-    { title: 'Preservativo', value: 'Preservativo' },
-    { title: 'Otro', value: 'Otro' },
+    { title: tr('Ninguno'), value: '' },
+    { title: tr('DIU'), value: 'DIU' },
+    { title: tr('Implante'), value: 'Implante' },
+    { title: tr('OTB'), value: 'OTB' },
+    { title: tr('Hormonal oral'), value: 'Hormonal oral' },
+    { title: tr('Hormonal inyectable'), value: 'Hormonal inyectable' },
+    { title: tr('Preservativo'), value: 'Preservativo' },
+    { title: tr('Otro'), value: 'Otro' },
 ];
 
 const ciclosOptions = [
-    { title: 'S\u00ed', value: true },
-    { title: 'No', value: false },
+    { title: tr('S\u00ed'), value: true },
+    { title: tr('No'), value: false },
 ];
 </script>
 

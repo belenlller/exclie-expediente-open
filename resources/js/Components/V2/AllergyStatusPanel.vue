@@ -1,5 +1,8 @@
 <script setup>
 import { computed, watch } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 // Alergias en la consulta (auditoría calidad 2026-10-02: 0.6 % de pacientes con alergias registradas).
 // - Sin alergias registradas: propone "Niega alergias" ya seleccionado; el médico lo cambia a
@@ -14,17 +17,17 @@ const hasRegistered = computed(() => props.allergyState?.status === 'present');
 
 const SEVERITY_COLOR = { LEVE: 'warning', MODERADA: 'orange', GRAVE: 'error', ANAFILAXIA: 'purple' };
 const typeOptions = [
-    { title: 'Medicamento', value: 'MEDICAMENTO' },
-    { title: 'Alimento', value: 'ALIMENTO' },
-    { title: 'Ambiental', value: 'AMBIENTAL' },
-    { title: 'Látex', value: 'LATEX' },
-    { title: 'Otro', value: 'OTRO' },
+    { title: tr('Medicamento'), value: 'MEDICAMENTO' },
+    { title: tr('Alimento'), value: 'ALIMENTO' },
+    { title: tr('Ambiental'), value: 'AMBIENTAL' },
+    { title: tr('Látex'), value: 'LATEX' },
+    { title: tr('Otro'), value: 'OTRO' },
 ];
 const severityOptions = [
-    { title: 'Leve', value: 'LEVE' },
-    { title: 'Moderada', value: 'MODERADA' },
-    { title: 'Grave', value: 'GRAVE' },
-    { title: 'Anafilaxia', value: 'ANAFILAXIA' },
+    { title: tr('Leve'), value: 'LEVE' },
+    { title: tr('Moderada'), value: 'MODERADA' },
+    { title: tr('Grave'), value: 'GRAVE' },
+    { title: tr('Anafilaxia'), value: 'ANAFILAXIA' },
 ];
 
 function emptyRow() {
@@ -66,20 +69,20 @@ function removeRow(index) {
 const provenanceText = computed(() => {
     const p = props.allergyState?.provenance;
     if (!p) return '';
-    if (p.source === 'antecedente') return 'Según antecedentes del expediente';
+    if (p.source === 'antecedente') return tr('Según antecedentes del expediente');
     if (p.source === 'paciente') {
         const when = p.recorded_at
             ? ` el ${new Date(p.recorded_at).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' })}`
             : '';
-        return `Declarado por el paciente en su historia clínica${when}: confírmalo`;
+        return tr`Declarado por el paciente en su historia clínica${when}: confírmalo`;
     }
     const parts = [];
     if (p.recorded_by) parts.push(p.recorded_by);
-    if (p.consultation_id) parts.push(`consulta #${p.consultation_id}`);
+    if (p.consultation_id) parts.push(tr`consulta #${p.consultation_id}`);
     if (p.recorded_at) {
         parts.push(new Date(p.recorded_at).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' }));
     }
-    return parts.length ? `Registrado por ${parts.join(' · ')}` : '';
+    return parts.length ? tr`Registrado por ${parts.join(' · ')}` : '';
 });
 
 const missingAllergen = computed(() =>

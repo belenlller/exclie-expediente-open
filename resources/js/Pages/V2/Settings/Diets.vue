@@ -3,6 +3,9 @@ import { ref } from 'vue'
 import { Head, useForm, router } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   organization: { type: Object, required: true },
@@ -19,10 +22,10 @@ async function requestPremium() {
   requestingPremium.value = true
   try {
     await window.axios.post(route('settings.diets.smae-premium.request'))
-    snackbar.showSuccess('Solicitud enviada. Te contactaremos pronto.')
+    snackbar.showSuccess(tr('Solicitud enviada. Te contactaremos pronto.'))
     router.reload({ only: ['organization'] })
   } catch (e) {
-    snackbar.showError(e.response?.data?.message || 'No se pudo enviar la solicitud.')
+    snackbar.showError(e.response?.data?.message || tr('No se pudo enviar la solicitud.'))
   } finally {
     requestingPremium.value = false
   }
@@ -31,14 +34,14 @@ async function requestPremium() {
 function save() {
   form.patch(route('settings.diets.update'), {
     preserveScroll: true,
-    onSuccess: () => snackbar.showSuccess('Configuracion actualizada'),
+    onSuccess: () => snackbar.showSuccess(tr('Configuracion actualizada')),
   })
 }
 
 const adminLinks = [
-  { label: 'Ingredientes', icon: 'mdi-food-apple', route: 'v2.settings.diets.ingredients' },
-  { label: 'Plantillas de Dieta', icon: 'mdi-book-open-variant', route: 'v2.settings.diets.recipes' },
-  { label: 'Planes Guardados', icon: 'mdi-calendar-check-outline', route: 'v2.settings.diets.plans' },
+  { label: tr('Ingredientes'), icon: 'mdi-food-apple', route: 'v2.settings.diets.ingredients' },
+  { label: tr('Plantillas de Dieta'), icon: 'mdi-book-open-variant', route: 'v2.settings.diets.recipes' },
+  { label: tr('Planes Guardados'), icon: 'mdi-calendar-check-outline', route: 'v2.settings.diets.plans' },
 ]
 </script>
 

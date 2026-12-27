@@ -3,6 +3,9 @@ import { Head, router } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import EmptyState from '@/Components/V2/EmptyState.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr, trEn } = useLocale()
 
 const props = defineProps({
   shares: { type: Object, required: true },
@@ -12,12 +15,12 @@ const props = defineProps({
 const snackbar = useSnackbar()
 
 const categoryLabels = {
-  diagnoses: 'Diagnosticos',
-  studies: 'Estudios',
-  prescriptions: 'Recetas',
-  antecedents: 'Antecedentes',
-  study_links: 'Enlaces',
-  orders: 'Solicitudes',
+  diagnoses: tr('Diagnosticos'),
+  studies: tr('Estudios'),
+  prescriptions: trEn('portal')('Recetas'),
+  antecedents: tr('Antecedentes'),
+  study_links: tr('Enlaces'),
+  orders: tr('Solicitudes'),
 }
 
 function getCategoryLabels(categories) {
@@ -41,7 +44,7 @@ function viewPatientInfo(share) {
 function acceptInvitation(share) {
   router.post(route('patient-share.accept', share.id), {}, {
     preserveScroll: true,
-    onSuccess: () => snackbar.showSuccess('Invitacion aceptada correctamente'),
+    onSuccess: () => snackbar.showSuccess(tr('Invitacion aceptada correctamente')),
   })
 }
 </script>

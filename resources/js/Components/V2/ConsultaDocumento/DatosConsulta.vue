@@ -1,5 +1,8 @@
 <script setup>
 import { computed, ref } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 // Renglón bajo el título: fecha y hora, tipo de visita, servicio y costo. Un toque abre los mismos campos que
 // «Información básica» de la pantalla de hoy. El tipo de visita se elige entre los dos valores que el servidor
@@ -16,11 +19,11 @@ const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'o
 
 const fecha = computed(() => {
     const m = String(props.form.consulted_at || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
-    if (!m) return 'Sin fecha';
+    if (!m) return tr('Sin fecha');
     const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
     return `${DIAS[d.getDay()]} ${Number(m[3])} ${MESES[Number(m[2]) - 1]} ${m[1]} · ${m[4]}:${m[5]}`;
 });
-const tipo = computed(() => ({ PRIMERA_VEZ: 'Primera vez', SUBSECUENTE: 'Subsecuente' }[props.form.visit_kind] ?? 'Tipo de visita'));
+const tipo = computed(() => ({ PRIMERA_VEZ: tr('Primera vez'), SUBSECUENTE: tr('Subsecuente') }[props.form.visit_kind] ?? tr('Tipo de visita')));
 const servicio = computed(() => props.services.find((s) => s.id === props.form.service_id)?.name ?? null);
 const costo = computed(() => {
     const n = Number(props.form.consult_charge);

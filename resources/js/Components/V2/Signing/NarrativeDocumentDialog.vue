@@ -5,6 +5,9 @@
  */
 import { computed, reactive, ref, watch } from 'vue'
 import SignDocumentButton from './SignDocumentButton.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
@@ -15,9 +18,9 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue', 'issued'])
 
 const CONFIG = {
-  informe: { title: 'Informe médico', result: 'Informe firmado' },
-  referencia: { title: 'Referencia / contrarreferencia', result: 'Referencia firmada' },
-  constancia: { title: 'Constancia médica', result: 'Constancia firmada' },
+  informe: { title: tr('Informe médico'), result: tr('Informe firmado') },
+  referencia: { title: tr('Referencia / contrarreferencia'), result: tr('Referencia firmada') },
+  constancia: { title: tr('Constancia médica'), result: tr('Constancia firmada') },
 }
 const config = computed(() => CONFIG[props.type])
 
@@ -80,7 +83,7 @@ const err = (k) => errors.value[k]?.[0]
         </template>
 
         <template v-else-if="type === 'referencia'">
-          <v-btn-toggle v-model="form.modalidad" mandatory color="primary" variant="outlined" density="comfortable" class="mb-4">
+          <v-btn-toggle v-model="form.modalidad" mandatory color="primary" variant="outlined" density="comfortable" class="mb-4" v-contexto:envio>
             <v-btn value="referencia">Referencia</v-btn>
             <v-btn value="contrarreferencia">Contrarreferencia</v-btn>
           </v-btn-toggle>

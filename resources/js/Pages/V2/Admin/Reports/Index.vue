@@ -15,6 +15,9 @@ import {
   Tooltip,
   Filler,
 } from 'chart.js'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Filler)
 
@@ -31,13 +34,13 @@ const chartConfig = computed(() =>
   lineConfig({
     labels: props.monthly_chart.labels,
     data: props.monthly_chart.data,
-    label: 'Ingresos',
+    label: tr('Ingresos'),
     colorKey: 'primary',
     fill: true,
     optionOverrides: {
       tooltip: {
         callbacks: {
-          label: (ctx) => `Ingresos: ${currencyFormatter(ctx.parsed.y)}`,
+          label: (ctx) => tr`Ingresos: ${currencyFormatter(ctx.parsed.y)}`,
         },
       },
       yAxis: {
@@ -52,22 +55,22 @@ function formatPrice(value) {
 }
 
 const kpis = computed(() => [
-  { label: 'Ingresos Totales', value: formatPrice(props.stats.income_total || 0), icon: 'mdi-cash-multiple', color: 'success' },
-  { label: 'Ingresos este Mes', value: formatPrice(props.stats.income_month || 0), icon: 'mdi-calendar-month', color: 'primary' },
-  { label: 'Recibos este Mes', value: props.stats.receipts_count || 0, icon: 'mdi-receipt-text', color: 'warning' },
+  { label: tr('Ingresos Totales'), value: formatPrice(props.stats.income_total || 0), icon: 'mdi-cash-multiple', color: 'success' },
+  { label: tr('Ingresos este Mes'), value: formatPrice(props.stats.income_month || 0), icon: 'mdi-calendar-month', color: 'primary' },
+  { label: tr('Recibos este Mes'), value: props.stats.receipts_count || 0, icon: 'mdi-receipt-text', color: 'warning' },
 ])
 
 const serviceHeaders = [
-  { title: 'Servicio', key: 'description' },
-  { title: 'Cantidad', key: 'quantity', width: 100, align: 'center' },
-  { title: 'Ingresos', key: 'revenue', width: 150, align: 'end' },
+  { title: tr('Servicio'), key: 'description' },
+  { title: tr('Cantidad'), key: 'quantity', width: 100, align: 'center' },
+  { title: tr('Ingresos'), key: 'revenue', width: 150, align: 'end' },
 ]
 
 const receiptHeaders = [
-  { title: 'Folio', key: 'folio', width: 120 },
-  { title: 'Paciente', key: 'patient_name' },
-  { title: 'Fecha', key: 'issued_at', width: 120 },
-  { title: 'Total', key: 'total_amount', width: 140, align: 'end' },
+  { title: tr('Folio'), key: 'folio', width: 120 },
+  { title: tr('Paciente'), key: 'patient_name' },
+  { title: tr('Fecha'), key: 'issued_at', width: 120 },
+  { title: tr('Total'), key: 'total_amount', width: 140, align: 'end' },
   { title: '', key: 'actions', sortable: false, width: 60 },
 ]
 

@@ -336,6 +336,9 @@
 import { computed, ref } from 'vue'
 import { matchesSearch } from '@/Utils/searchText'
 import { Head, Link, useForm } from '@inertiajs/vue3'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   users: Array,
@@ -343,10 +346,10 @@ const props = defineProps({
 
 // --- Navigation tabs ---
 const adminTabs = [
-  { name: 'dashboard', label: 'Dashboard', icon: 'mdi-view-dashboard', href: route('v2.admin.ai-credits.dashboard') },
-  { name: 'users', label: 'Usuarios', icon: 'mdi-account-group', href: route('v2.admin.ai-credits.users') },
-  { name: 'models', label: 'Modelos', icon: 'mdi-robot', href: route('v2.admin.ai-credits.models') },
-  { name: 'profitability', label: 'Rentabilidad', icon: 'mdi-chart-areaspline', href: route('v2.admin.ai-credits.profitability') },
+  { name: 'dashboard', label: tr('Dashboard'), icon: 'mdi-view-dashboard', href: route('v2.admin.ai-credits.dashboard') },
+  { name: 'users', label: tr('Usuarios'), icon: 'mdi-account-group', href: route('v2.admin.ai-credits.users') },
+  { name: 'models', label: tr('Modelos'), icon: 'mdi-robot', href: route('v2.admin.ai-credits.models') },
+  { name: 'profitability', label: tr('Rentabilidad'), icon: 'mdi-chart-areaspline', href: route('v2.admin.ai-credits.profitability') },
 ]
 
 function isCurrentPage(name) {
@@ -358,14 +361,14 @@ const search = ref('')
 
 // --- Table headers ---
 const headers = [
-  { title: 'Nombre', key: 'name' },
-  { title: 'Email', key: 'email' },
-  { title: 'Saldo', key: 'balance', align: 'end' },
+  { title: tr('Nombre'), key: 'name' },
+  { title: tr('Email'), key: 'email' },
+  { title: tr('Saldo'), key: 'balance', align: 'end' },
   { title: 'Grace limit', key: 'grace_limit', align: 'end' },
-  { title: 'Peticiones 30d', key: 'peticiones_30d', align: 'end' },
-  { title: 'Creditos 30d', key: 'creditos_30d', align: 'end' },
-  { title: 'Costo USD 30d', key: 'costo_usd_30d', align: 'end' },
-  { title: 'Acciones', key: 'actions', sortable: false },
+  { title: tr('Peticiones 30d'), key: 'peticiones_30d', align: 'end' },
+  { title: tr('Creditos 30d'), key: 'creditos_30d', align: 'end' },
+  { title: tr('Costo USD 30d'), key: 'costo_usd_30d', align: 'end' },
+  { title: tr('Acciones'), key: 'actions', sortable: false },
 ]
 
 // Filtro local sin distinguir acentos (el de Vuetify sí los distingue), sobre las mismas columnas

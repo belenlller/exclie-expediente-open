@@ -1,6 +1,9 @@
 <script setup>
 import { ref, reactive, computed } from 'vue';
 import { router } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     images: { type: Array, default: () => [] },
@@ -27,7 +30,7 @@ const groupedImages = computed(() => {
     props.images.forEach((image) => {
         const dateKey = image.consultation?.consulted_at
             ? formatDate(image.consultation.consulted_at)
-            : 'Sin fecha';
+            : tr('Sin fecha');
 
         if (!groups[dateKey]) {
             groups[dateKey] = [];
@@ -36,8 +39,8 @@ const groupedImages = computed(() => {
     });
 
     return Object.entries(groups).sort((a, b) => {
-        if (a[0] === 'Sin fecha') return 1;
-        if (b[0] === 'Sin fecha') return -1;
+        if (a[0] === tr('Sin fecha')) return 1;
+        if (b[0] === tr('Sin fecha')) return -1;
         return new Date(b[0]) - new Date(a[0]);
     });
 });
@@ -47,11 +50,11 @@ const allImages = computed(() => {
         id: image.id,
         src: image.url,
         thumbnail: image.thumbnail_url || image.url,
-        alt: image.notes || (isVideo(image) ? 'Video clínico' : 'Foto clínica'),
+        alt: image.notes || (isVideo(image) ? tr('Video clínico') : tr('Foto clínica')),
         title: image.notes || '',
         date: image.consultation?.consulted_at
             ? formatDate(image.consultation.consulted_at)
-            : 'Sin fecha',
+            : tr('Sin fecha'),
         consultationId: image.consultation?.id,
         createdAt: image.created_at,
         mediaType: isVideo(image) ? 'video' : 'image',

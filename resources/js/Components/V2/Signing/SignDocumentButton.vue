@@ -8,6 +8,9 @@
 import { ref } from 'vue'
 import axios from 'axios'
 import { Link } from '@inertiajs/vue3'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   url: { type: String, required: true },
@@ -55,7 +58,7 @@ async function issue() {
     if (e.response?.status === 423) {
       unlockDialog.value = true
     } else {
-      error.value = firstError(e, 'No se pudo firmar el documento.')
+      error.value = firstError(e, tr('No se pudo firmar el documento.'))
       needsCertificate.value = /Primero sube tu e\.firma/.test(error.value)
       emit('failed', e.response?.data?.errors || {})
     }
@@ -73,7 +76,7 @@ async function unlockAndIssue() {
     password.value = ''
     await issue()
   } catch (e) {
-    unlockError.value = firstError(e, 'No se pudo desbloquear la firma.')
+    unlockError.value = firstError(e, tr('No se pudo desbloquear la firma.'))
     if (/Primero sube tu e\.firma/.test(unlockError.value)) {
       unlockDialog.value = false
       needsCertificate.value = true
@@ -98,7 +101,7 @@ defineExpose({ issue, loading })
       :loading="loading"
       :disabled="disabled"
       @click="issue"
-    >{{ label }}</v-btn>
+    >{{ tr(label) }}</v-btn>
 
     <v-snackbar :model-value="!!error" color="error" timeout="8000" @update:model-value="error = ''">
       {{ error }}
@@ -135,7 +138,7 @@ defineExpose({ issue, loading })
 
     <v-dialog v-model="resultDialog" max-width="480">
       <v-card rounded="lg">
-        <v-card-title class="text-h6">{{ resultTitle }}</v-card-title>
+        <v-card-title class="text-h6">{{ tr(resultTitle) }}</v-card-title>
         <v-card-text>
           <p class="text-body-2 mb-3">Se abrió el PDF con el código QR. Quien lo reciba puede verificarlo escaneándolo.</p>
           <v-list density="compact">

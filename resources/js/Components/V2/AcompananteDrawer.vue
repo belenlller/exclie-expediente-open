@@ -16,6 +16,9 @@ function renderMarkdown(text) {
 
 import { activeAssistantDrawer } from '@/composables/useAssistantDrawers';
 import { useT } from '@/i18n';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const page = usePage();
 const { t } = useT();
@@ -232,7 +235,7 @@ async function send() {
       creditsExhausted.value = true
       credits.value = body.balance ?? 0
       assistant.text = ''
-      assistant.error = body.message || 'Se te agotaron tus créditos Exclie.'
+      assistant.error = body.message || tr('Se te agotaron tus créditos Exclie.')
       messages.value.splice(messages.value.length - 1, 1) // quita burbuja vacía
       messages.value.push({ role: 'assistant', text: '', error: assistant.error })
       return
@@ -251,7 +254,7 @@ async function send() {
 
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
-      throw new Error(body.message || `Error ${res.status}`);
+      throw new Error(body.message || tr`Error ${res.status}`);
     }
 
     const contentType = res.headers.get('Content-Type') || '';
@@ -297,7 +300,7 @@ async function send() {
             assistant.text += event.delta;
             scrollDown();
           } else if (event.type === 'error') {
-            assistant.error = event.message || 'Hubo un problema. Intenta de nuevo.';
+            assistant.error = event.message || tr('Hubo un problema. Intenta de nuevo.');
           }
         } catch { /* evento no-JSON: ignorar */ }
       }

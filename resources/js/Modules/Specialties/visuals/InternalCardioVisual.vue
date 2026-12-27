@@ -1,5 +1,8 @@
 <script setup>
 import { computed } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -44,27 +47,27 @@ function updateEntry(index, field, value) {
 }
 
 const svHeaders = [
-    { title: 'Fecha', key: 'fecha', sortable: false },
-    { title: 'TA Sist.', key: 'ta_s', sortable: false },
-    { title: 'TA Diast.', key: 'ta_d', sortable: false },
-    { title: 'FC', key: 'fc', sortable: false },
-    { title: 'Peso (kg)', key: 'peso', sortable: false },
+    { title: tr('Fecha'), key: 'fecha', sortable: false },
+    { title: tr('TA Sist.'), key: 'ta_s', sortable: false },
+    { title: tr('TA Diast.'), key: 'ta_d', sortable: false },
+    { title: tr('FC'), key: 'fc', sortable: false },
+    { title: tr('Peso (kg)'), key: 'peso', sortable: false },
     { title: '', key: 'actions', sortable: false, align: 'center', width: 60 },
 ];
 
 const ritmoOptions = [
-    { title: 'Sinusal', value: 'sinusal' },
-    { title: 'Fibrilaci\u00f3n auricular', value: 'fa' },
-    { title: 'Flutter auricular', value: 'flutter' },
-    { title: 'Taquicardia SV', value: 'taquicardia_sv' },
-    { title: 'Bradicardia sinusal', value: 'bradicardia_sinusal' },
-    { title: 'Otro', value: 'otro' },
+    { title: tr('Sinusal'), value: 'sinusal' },
+    { title: tr('Fibrilaci\u00f3n auricular'), value: 'fa' },
+    { title: tr('Flutter auricular'), value: 'flutter' },
+    { title: tr('Taquicardia SV'), value: 'taquicardia_sv' },
+    { title: tr('Bradicardia sinusal'), value: 'bradicardia_sinusal' },
+    { title: tr('Otro'), value: 'otro' },
 ];
 
 const ejeOptions = [
-    { title: 'Normal', value: 'normal' },
-    { title: 'Desviado izquierda', value: 'desviado_izquierda' },
-    { title: 'Desviado derecha', value: 'desviado_derecha' },
+    { title: tr('Normal'), value: 'normal' },
+    { title: tr('Desviado izquierda'), value: 'desviado_izquierda' },
+    { title: tr('Desviado derecha'), value: 'desviado_derecha' },
 ];
 </script>
 

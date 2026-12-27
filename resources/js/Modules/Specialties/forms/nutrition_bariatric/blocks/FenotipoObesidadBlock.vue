@@ -2,6 +2,9 @@
 import { ref, computed } from 'vue';
 import axios from 'axios';
 import { useBlockModel } from './useBlockModel.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue:    { type: Object, default: () => ({}) },
@@ -128,8 +131,8 @@ function dismissSuggestion() {
                             <v-checkbox
                                 :model-value="!!getDeep('fenotipos', f.key, false)"
                                 @update:model-value="(v) => onCheckboxChange(f.key, v)"
-                                :label="f.label"
-                                :hint="f.hint"
+                                :label="tr(f.label)"
+                                :hint="tr(f.hint)"
                                 persistent-hint
                                 density="compact"
                                 hide-details="auto"
@@ -187,7 +190,7 @@ function dismissSuggestion() {
                         size="x-small"
                         start
                     >mdi-star</v-icon>
-                    {{ labelByKey[key] || key }}
+                    {{ tr(labelByKey[key] || key) }}
                 </v-chip>
             </div>
 

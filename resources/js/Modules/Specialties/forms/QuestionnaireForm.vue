@@ -2,6 +2,9 @@
 import { computed, onMounted, ref } from 'vue';
 import QuestionnaireItems from '@/Components/V2/Questionnaire/QuestionnaireItems.vue';
 import { suggestedStart } from '@/composables/useQuestionnaireScale';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 /**
  * Formulario data-driven del motor de cuestionarios clínicos (instrumento de demostración del repositorio).
@@ -75,7 +78,7 @@ onMounted(async () => {
         }
         if (Object.keys(init).length) patch(init);
     } catch (e) {
-        loadError.value = 'No se pudo cargar el instrumento. Verifica tu sesión e inténtalo de nuevo.';
+        loadError.value = tr('No se pudo cargar el instrumento. Verifica tu sesión e inténtalo de nuevo.');
     } finally {
         loading.value = false;
     }

@@ -48,6 +48,9 @@
 </template>
 
 <script setup>
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 defineProps({
   antecedents: {
     type: Array,
@@ -84,19 +87,19 @@ const typeColor = (type) => {
 const formatType = (type) => {
   const map = {
     // Plural (legacy)
-    PATOLOGICOS: 'PATOLÓGICOS',
-    NO_PATOLOGICOS: 'NO PATOLÓGICOS',
-    QUIRURGICOS: 'QUIRÚRGICOS',
-    ALERGICOS: 'ALÉRGICOS',
-    FAMILIARES: 'FAMILIARES',
+    PATOLOGICOS: tr('PATOLÓGICOS'),
+    NO_PATOLOGICOS: tr('NO PATOLÓGICOS'),
+    QUIRURGICOS: tr('QUIRÚRGICOS'),
+    ALERGICOS: tr('ALÉRGICOS'),
+    FAMILIARES: tr('FAMILIARES'),
     // Singular (actual DB values)
-    PATOLOGICO: 'PATOLÓGICO',
-    NO_PATOLOGICO: 'NO PATOLÓGICO',
-    QUIRURGICO: 'QUIRÚRGICO',
-    ALERGICO: 'ALÉRGICO',
-    FAMILIAR: 'FAMILIAR',
-    GINECOLOGICO: 'GINECOLÓGICO',
-    HEREDOFAMILIAR: 'HEREDOFAMILIAR',
+    PATOLOGICO: tr('PATOLÓGICO'),
+    NO_PATOLOGICO: tr('NO PATOLÓGICO'),
+    QUIRURGICO: tr('QUIRÚRGICO'),
+    ALERGICO: tr('ALÉRGICO'),
+    FAMILIAR: tr('FAMILIAR'),
+    GINECOLOGICO: tr('GINECOLÓGICO'),
+    HEREDOFAMILIAR: tr('HEREDOFAMILIAR'),
   }
   return map[type] || type
 }

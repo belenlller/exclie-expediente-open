@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, onUnmounted } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 interface Props {
   maxDurationSeconds?: number;
@@ -75,7 +78,7 @@ async function startRecording() {
     }, 1000);
   } catch (error) {
     console.error('Error starting recording:', error);
-    alert('No se pudo iniciar la grabación. Revisa los permisos del micrófono.');
+    alert(tr('No se pudo iniciar la grabación. Revisa los permisos del micrófono.'));
   }
 }
 

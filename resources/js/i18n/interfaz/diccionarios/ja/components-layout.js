@@ -1,0 +1,31 @@
+// 日本語はAI翻訳で、継続的に改善しています。
+// Idioma «ja», área «components-layout».
+// Llave: la frase en español tal como la registra tools/i18n/extraer.mjs (tools/i18n/MECANISMO.md).
+export default {
+    'Registrar nuevo paciente': '新しい患者を登録',
+    'Buscar paciente por nombre, teléfono o CURP': '氏名・電話番号・CURPで患者を検索',
+    'Cerrar búsqueda': '検索を閉じる',
+    'Ver todos los resultados': 'すべての結果を表示',
+    'Menú de la cuenta': 'アカウントメニュー',
+    'Créditos de IA': 'AIクレジット',
+    'Consultando saldo...': '残高を確認中…',
+    'saldo negativo': 'マイナス残高',
+    'saldo crítico': '残高がごくわずか',
+    'saldo bajo': '残高が少なめ',
+    'Modo claro': 'ライトモード',
+    'Modo oscuro': 'ダークモード',
+    'Fondo animado': 'アニメーション背景',
+    'Apagado: tu equipo pide menos movimiento': 'オフ：端末の設定で動きを減らしています',
+    'Sakura': '桜',
+    'Lluvia': '雨',
+    'Partículas IA': 'AIパーティクル',
+    'Desactivado': 'オフ',
+    'Sala de juegos': 'ゲームルーム',
+    'Particulas AI': 'AIパーティクル',
+    'Animacion: {0}': 'アニメーション：{0}',
+    'Revisar Plantillas': 'テンプレートの確認',
+    'Modo Claro': 'ライトモード',
+    'Modo Oscuro': 'ダークモード',
+    '«{0}» · Enter': '「{0}」・Enter',
+    'Exclie Studio · Premier IA': 'Exclie Studio・プレミアAI',
+};

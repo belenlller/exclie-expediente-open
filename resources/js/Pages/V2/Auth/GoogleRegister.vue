@@ -1,6 +1,9 @@
 <script setup>
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3'
 import AuthShell from '@/Components/V2/Auth/AuthShell.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 // "¿Cómo usarás Exclie?" — tras entrar con Google con un correo nuevo. La cuenta
 // NO existe todavía: se crea al elegir perfil y aceptar el aviso de privacidad.
@@ -12,8 +15,8 @@ const props = defineProps({
 const page = usePage()
 
 const perfiles = [
-  { value: 'medico', title: 'Soy médico', subtitle: 'Expediente clínico, agenda, recetas y tu propio consultorio.', icon: 'mdi-stethoscope', color: 'primary' },
-  { value: 'paciente', title: 'Soy paciente', subtitle: 'Tu expediente personal, tus consultas, recetas y estudios.', icon: 'mdi-account-heart', color: 'secondary' },
+  { value: 'medico', title: tr('Soy médico'), subtitle: tr('Expediente clínico, agenda, recetas y tu propio consultorio.'), icon: 'mdi-stethoscope', color: 'primary' },
+  { value: 'paciente', title: tr('Soy paciente'), subtitle: tr('Tu expediente personal, tus consultas, recetas y estudios.'), icon: 'mdi-account-heart', color: 'secondary' },
 ]
 
 const form = useForm({

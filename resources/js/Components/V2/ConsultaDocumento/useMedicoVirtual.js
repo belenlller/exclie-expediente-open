@@ -1,5 +1,6 @@
 import { ref } from 'vue';
 import axios from 'axios';
+import { tr } from '@/i18n/interfaz/index.js';
 
 /**
  * Médico Virtual dentro de la captura, igual que la pestaña «Asistente IA» de ConsultationFormV2: pregunta por
@@ -14,7 +15,7 @@ export function useMedicoVirtual(form, patientId) {
     async function consultar() {
         const question = String(pregunta.value || '').trim();
         if (!question) {
-            error.value = 'Escribe una pregunta para el Médico Virtual.';
+            error.value = tr('Escribe una pregunta para el Médico Virtual.');
             respuesta.value = '';
             return;
         }
@@ -36,7 +37,7 @@ export function useMedicoVirtual(form, patientId) {
                     form.virtual_doctor_notes = entry + (form.virtual_doctor_notes || '');
                 }
             } else {
-                error.value = res?.data?.error || 'No se pudo obtener respuesta del Médico Virtual.';
+                error.value = res?.data?.error || tr('No se pudo obtener respuesta del Médico Virtual.');
             }
         } catch (e) {
             error.value = e?.response?.data?.error || 'Error al comunicarse con el Médico Virtual.';

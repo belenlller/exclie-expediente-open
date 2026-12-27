@@ -1,6 +1,7 @@
 // resources/js/composables/useConfirmDialog.js
 
 import { ref, readonly } from 'vue'
+import { tr } from '../i18n/interfaz/index.js'
 
 // Estado global compartido (singleton) — un solo v-dialog en LayoutV2.vue
 const isOpen = ref(false)
@@ -31,10 +32,10 @@ export function useConfirmDialog() {
    * @returns {Promise<boolean>} - true si confirmó, false si canceló
    */
   function confirm(options = {}) {
-    message.value = options.message || '¿Estás seguro?'
-    title.value = options.title || 'Confirmar'
-    confirmText.value = options.confirmText || 'Sí, eliminar'
-    cancelText.value = options.cancelText || 'Cancelar'
+    message.value = options.message || tr('¿Estás seguro?')
+    title.value = options.title || tr('Confirmar')
+    confirmText.value = options.confirmText || tr('Sí, eliminar')
+    cancelText.value = options.cancelText || tr('Cancelar')
     confirmColor.value = options.confirmColor || 'error'
     confirmIcon.value = options.confirmIcon || ''
     dialogIcon.value = options.icon || 'mdi-alert'
@@ -60,9 +61,9 @@ export function useConfirmDialog() {
    */
   function confirmDelete(itemName) {
     return confirm({
-      message: `¿Estás seguro de eliminar "${itemName}"?`,
-      title: 'Confirmar eliminación',
-      confirmText: 'Sí, eliminar',
+      message: tr`¿Estás seguro de eliminar "${itemName}"?`,
+      title: tr('Confirmar eliminación'),
+      confirmText: tr('Sí, eliminar'),
       confirmColor: 'error',
       icon: 'mdi-delete-alert',
     })

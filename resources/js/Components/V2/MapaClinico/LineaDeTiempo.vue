@@ -20,6 +20,9 @@ import {
     CARRILES_ESTUDIO, SIGNOS, encendidos, coincide, num, nombreDe, normal, textosDeDx, textosDeTx, textosDeEstudio,
     visitaCoincide,
 } from './datos.js'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     idx: { type: Object, required: true },
@@ -113,25 +116,25 @@ const grupos = computed(() => {
         key: d.key, tipo: 'dx', nombre: d.label, titulo: d.code ? `${d.code} · ${d.label}` : d.label,
         textos: textosDeDx(d), dx: d,
     }))
-    if (dx.length) out.push({ id: 'dx', titulo: 'Diagnósticos', nota: 'deducido: de la primera a la última consulta en que se anotó', filas: dx })
+    if (dx.length) out.push({ id: 'dx', titulo: tr('Diagnósticos'), nota: tr('deducido: de la primera a la última consulta en que se anotó'), filas: dx })
 
     const tx = (m.treatment || []).map((t) => ({
-        key: t.key, tipo: 'tx', nombre: t.label, titulo: t.variants?.length > 1 ? `${t.label} (escrito de ${t.variants.length} formas)` : t.label,
+        key: t.key, tipo: 'tx', nombre: t.label, titulo: t.variants?.length > 1 ? tr`${t.label} (escrito de ${t.variants.length} formas)` : t.label,
         textos: textosDeTx(t), tx: t,
     }))
-    if (tx.length) out.push({ id: 'tx', titulo: 'Tratamiento', nota: 'deducido: tramo según la duración escrita; punto si no se pudo leer', filas: tx })
+    if (tx.length) out.push({ id: 'tx', titulo: tr('Tratamiento'), nota: tr('deducido: tramo según la duración escrita; punto si no se pudo leer'), filas: tx })
 
     const est = CARRILES_ESTUDIO.map((c) => {
         const lista = (m.studies || []).filter((s) => s.lane === c.lane)
-        return lista.length ? { key: c.key, tipo: 'seg', nombre: c.nombre, titulo: c.nombre, textos: [c.nombre, ...lista.flatMap((s) => textosDeEstudio(s, props.idx))], estudios: lista } : null
+        return lista.length ? { key: c.key, tipo: 'seg', nombre: tr(c.nombre), titulo: tr(c.nombre), textos: [c.nombre, ...lista.flatMap((s) => textosDeEstudio(s, props.idx))], estudios: lista } : null
     }).filter(Boolean)
-    if (est.length) out.push({ id: 'est', titulo: 'Estudios', nota: '', filas: est })
+    if (est.length) out.push({ id: 'est', titulo: tr('Estudios'), nota: '', filas: est })
 
     // Notas quirúrgicas (el mapa de antes las mostraba como nodo): una marca por consulta que la tiene.
     const cirugias = visitas.value.filter((v) => v.surgical_note)
     if (cirugias.length) {
-        out.push({ id: 'proc', titulo: 'Procedimientos', nota: '', filas: [{
-            key: 'proc:surgery', tipo: 'cirugia', nombre: 'Notas quirúrgicas', titulo: 'Notas quirúrgicas',
+        out.push({ id: 'proc', titulo: tr('Procedimientos'), nota: '', filas: [{
+            key: 'proc:surgery', tipo: 'cirugia', nombre: tr('Notas quirúrgicas'), titulo: tr('Notas quirúrgicas'),
             textos: ['Notas quirúrgicas', 'Cirugía', ...cirugias.flatMap((v) => [v.surgical_note.procedure || '', v.surgical_note.diagnosis || ''])],
             cirugias,
         }] })
@@ -139,9 +142,9 @@ const grupos = computed(() => {
 
     const sig = SIGNOS.map((sg) => {
         const serie = m.vitals?.[sg.serie] || []
-        return serie.length ? { key: sg.key, tipo: 'seg', nombre: `${sg.nombre} (${sg.unidad})`, titulo: `${sg.nombre} (${sg.unidad})`, textos: [sg.nombre], serie, signo: sg, alto: true } : null
+        return serie.length ? { key: sg.key, tipo: 'seg', nombre: `${tr(sg.nombre)} (${sg.unidad})`, titulo: `${tr(sg.nombre)} (${sg.unidad})`, textos: [sg.nombre], serie, signo: sg, alto: true } : null
     }).filter(Boolean)
-    if (sig.length) out.push({ id: 'sig', titulo: 'Signos', nota: '', filas: sig })
+    if (sig.length) out.push({ id: 'sig', titulo: tr('Signos'), nota: '', filas: sig })
 
     for (const g of out) {
         g.filas.forEach((f) => { f.apagada = apagada(f) })
@@ -208,15 +211,15 @@ const pintura = computed(() => {
             const p = { barras: [], puntos: [], recetas: [], hitos: [], cirugias: [], tendencia: null }
             if (f.tipo === 'dx') {
                 const b = barra(f.dx.start, f.dx.end)
-                if (b) p.barras.push({ ...b, clase: 'mct-barra--dx', titulo: `${f.nombre}: anotado del ${fechaCorta(dia(f.dx.start))} al ${fechaCorta(dia(f.dx.end))}` })
-                for (const d of f.dx.dates) if (seVe(d)) p.puntos.push({ left: pct(X(dia(d))), titulo: `${f.nombre}: anotado el ${fechaCorta(dia(d))}` })
+                if (b) p.barras.push({ ...b, clase: 'mct-barra--dx', titulo: tr`${f.nombre}: anotado del ${fechaCorta(dia(f.dx.start))} al ${fechaCorta(dia(f.dx.end))}` })
+                for (const d of f.dx.dates) if (seVe(d)) p.puntos.push({ left: pct(X(dia(d))), titulo: tr`${f.nombre}: anotado el ${fechaCorta(dia(d))}` })
             } else if (f.tipo === 'tx') {
                 for (const s of f.tx.segments) {
                     if (s.kind === 'duration') {
                         const b = barra(s.start, s.end)
-                        if (b) p.barras.push({ ...b, clase: 'mct-barra--tx', titulo: `${f.nombre}: del ${fechaCorta(dia(s.start))} al ${fechaCorta(dia(s.end))}, según la duración escrita` })
+                        if (b) p.barras.push({ ...b, clase: 'mct-barra--tx', titulo: tr`${f.nombre}: del ${fechaCorta(dia(s.start))} al ${fechaCorta(dia(s.end))}, según la duración escrita` })
                     } else if (seVe(s.start)) {
-                        p.recetas.push({ left: pct(X(dia(s.start))), titulo: `${f.nombre}: recetado el ${fechaCorta(dia(s.start))}; la duración escrita no se pudo leer` })
+                        p.recetas.push({ left: pct(X(dia(s.start))), titulo: tr`${f.nombre}: recetado el ${fechaCorta(dia(s.start))}; la duración escrita no se pudo leer` })
                     }
                 }
             } else if (f.estudios) {
@@ -232,7 +235,7 @@ const pintura = computed(() => {
             } else if (f.cirugias) {
                 for (const v of f.cirugias) {
                     if (!seVe(v.date)) continue
-                    const que = v.surgical_note.procedure || v.surgical_note.diagnosis || 'Nota quirúrgica'
+                    const que = v.surgical_note.procedure || v.surgical_note.diagnosis || tr('Nota quirúrgica')
                     p.cirugias.push({ id: v.id, left: pct(X(dia(v.date))), titulo: `${fechaCorta(dia(v.date))}: ${que}`, sel: v.id === visSel.value })
                 }
             }
@@ -269,8 +272,8 @@ const cursorInfo = computed(() => {
     const t = cursor.value
     const lim9 = (12 / Math.max(1, anchoPista.value)) * (t1.value - t0.value)
     let cerca = ''
-    for (const s of mapa.value.studies || []) if (Math.abs(dia(s.date) - t) < lim9) cerca = s.out_of_range ? `${s.title}: valor fuera de rango` : s.title
-    visitas.value.forEach((v, k) => { if (Math.abs(dia(v.date) - t) < lim9) cerca = `Visita ${k + 1} de ${visitas.value.length}` })
+    for (const s of mapa.value.studies || []) if (Math.abs(dia(s.date) - t) < lim9) cerca = s.out_of_range ? tr`${s.title}: valor fuera de rango` : s.title
+    visitas.value.forEach((v, k) => { if (Math.abs(dia(v.date) - t) < lim9) cerca = tr`Visita ${k + 1} de ${visitas.value.length}` })
     const xx = X(t)
     return { left: pct(xx), lado: xx > 68 ? 'd' : xx < 32 ? 'i' : 'c', texto: fechaCorta(t, anioHoy.value) + (cerca ? ` · ${cerca}` : '') }
 })
@@ -514,11 +517,11 @@ onBeforeUnmount(() => {
 })
 
 const pie = computed(() => {
-    if (reproduciendo.value) return 'Recorriendo la historia. Toca en cualquier parte para detenerla.'
+    if (reproduciendo.value) return tr('Recorriendo la historia. Toca en cualquier parte para detenerla.')
     const s = props.seleccion
-    if (s?.tipo === 'visita' && indiceSel.value >= 0) return `Visita ${indiceSel.value + 1} de ${visitas.value.length} · ← → o arrastra para recorrer`
-    if (s && (s.tipo === 'dx' || s.tipo === 'tx' || s.tipo === 'seg')) return `Encendido lo que se anotó en las mismas consultas que ${nombreDe(s.key, props.idx)}. Relación deducida de las consultas.`
-    return 'Arrastra sobre el tiempo para recorrer las visitas. Pellizca o usa Ctrl + rueda para acercar; doble clic acerca ahí. Toca un diagnóstico o un tratamiento para ver con qué se relaciona.'
+    if (s?.tipo === 'visita' && indiceSel.value >= 0) return tr`Visita ${indiceSel.value + 1} de ${visitas.value.length} · ← → o arrastra para recorrer`
+    if (s && (s.tipo === 'dx' || s.tipo === 'tx' || s.tipo === 'seg')) return tr`Encendido lo que se anotó en las mismas consultas que ${nombreDe(s.key, props.idx)}. Relación deducida de las consultas.`
+    return tr('Arrastra sobre el tiempo para recorrer las visitas. Pellizca o usa Ctrl + rueda para acercar; doble clic acerca ahí. Toca un diagnóstico o un tratamiento para ver con qué se relaciona.')
 })
 
 defineExpose({ detener, zoomTeclado, irAPeriodo })
@@ -534,7 +537,7 @@ defineExpose({ detener, zoomTeclado, irAPeriodo })
                     type="button"
                     :aria-pressed="periodoActivo(p.id)"
                     @click="irAPeriodo(p.id)"
-                >{{ p.texto }}</button>
+                >{{ tr(p.texto) }}</button>
             </div>
             <button
                 type="button"

@@ -1,5 +1,8 @@
 <script setup>
 import { useBlockModel } from './useBlockModel.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -8,15 +11,15 @@ const emit = defineEmits(['update:modelValue']);
 const { get, set } = useBlockModel(props, emit);
 
 const items = [
-    { key: 'dm2_prediabetes', label: 'DM2 / Prediabetes' },
-    { key: 'hta', label: 'HTA' },
-    { key: 'dislipidemia', label: 'Dislipidemia' },
-    { key: 'higado_graso', label: 'Hígado graso' },
-    { key: 'apnea_sueno', label: 'Apnea del sueño' },
-    { key: 'erge', label: 'ERGE' },
-    { key: 'sop', label: 'SOP' },
-    { key: 'hipotiroidismo', label: 'Hipotiroidismo' },
-    { key: 'hiperuricemia_gota', label: 'Hiperuricemia / Gota' },
+    { key: 'dm2_prediabetes', label: tr('DM2 / Prediabetes') },
+    { key: 'hta', label: tr('HTA') },
+    { key: 'dislipidemia', label: tr('Dislipidemia') },
+    { key: 'higado_graso', label: tr('Hígado graso') },
+    { key: 'apnea_sueno', label: tr('Apnea del sueño') },
+    { key: 'erge', label: tr('ERGE') },
+    { key: 'sop', label: tr('SOP') },
+    { key: 'hipotiroidismo', label: tr('Hipotiroidismo') },
+    { key: 'hiperuricemia_gota', label: tr('Hiperuricemia / Gota') },
 ];
 </script>
 

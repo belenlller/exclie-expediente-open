@@ -15,6 +15,9 @@ import axios from 'axios'
 import DermatomeBodyMap from './DermatomeBodyMap.vue'
 import DermatomeMarkList from './DermatomeMarkList.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   assessment: { type: Object, required: true },
@@ -43,7 +46,7 @@ const vistasVisibles = computed(() =>
   mdAndUp.value ? ['anterior', 'posterior'] : [vistaMovil.value]
 )
 
-const etiquetaVista = (v) => (v === 'anterior' ? 'Vista anterior' : 'Vista posterior')
+const etiquetaVista = (v) => (v === 'anterior' ? tr('Vista anterior') : tr('Vista posterior'))
 
 /** Cambiar la figura NO pierde las marcas: los códigos son los mismos. */
 const cambiarFigura = async (nueva) => {
@@ -56,7 +59,7 @@ const cambiarFigura = async (nueva) => {
     emit('updated', { figure: nueva })
   } catch (e) {
     figura.value = previa
-    snackbar.error('No se pudo cambiar la figura.')
+    snackbar.error(tr('No se pudo cambiar la figura.'))
   }
 }
 
@@ -75,7 +78,7 @@ const guardarNota = () => {
       emit('updated', { notes: nota.value })
       setTimeout(() => { notaGuardada.value = false }, 2500)
     } catch (e) {
-      snackbar.error('No se pudo guardar la nota.')
+      snackbar.error(tr('No se pudo guardar la nota.'))
     } finally {
       guardandoNota.value = false
     }

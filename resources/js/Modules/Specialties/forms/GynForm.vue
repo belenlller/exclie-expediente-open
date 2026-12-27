@@ -1,6 +1,9 @@
 <script setup>
 import DateTextField from '@/Components/V2/DateTextField.vue';
 import { computed, ref } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -50,12 +53,12 @@ function get(section, key, fallback = null) {
 }
 
 const examFields = [
-    ['mama_derecha', 'Mama derecha'],
-    ['mama_izquierda', 'Mama izquierda'],
-    ['genitales_externos', 'Genitales externos'],
-    ['vagina', 'Vagina'],
-    ['cervix', 'Cérvix'],
-    ['colposcopia', 'Colposcopía'],
+    ['mama_derecha', tr('Mama derecha')],
+    ['mama_izquierda', tr('Mama izquierda')],
+    ['genitales_externos', tr('Genitales externos')],
+    ['vagina', tr('Vagina')],
+    ['cervix', tr('Cérvix')],
+    ['colposcopia', tr('Colposcopía')],
 ];
 
 // Exploración y sonografía estructuradas: opcionales y plegadas. Una médica usuaria las escribe en el
@@ -74,36 +77,36 @@ function looseDate(v) {
 }
 
 const sonoFields = [
-    ['utero', 'Útero'],
-    ['ovario_derecho', 'Ovario derecho'],
-    ['ovario_izquierdo', 'Ovario izquierdo'],
+    ['utero', tr('Útero')],
+    ['ovario_derecho', tr('Ovario derecho')],
+    ['ovario_izquierdo', tr('Ovario izquierdo')],
 ];
 
 const mpfOptions = [
-    { title: 'Ninguno', value: '' },
-    { title: 'DIU', value: 'DIU' },
-    { title: 'Implante subdérmico', value: 'Implante subdérmico' },
-    { title: 'OTB', value: 'OTB' },
-    { title: 'Hormonal oral', value: 'Hormonal oral' },
-    { title: 'Hormonal inyectable', value: 'Hormonal inyectable' },
-    { title: 'Parche transdérmico', value: 'Parche transdérmico' },
-    { title: 'Anillo vaginal', value: 'Anillo vaginal' },
-    { title: 'Preservativo', value: 'Preservativo' },
-    { title: 'Vasectomía (pareja)', value: 'Vasectomía (pareja)' },
-    { title: 'Ritmo/Natural', value: 'Ritmo/Natural' },
-    { title: 'Otro', value: 'Otro' },
+    { title: tr('Ninguno'), value: '' },
+    { title: tr('DIU'), value: 'DIU' },
+    { title: tr('Implante subdérmico'), value: 'Implante subdérmico' },
+    { title: tr('OTB'), value: 'OTB' },
+    { title: tr('Hormonal oral'), value: 'Hormonal oral' },
+    { title: tr('Hormonal inyectable'), value: 'Hormonal inyectable' },
+    { title: tr('Parche transdérmico'), value: 'Parche transdérmico' },
+    { title: tr('Anillo vaginal'), value: 'Anillo vaginal' },
+    { title: tr('Preservativo'), value: 'Preservativo' },
+    { title: tr('Vasectomía (pareja)'), value: 'Vasectomía (pareja)' },
+    { title: tr('Ritmo/Natural'), value: 'Ritmo/Natural' },
+    { title: tr('Otro'), value: 'Otro' },
 ];
 
 const dismenorreaOptions = [
-    { title: 'Ninguna', value: 'Ninguna' },
-    { title: 'Leve', value: 'Leve' },
-    { title: 'Moderada', value: 'Moderada' },
-    { title: 'Severa', value: 'Severa' },
+    { title: tr('Ninguna'), value: 'Ninguna' },
+    { title: tr('Leve'), value: 'Leve' },
+    { title: tr('Moderada'), value: 'Moderada' },
+    { title: tr('Severa'), value: 'Severa' },
 ];
 
 const boolOptions = [
-    { title: 'Sí', value: true },
-    { title: 'No', value: false },
+    { title: tr('Sí'), value: true },
+    { title: tr('No'), value: false },
 ];
 </script>
 

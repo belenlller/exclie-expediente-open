@@ -3,6 +3,9 @@ import { computed } from 'vue'
 import { Head, useForm, usePage } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   catalog: { type: Array, default: () => [] },
@@ -32,14 +35,14 @@ function toggleSpecialty(code) {
 const activeOptions = computed(() =>
   props.catalog
     .filter((s) => form.active_specialties.includes(s.code))
-    .map((s) => ({ title: s.name, value: s.code })),
+    .map((s) => ({ title: tr(s.name), value: s.code })),
 )
 
 function save() {
   form.put(route('settings.specialties.update'), {
     preserveScroll: true,
-    onSuccess: () => snackbar.showSuccess('Especialidades actualizadas'),
-    onError: () => snackbar.showError('No se pudo guardar'),
+    onSuccess: () => snackbar.showSuccess(tr('Especialidades actualizadas')),
+    onError: () => snackbar.showError(tr('No se pudo guardar')),
   })
 }
 </script>
@@ -80,7 +83,7 @@ function save() {
                   @update:model-value="toggleSpecialty(specialty.code)"
                 />
                 <div>
-                  <div class="font-weight-medium">{{ specialty.name }}</div>
+                  <div class="font-weight-medium">{{ tr(specialty.name) }}</div>
                   <div v-if="specialty.has_visual_module" class="text-caption text-info">
                     Modulo visual disponible
                   </div>

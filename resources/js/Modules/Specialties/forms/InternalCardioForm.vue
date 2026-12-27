@@ -1,5 +1,8 @@
 <script setup>
 import { computed, ref } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -43,16 +46,16 @@ function updateMedicacion(index, field, value) {
 }
 
 const riesgoOptions = [
-    { title: 'Bajo (<10%)', value: 'bajo' },
-    { title: 'Moderado (10-20%)', value: 'moderado' },
-    { title: 'Alto (>20%)', value: 'alto' },
+    { title: tr('Bajo (<10%)'), value: 'bajo' },
+    { title: tr('Moderado (10-20%)'), value: 'moderado' },
+    { title: tr('Alto (>20%)'), value: 'alto' },
 ];
 
 const nyhaOptions = [
-    { title: 'I - Sin limitaci\u00f3n', value: 'I' },
-    { title: 'II - Limitaci\u00f3n leve', value: 'II' },
-    { title: 'III - Limitaci\u00f3n marcada', value: 'III' },
-    { title: 'IV - S\u00edntomas en reposo', value: 'IV' },
+    { title: tr('I - Sin limitaci\u00f3n'), value: 'I' },
+    { title: tr('II - Limitaci\u00f3n leve'), value: 'II' },
+    { title: tr('III - Limitaci\u00f3n marcada'), value: 'III' },
+    { title: tr('IV - S\u00edntomas en reposo'), value: 'IV' },
 ];
 </script>
 

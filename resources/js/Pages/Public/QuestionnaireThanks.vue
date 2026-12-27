@@ -1,6 +1,9 @@
 <script setup>
 import { computed } from 'vue';
 import { Head } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 /**
  * Página final del magic link: agradecimiento (enviado) o aviso de enlace cerrado.
@@ -18,19 +21,19 @@ const text = computed(() => {
         return {
             icon: 'mdi-check-circle-outline',
             color: 'success',
-            title: '¡Gracias! Respuestas enviadas',
-            body: 'Tus respuestas se enviaron correctamente. El profesional las revisará. Ya puedes cerrar esta ventana.',
+            title: tr('¡Gracias! Respuestas enviadas'),
+            body: tr('Tus respuestas se enviaron correctamente. El profesional las revisará. Ya puedes cerrar esta ventana.'),
         };
     }
     const reasons = {
-        revoked: 'Este enlace fue cancelado por el profesional.',
-        expired: 'Este enlace caducó.',
-        exhausted: 'Se alcanzó el número máximo de entradas a este enlace.',
+        revoked: tr('Este enlace fue cancelado por el profesional.'),
+        expired: tr('Este enlace caducó.'),
+        exhausted: tr('Se alcanzó el número máximo de entradas a este enlace.'),
     };
     return {
         icon: 'mdi-link-off',
         color: 'warning',
-        title: 'Enlace no disponible',
+        title: tr('Enlace no disponible'),
         body: (reasons[props.reason] ?? 'Este enlace ya no está disponible.') +
             ' Si necesitas continuar, solicita al profesional un enlace nuevo.',
     };

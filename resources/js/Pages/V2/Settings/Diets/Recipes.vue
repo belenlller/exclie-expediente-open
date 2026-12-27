@@ -6,6 +6,9 @@ import RecipeSelectorDialog from '@/Components/V2/Nutrition/RecipeSelectorDialog
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
 import { Head, router, usePage } from '@inertiajs/vue3'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineProps({
   organizationId: { type: Number, required: true },
@@ -92,22 +95,22 @@ const customCalc = ref(null) // recomputed estimate when activity/goal change
 const methodOptions = [
   { title: 'Mifflin–St Jeor', value: 'mifflin' },
   { title: 'Harris-Benedict (+ETA)', value: 'harris_benedict' },
-  { title: 'Método rápido (peso × 23/24)', value: 'quick' },
+  { title: tr('Método rápido (peso × 23/24)'), value: 'quick' },
 ]
 const activityOptions = [
-  { title: 'Sedentario (sin ejercicio)', value: 'sedentary' },
-  { title: 'Actividad ligera (1-3 días/sem)', value: 'light' },
-  { title: 'Actividad moderada (3-5 días/sem)', value: 'moderate' },
-  { title: 'Muy activo (6-7 días/sem)', value: 'very_active' },
-  { title: 'Atleta / trabajo físico pesado', value: 'extra_active' },
+  { title: tr('Sedentario (sin ejercicio)'), value: 'sedentary' },
+  { title: tr('Actividad ligera (1-3 días/sem)'), value: 'light' },
+  { title: tr('Actividad moderada (3-5 días/sem)'), value: 'moderate' },
+  { title: tr('Muy activo (6-7 días/sem)'), value: 'very_active' },
+  { title: tr('Atleta / trabajo físico pesado'), value: 'extra_active' },
 ]
 const goalOptions = [
-  { title: 'Mantener peso', value: 'maintain' },
-  { title: 'Bajar suave (-250 kcal)', value: 'mild_loss' },
-  { title: 'Bajar (-500 kcal)', value: 'loss' },
-  { title: 'Bajar rápido (-750 kcal)', value: 'aggressive_loss' },
-  { title: 'Subir suave (+250 kcal)', value: 'mild_gain' },
-  { title: 'Subir (+500 kcal)', value: 'gain' },
+  { title: tr('Mantener peso'), value: 'maintain' },
+  { title: tr('Bajar suave (-250 kcal)'), value: 'mild_loss' },
+  { title: tr('Bajar (-500 kcal)'), value: 'loss' },
+  { title: tr('Bajar rápido (-750 kcal)'), value: 'aggressive_loss' },
+  { title: tr('Subir suave (+250 kcal)'), value: 'mild_gain' },
+  { title: tr('Subir (+500 kcal)'), value: 'gain' },
 ]
 
 async function loadPatientAnthropometry(patientId) {
@@ -171,15 +174,15 @@ function openPlanWizard() {
   showPlanWizard.value = true
 }
 const mealTypeOptions = [
-  { title: 'Desayuno', value: 'desayuno' },
-  { title: 'Colacion AM', value: 'colacion1' },
-  { title: 'Comida', value: 'comida' },
-  { title: 'Colacion PM', value: 'colacion2' },
-  { title: 'Cena', value: 'cena' },
-  { title: 'Post-entreno', value: 'post-entreno' },
+  { title: tr('Desayuno'), value: 'desayuno' },
+  { title: tr('Colacion AM'), value: 'colacion1' },
+  { title: tr('Comida'), value: 'comida' },
+  { title: tr('Colacion PM'), value: 'colacion2' },
+  { title: tr('Cena'), value: 'cena' },
+  { title: tr('Post-entreno'), value: 'post-entreno' },
 ]
 
-const mealTypeLabels = { desayuno: 'Desayuno', colacion1: 'Colacion AM', comida: 'Comida', colacion2: 'Colacion PM', cena: 'Cena', 'post-entreno': 'Post-entreno' }
+const mealTypeLabels = { desayuno: tr('Desayuno'), colacion1: tr('Colacion AM'), comida: tr('Comida'), colacion2: tr('Colacion PM'), cena: tr('Cena'), 'post-entreno': tr('Post-entreno') }
 const mealTypeColors = { desayuno: 'amber', colacion1: 'lime', comida: 'info', colacion2: 'purple', cena: 'indigo', 'post-entreno': 'error' }
 
 /* Save as Template */
@@ -219,7 +222,7 @@ async function fetchRecipes(page = 1) {
     paginator.page = res.data.current_page
     paginator.last_page = res.data.last_page
     paginator.total = res.data.total
-  } catch { snackbar.showError('No se pudieron cargar recetas.') }
+  } catch { snackbar.showError(tr('No se pudieron cargar recetas.')) }
   finally { loading.value = false }
 }
 
@@ -283,39 +286,39 @@ async function saveRecipe() {
     const payload = { name: recipeForm.name, meal_type: recipeForm.meal_type || null, tags: tagsArray.value.length ? tagsArray.value : null, instructions: recipeForm.instructions || null, portions: Number(recipeForm.portions ?? 1), items: recipeForm.items.map((it) => ({ food_id: it.food ? it.food.id : null, portion_id: it.portion_id || null, quantity: Number(it.quantity ?? 1), unit: it.unit || null, grams: it.grams != null && it.grams !== '' ? Number(it.grams) : null, notes: it.notes || null })) }
     if (recipeForm.id) {
       await window.axios.put('/nutrition/recipes/' + recipeForm.id, payload)
-      snackbar.showSuccess('Receta actualizada.')
+      snackbar.showSuccess(tr('Receta actualizada.'))
     } else {
       await window.axios.post('/nutrition/recipes', payload)
-      snackbar.showSuccess('Receta creada.')
+      snackbar.showSuccess(tr('Receta creada.'))
     }
     showRecipeDialog.value = false
     await fetchRecipes(paginator.page)
-  } catch { snackbar.showError('No se pudo guardar la receta.') }
+  } catch { snackbar.showError(tr('No se pudo guardar la receta.')) }
   finally { savingRecipe.value = false }
 }
 
 async function deactivateRecipe(row) {
-  const ok = await confirm.open('Desactivar receta', `Desactivar "${row.name}"?`)
+  const ok = await confirm.open(tr('Desactivar receta'), tr`Desactivar "${row.name}"?`)
   if (!ok) return
   try {
     await window.axios.delete('/nutrition/recipes/' + row.id)
-    snackbar.showSuccess('Receta desactivada.')
+    snackbar.showSuccess(tr('Receta desactivada.'))
     await fetchRecipes(paginator.page)
-  } catch { snackbar.showError('No se pudo desactivar.') }
+  } catch { snackbar.showError(tr('No se pudo desactivar.')) }
 }
 
 async function generateAiRecipe() {
   aiLoading.value = true
   try {
     await window.axios.post('/nutrition/recipes/ai-generate')
-    snackbar.showSuccess('Receta generada con IA.')
+    snackbar.showSuccess(tr('Receta generada con IA.'))
     await fetchRecipes(1)
   } catch (e) { snackbar.showError(e.response?.data?.message || 'No se pudo generar la receta.') }
   finally { aiLoading.value = false }
 }
 
 /* Weekly Plan Kanban */
-const dayNames = ['Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sabado', 'Domingo']
+const dayNames = [tr('Lunes'), tr('Martes'), tr('Miercoles'), tr('Jueves'), tr('Viernes'), tr('Sabado'), tr('Domingo')]
 
 function fmtDate(value) {
   if (!value) return ''
@@ -361,7 +364,7 @@ async function generateWeeklyPlan() {
     const viewUrl = res.data?.view_url
     if (viewUrl) window.open(viewUrl, '_blank')
     showPlanWizard.value = false
-    snackbar.showSuccess('Generación en proceso. Te abrimos una pestaña con el progreso.')
+    snackbar.showSuccess(tr('Generación en proceso. Te abrimos una pestaña con el progreso.'))
   } catch (e) {
     snackbar.showError(e.response?.data?.message || 'No se pudo iniciar la generación.')
   } finally {
@@ -388,9 +391,9 @@ async function saveAsTemplate() {
       name: templateName.value || null,
       is_public: false,
     })
-    snackbar.showSuccess('Plantilla guardada exitosamente.')
+    snackbar.showSuccess(tr('Plantilla guardada exitosamente.'))
     showTemplateNameDialog.value = false
-  } catch { snackbar.showError('No se pudo guardar la plantilla.') }
+  } catch { snackbar.showError(tr('No se pudo guardar la plantilla.')) }
   finally { savingTemplate.value = false }
 }
 
@@ -410,8 +413,8 @@ async function handleRecipeSwap(recipe) {
       { recipe_id: recipe.id },
     )
     weeklyPlanResult.value = res.data
-    snackbar.showSuccess('Receta intercambiada.')
-  } catch { snackbar.showError('No se pudo intercambiar la receta.') }
+    snackbar.showSuccess(tr('Receta intercambiada.'))
+  } catch { snackbar.showError(tr('No se pudo intercambiar la receta.')) }
   finally { swappingRecipe.value = false }
 }
 
@@ -428,13 +431,13 @@ async function generateAiInstructions() {
     const ingredientNames = recipeForm.items
       .map(it => it.food?.name || it.food?.title || '')
       .filter(Boolean)
-    if (!ingredientNames.length) { snackbar.showError('Agrega ingredientes primero.'); return }
+    if (!ingredientNames.length) { snackbar.showError(tr('Agrega ingredientes primero.')); return }
     const res = await window.axios.post('/nutrition/recipes/ai-instructions', {
       recipe_name: recipeForm.name,
       ingredients: ingredientNames,
     })
     recipeForm.instructions = res.data.instructions
-    snackbar.showSuccess('Instrucciones generadas con IA.')
+    snackbar.showSuccess(tr('Instrucciones generadas con IA.'))
   } catch (e) { snackbar.showError(e.response?.data?.message || 'No se pudieron generar las instrucciones.') }
   finally { generatingInstructions.value = false }
 }
@@ -443,8 +446,8 @@ onMounted(() => fetchRecipes(1))
 </script>
 
 <template>
-  <Head title="Recetas" />
-  <LayoutV2>
+  <Head title="Recetas" v-contexto:nutricion />
+  <LayoutV2 v-contexto:nutricion>
     <template #title>Dietas - Recetas</template>
 
     <!-- Header -->

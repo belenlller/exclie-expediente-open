@@ -3,6 +3,9 @@ import { computed } from 'vue'
 import { Head, Link } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import { usePortalFormat } from '@/composables/usePortalFormat'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineOptions({ layout: LayoutV2 })
 
@@ -144,7 +147,7 @@ function dxLabel(dx) {
             <div v-for="(vx, i) in vaccines" :key="vx.id || i">
               <div class="row-title">
                 <strong>{{ vx.vaccine_name }}</strong>
-                <span v-if="vx.dose_type" class="badge gray">{{ t('cd.vaccine_dose') }}: {{ vx.dose_type }}</span>
+                <span v-if="vx.dose_type" class="badge gray">{{ t('cd.vaccine_dose') }}: {{ tr(vx.dose_type) }}</span>
               </div>
               <div v-if="vx.application_date" class="row-sub xs">{{ fmtDate(vx.application_date) }}</div>
               <div class="row-sub xs">

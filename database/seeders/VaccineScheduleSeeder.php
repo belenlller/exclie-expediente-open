@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
  * Esquemas oficiales de vacunación por país (FASE 0 vacunas). Fuentes públicas
  * 2026: MX Cartilla Nacional/PRONAM, US CDC, Canadá (esquema federal), KR KDCA
  * 표준예방접종, JP MHLW 定期予防接種 + COVID transversal (INTL).
- * ko/ja: PENDIENTE validación por hablante nativo antes de lanzar en Asia.
+ * ja: 日本語はAI翻訳で、継続的に改善しています。 ko: PENDIENTE validación por hablante nativo antes de lanzar en Corea.
  * Idempotente por (country, code). Correr: php artisan db:seed --class=VaccineScheduleSeeder --force
  */
 class VaccineScheduleSeeder extends Seeder

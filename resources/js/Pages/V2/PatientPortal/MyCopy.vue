@@ -3,6 +3,9 @@ import { computed, onBeforeUnmount, onMounted } from 'vue'
 import { Head, Link, useForm, router } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import EmptyState from '@/Components/V2/EmptyState.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineOptions({ layout: LayoutV2 })
 
@@ -24,15 +27,15 @@ onBeforeUnmount(() => clearInterval(timer))
 
 const fmt = (iso) => iso ? new Date(iso.length === 10 ? iso + 'T12:00:00' : iso).toLocaleDateString('es-MX', { year: 'numeric', month: 'short', day: 'numeric' }) : '—'
 const size = (b) => b ? (b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.ceil(b / 1024) + ' KB') : ''
-const exportLabel = { pending: 'En cola', running: 'Preparando…', ready: 'Lista', expired: 'Caducó', failed: 'No se pudo generar' }
+const exportLabel = { pending: tr('En cola'), running: tr('Preparando…'), ready: tr('Lista'), expired: tr('Caducó'), failed: tr('No se pudo generar') }
 
 const sections = computed(() => [
-  { key: 'diagnoses', title: 'Diagnósticos', icon: 'mdi-clipboard-pulse-outline', count: props.copy.diagnoses.length },
-  { key: 'consultations', title: 'Consultas y tratamientos', icon: 'mdi-stethoscope', count: props.copy.consultations.length },
-  { key: 'results', title: 'Resultados', icon: 'mdi-flask-outline', count: props.copy.results.length },
-  { key: 'vaccines', title: 'Vacunas', icon: 'mdi-needle', count: props.copy.vaccines.length },
-  { key: 'antecedents', title: 'Historia clínica', icon: 'mdi-account-heart-outline', count: props.copy.antecedents.length + props.copy.allergies.length },
-  { key: 'signed_documents', title: 'Documentos firmados', icon: 'mdi-file-certificate-outline', count: props.copy.signed_documents.length },
+  { key: 'diagnoses', title: tr('Diagnósticos'), icon: 'mdi-clipboard-pulse-outline', count: props.copy.diagnoses.length },
+  { key: 'consultations', title: tr('Consultas y tratamientos'), icon: 'mdi-stethoscope', count: props.copy.consultations.length },
+  { key: 'results', title: tr('Resultados'), icon: 'mdi-flask-outline', count: props.copy.results.length },
+  { key: 'vaccines', title: tr('Vacunas'), icon: 'mdi-needle', count: props.copy.vaccines.length },
+  { key: 'antecedents', title: tr('Historia clínica'), icon: 'mdi-account-heart-outline', count: props.copy.antecedents.length + props.copy.allergies.length },
+  { key: 'signed_documents', title: tr('Documentos firmados'), icon: 'mdi-file-certificate-outline', count: props.copy.signed_documents.length },
 ])
 </script>
 
@@ -131,7 +134,7 @@ const sections = computed(() => [
           <EmptyState v-if="!copy.vaccines.length" icon="mdi-needle" title="Sin vacunas registradas" />
           <v-list v-else density="compact" bg-color="transparent">
             <v-list-item v-for="(v, i) in copy.vaccines" :key="i" :title="v.name + (v.dose ? ' · ' + v.dose : '')"
-              :subtitle="[fmt(v.date), v.lot ? 'Lote ' + v.lot : null, v.manufacturer, v.source].filter(Boolean).join(' · ')" />
+              :subtitle="[fmt(v.date), v.lot ? tr('Lote ') + v.lot : null, v.manufacturer, v.source].filter(Boolean).join(' · ')" />
           </v-list>
         </v-expansion-panel-text>
       </v-expansion-panel>

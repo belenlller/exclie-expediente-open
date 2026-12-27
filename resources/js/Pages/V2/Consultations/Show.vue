@@ -18,6 +18,9 @@ import QuestionnaireResultView from '@/Components/V2/Questionnaire/Questionnaire
 import SignPrescriptionButton from '@/Components/V2/Signing/SignPrescriptionButton.vue';
 import ConsultationSignedDocuments from '@/Components/V2/Signing/ConsultationSignedDocuments.vue';
 import CierreConsulta from '@/Components/V2/ConsultaDocumento/CierreConsulta.vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr, trEn } = useLocale();
 
 const props = defineProps({
     consultation: { type: Object, required: true },
@@ -57,8 +60,8 @@ const templateDialogType = ref('prescription'); // 'prescription' | 'study_order
 // el selector pregunta por la hoja, no por la "plantilla".
 const templateDialogTitle = computed(() => {
     const isPaper = templateDialogItems.value.some((t) => t.paper_label);
-    if (templateDialogType.value === 'prescription') return isPaper ? '¿En qué hoja imprimes la receta?' : 'Seleccionar plantilla de receta';
-    return isPaper ? '¿En qué formato imprimes la orden?' : 'Seleccionar plantilla de orden';
+    if (templateDialogType.value === 'prescription') return isPaper ? tr('¿En qué hoja imprimes la receta?') : tr('Seleccionar plantilla de receta');
+    return isPaper ? tr('¿En qué formato imprimes la orden?') : tr('Seleccionar plantilla de orden');
 });
 
 const templateDialogItems = computed(() =>
@@ -112,7 +115,7 @@ const hasInsuranceTemplates = computed(() => {
 
 const patientName = computed(() => {
     const p = props.consultation.patient;
-    if (!p) return 'Patient';
+    if (!p) return tr('Patient');
     return `${p.first_name} ${p.paternal_last_name}${p.maternal_last_name ? ' ' + p.maternal_last_name : ''}`;
 });
 
@@ -138,8 +141,8 @@ const formattedDate = computed(() => {
 // Specialty label for the tab header
 const specialtyLabel = computed(() => {
     const code = props.consultation.specialty_code;
-    if (!code) return 'Especialidad';
-    return specialtyCatalog[code]?.label || code;
+    if (!code) return tr('Especialidad');
+    return tr(specialtyCatalog[code]?.label) || code;
 });
 
 // Utility to format JSON keys to human-readable labels
@@ -148,8 +151,8 @@ function formatKey(key) {
 }
 
 function formatValue(val) {
-    if (val === true) return 'Sí';
-    if (val === false) return 'No';
+    if (val === true) return tr('Sí');
+    if (val === false) return tr('No');
     if (val === null || val === undefined) return '—';
     return String(val);
 }
@@ -158,10 +161,10 @@ function formatValue(val) {
 const bmiCategory = computed(() => {
     const bmi = props.consultation.bmi;
     if (!bmi) return null;
-    if (bmi < 18.5) return { label: 'Bajo peso', severity: 'secondary' };
-    if (bmi < 25) return { label: 'Normal', severity: 'success' };
-    if (bmi < 30) return { label: 'Sobrepeso', severity: 'warning' };
-    return { label: 'Obesidad', severity: 'error' };
+    if (bmi < 18.5) return { label: tr('Bajo peso'), severity: 'secondary' };
+    if (bmi < 25) return { label: tr('Normal'), severity: 'success' };
+    if (bmi < 30) return { label: tr('Sobrepeso'), severity: 'warning' };
+    return { label: tr('Obesidad'), severity: 'error' };
 });
 
 // Format currency
@@ -179,7 +182,7 @@ function formatDateOnly(value) {
     const m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
     return m ? `${m[3]}/${m[2]}/${m[1]}` : '—';
 }
-const ALLERGY_STATUS_LABELS = { denied: 'Niega alergias', present: 'Refiere alergias' };
+const ALLERGY_STATUS_LABELS = { denied: tr('Niega alergias'), present: tr('Refiere alergias') };
 const allergyStatusLabel = computed(() => ALLERGY_STATUS_LABELS[props.consultation.allergy_status] || props.consultation.allergy_status || '');
 
 // Insurance Reports (Informes Aseguradoras)
@@ -199,7 +202,7 @@ async function openInformesDialog() {
         const res = await axios.get(route('clinical.consultations.informes.index', props.consultation.id));
         aseguradoras.value = res.data.aseguradoras || [];
         generatedReports.value = res.data.generated || [];
-    } catch { informesError.value = 'No se pudieron cargar las aseguradoras.'; }
+    } catch { informesError.value = tr('No se pudieron cargar las aseguradoras.'); }
 }
 
 async function generateInforme() {
@@ -226,7 +229,7 @@ async function generateInforme() {
             const text = await e.response.data.text();
             try { informesError.value = JSON.parse(text).error; } catch { informesError.value = 'Error al generar el informe.'; }
         } else {
-            informesError.value = e.response?.data?.error || 'Error al generar el informe.';
+            informesError.value = e.response?.data?.error || tr('Error al generar el informe.');
         }
     } finally { informesLoading.value = false; }
 }
@@ -238,7 +241,7 @@ async function regenerateReport(report) {
         generatedReports.value = generatedReports.value.filter(r => r.id !== report.id);
         selectedAseguradora.value = report.aseguradora_key;
         await generateInforme();
-    } catch { informesError.value = 'Error al regenerar el informe.'; }
+    } catch { informesError.value = tr('Error al regenerar el informe.'); }
     finally { deletingReport.value = null; }
 }
 
@@ -251,7 +254,7 @@ const virtualDoctorError = ref(null);
 async function askVirtualDoctor() {
     const question = String(virtualDoctorQuestion.value || '').trim();
     if (!question) {
-        virtualDoctorError.value = 'Escribe una pregunta para el Médico Virtual.';
+        virtualDoctorError.value = tr('Escribe una pregunta para el Médico Virtual.');
         virtualDoctorAnswer.value = '';
         return;
     }
@@ -269,7 +272,7 @@ async function askVirtualDoctor() {
         if (response?.data?.success) {
             virtualDoctorAnswer.value = response.data.answer || '';
         } else {
-            virtualDoctorError.value = response?.data?.error || 'No se pudo obtener respuesta del Médico Virtual.';
+            virtualDoctorError.value = response?.data?.error || tr('No se pudo obtener respuesta del Médico Virtual.');
         }
     } catch (error) {
         virtualDoctorError.value = error?.response?.data?.error || 'Error al comunicarse con el Médico Virtual.';
@@ -414,7 +417,7 @@ function submitAddendum() {
             <!-- Procedencia IA: discreta, solo si algo vino de un borrador confirmado -->
             <div v-if="aiProvenance && !isPatientView" class="text-caption text-medium-emphasis d-flex align-center ga-1 mb-2">
                 <v-icon icon="mdi-robot-outline" size="x-small" />
-                <span>{{ aiProvenance.text }}<template v-if="aiProvenance.confirmed_by"> ({{ aiProvenance.confirmed_by }})</template></span>
+                <span>{{ tr(aiProvenance.text) }}<template v-if="aiProvenance.confirmed_by"> ({{ aiProvenance.confirmed_by }})</template></span>
             </div>
 
             <!-- Edit Window / Legal Notice Banner -->
@@ -782,14 +785,14 @@ function submitAddendum() {
                                 <v-data-table
                                     :items="consultation.prescriptions || []"
                                     :headers="[
-                                        { title: 'Medicamento', key: 'medication', sortable: true },
-                                        { title: 'Vía', key: 'route' },
-                                        { title: 'Presentación', key: 'presentation' },
-                                        { title: 'Dosis', key: 'dosage' },
-                                        { title: 'Frecuencia', key: 'frequency' },
-                                        { title: 'Duración', key: 'duration' },
-                                        { title: 'Grupo controlado', key: 'controlled_group' },
-                                        { title: 'Notas', key: 'notes' },
+                                        { title: tr('Medicamento'), key: 'medication', sortable: true },
+                                        { title: tr('Vía'), key: 'route' },
+                                        { title: tr('Presentación'), key: 'presentation' },
+                                        { title: tr('Dosis'), key: 'dosage' },
+                                        { title: tr('Frecuencia'), key: 'frequency' },
+                                        { title: tr('Duración'), key: 'duration' },
+                                        { title: tr('Grupo controlado'), key: 'controlled_group' },
+                                        { title: tr('Notas'), key: 'notes' },
                                     ]"
                                     density="comfortable"
                                     hover
@@ -842,14 +845,14 @@ function submitAddendum() {
                                 <v-data-table
                                     :items="consultation.vaccines || []"
                                     :headers="[
-                                        { title: 'Vacuna', key: 'vaccine_name', sortable: true },
-                                        { title: 'Dosis', key: 'dose_type' },
-                                        { title: 'Fecha', key: 'application_date' },
-                                        { title: 'Lote', key: 'lot_number' },
-                                        { title: 'Caducidad', key: 'expiry_date' },
-                                        { title: 'Fabricante', key: 'manufacturer' },
-                                        { title: 'Código', key: 'vaccine_code' },
-                                        { title: 'Notas', key: 'notes' },
+                                        { title: tr('Vacuna'), key: 'vaccine_name', sortable: true },
+                                        { title: trEn('vacuna')('Dosis'), key: 'dose_type' },
+                                        { title: tr('Fecha'), key: 'application_date' },
+                                        { title: tr('Lote'), key: 'lot_number' },
+                                        { title: tr('Caducidad'), key: 'expiry_date' },
+                                        { title: tr('Fabricante'), key: 'manufacturer' },
+                                        { title: tr('Código'), key: 'vaccine_code' },
+                                        { title: tr('Notas'), key: 'notes' },
                                     ]"
                                     density="comfortable"
                                     hover
@@ -1085,7 +1088,7 @@ function submitAddendum() {
                             </template>
                             <v-list-item-title>{{ t.name }}</v-list-item-title>
                             <v-list-item-subtitle v-if="t.paper_label || t.is_active">
-                                {{ [t.paper_label, t.is_active ? 'Predeterminada' : null].filter(Boolean).join(' · ') }}
+                                {{ [t.paper_label, t.is_active ? tr('Predeterminada') : null].filter(Boolean).join(' · ') }}
                             </v-list-item-subtitle>
                             <template #append>
                                 <div class="d-flex ga-1">

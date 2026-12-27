@@ -1,5 +1,8 @@
 <script setup>
 import { ref, computed } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr, trEn } = useLocale();
 
 // Aviso NO bloqueante al guardar si faltan diagnóstico, exploración física o plan
 // (auditoría calidad 2026-10-02: exploración 15 %, plan 14 %, sin Dx 36 %).
@@ -17,9 +20,9 @@ const missing = computed(() => {
     // Cuestionarios clínicos (psicología) no llevan nota médica
     if (f.specialty_code === 'questionnaires') return [];
     const out = [];
-    if (!Array.isArray(f.diagnoses) || f.diagnoses.length === 0) out.push('Diagnóstico');
-    if (!filled(f.objective) && !filled(f.physical_exam)) out.push('Exploración física');
-    if (!filled(f.plan)) out.push('Plan');
+    if (!Array.isArray(f.diagnoses) || f.diagnoses.length === 0) out.push(tr('Diagnóstico'));
+    if (!filled(f.objective) && !filled(f.physical_exam)) out.push(tr('Exploración física'));
+    if (!filled(f.plan)) out.push(trEn('soap')('Plan'));
     return out;
 });
 

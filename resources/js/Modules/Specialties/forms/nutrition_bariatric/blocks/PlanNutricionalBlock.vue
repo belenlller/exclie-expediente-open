@@ -1,6 +1,9 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useBlockModel } from './useBlockModel.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -13,29 +16,29 @@ const emit = defineEmits(['update:modelValue']);
 const { get, set, setMany, toNumber } = useBlockModel(props, emit);
 
 const estrategiaOptions = [
-    { title: 'Mediterránea', value: 'mediterranea' },
-    { title: 'Hipocalórica', value: 'hipocalorica' },
-    { title: 'Alta proteína', value: 'alta_proteina' },
-    { title: 'Baja en carbohidratos', value: 'baja_carb' },
-    { title: 'Ayuno intermitente', value: 'ayuno_intermitente' },
-    { title: 'Otra', value: 'otra' },
+    { title: tr('Mediterránea'), value: 'mediterranea' },
+    { title: tr('Hipocalórica'), value: 'hipocalorica' },
+    { title: tr('Alta proteína'), value: 'alta_proteina' },
+    { title: tr('Baja en carbohidratos'), value: 'baja_carb' },
+    { title: tr('Ayuno intermitente'), value: 'ayuno_intermitente' },
+    { title: tr('Otra'), value: 'otra' },
 ];
 
 // Catálogos espejo del backend (CalorieCalculatorService).
 const actividadOptions = [
-    { title: 'Sedentario', value: 'sedentary' },
-    { title: 'Ligera (1-3 d/sem)', value: 'light' },
-    { title: 'Moderada (3-5 d/sem)', value: 'moderate' },
-    { title: 'Muy activo (6-7 d/sem)', value: 'very_active' },
-    { title: 'Atleta / físico pesado', value: 'extra_active' },
+    { title: tr('Sedentario'), value: 'sedentary' },
+    { title: tr('Ligera (1-3 d/sem)'), value: 'light' },
+    { title: tr('Moderada (3-5 d/sem)'), value: 'moderate' },
+    { title: tr('Muy activo (6-7 d/sem)'), value: 'very_active' },
+    { title: tr('Atleta / físico pesado'), value: 'extra_active' },
 ];
 const objetivoOptions = [
-    { title: 'Mantener', value: 'maintain' },
-    { title: 'Bajar suave (-0.25 kg/sem)', value: 'mild_loss' },
-    { title: 'Bajar (-0.5 kg/sem)', value: 'loss' },
-    { title: 'Bajar rápido (-0.75 kg/sem)', value: 'aggressive_loss' },
-    { title: 'Subir suave (+0.25 kg/sem)', value: 'mild_gain' },
-    { title: 'Subir (+0.5 kg/sem)', value: 'gain' },
+    { title: tr('Mantener'), value: 'maintain' },
+    { title: tr('Bajar suave (-0.25 kg/sem)'), value: 'mild_loss' },
+    { title: tr('Bajar (-0.5 kg/sem)'), value: 'loss' },
+    { title: tr('Bajar rápido (-0.75 kg/sem)'), value: 'aggressive_loss' },
+    { title: tr('Subir suave (+0.25 kg/sem)'), value: 'mild_gain' },
+    { title: tr('Subir (+0.5 kg/sem)'), value: 'gain' },
 ];
 
 // Parámetros del cálculo (defaults bariátricos: actividad moderada, bajar peso,
@@ -59,16 +62,16 @@ const puedeCalcular = computed(
 
 const faltantes = computed(() => {
     const f = [];
-    if (!peso.value || !tallaM.value) f.push('peso y talla en A2) Antropometría');
-    if (!edad.value) f.push('fecha de nacimiento del paciente');
-    if (!sexo.value) f.push('sexo del paciente');
+    if (!peso.value || !tallaM.value) f.push(tr('peso y talla en A2) Antropometría'));
+    if (!edad.value) f.push(tr('fecha de nacimiento del paciente'));
+    if (!sexo.value) f.push(tr('sexo del paciente'));
     return f;
 });
 
 async function calcular() {
     error.value = '';
     if (!puedeCalcular.value) {
-        error.value = 'Falta capturar: ' + faltantes.value.join(', ') + '.';
+        error.value = tr('Falta capturar: ') + faltantes.value.join(', ') + '.';
         return;
     }
     loading.value = true;
@@ -97,7 +100,7 @@ async function calcular() {
     } catch (e) {
         error.value =
             e?.response?.data?.message
-            || 'No se pudo calcular. Revisa los datos de antropometría y del paciente.';
+            || tr('No se pudo calcular. Revisa los datos de antropometría y del paciente.');
     } finally {
         loading.value = false;
     }
@@ -105,7 +108,7 @@ async function calcular() {
 </script>
 
 <template>
-    <div>
+    <div v-contexto:nutricion>
         <!-- Calculadora dietosintética (fórmulas de una nutrióloga usuaria): VCT + reparto de macros -->
         <v-card variant="tonal" color="primary" class="mb-3">
             <v-card-text class="pb-2">

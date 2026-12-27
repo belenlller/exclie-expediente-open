@@ -4,6 +4,9 @@ import { Head, useForm, router } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import ItemsTable from './Partials/ItemsTable.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   prefilledData: { type: Object, default: () => ({}) },
@@ -87,24 +90,24 @@ function formatPrice(value) {
 
 function validate() {
   if (!form.patient_id) {
-    snackbar.showError('Selecciona un paciente')
+    snackbar.showError(tr('Selecciona un paciente'))
     return false
   }
   if (!form.items.length) {
-    snackbar.showError('Agrega al menos un concepto')
+    snackbar.showError(tr('Agrega al menos un concepto'))
     return false
   }
   if (!form.payment_method) {
-    snackbar.showError('Selecciona la forma de pago')
+    snackbar.showError(tr('Selecciona la forma de pago'))
     return false
   }
   for (const item of form.items) {
     if (!item.description?.trim()) {
-      snackbar.showError('Todos los conceptos deben tener descripcion')
+      snackbar.showError(tr('Todos los conceptos deben tener descripcion'))
       return false
     }
     if (item.quantity <= 0) {
-      snackbar.showError('La cantidad debe ser mayor a 0')
+      snackbar.showError(tr('La cantidad debe ser mayor a 0'))
       return false
     }
   }
@@ -114,8 +117,8 @@ function validate() {
 function submit() {
   if (!validate()) return
   form.post(route('v2.admin.receipts.store'), {
-    onSuccess: () => snackbar.showSuccess('Recibo generado exitosamente'),
-    onError: () => snackbar.showError('Verifica los datos ingresados'),
+    onSuccess: () => snackbar.showSuccess(tr('Recibo generado exitosamente')),
+    onError: () => snackbar.showError(tr('Verifica los datos ingresados')),
   })
 }
 

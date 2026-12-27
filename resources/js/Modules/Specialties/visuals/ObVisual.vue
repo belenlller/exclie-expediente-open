@@ -1,5 +1,8 @@
 <script setup>
 import { computed } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr, trEn } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -24,21 +27,21 @@ function get(section, key, fallback = null) {
 }
 
 const placentaOptions = [
-    { title: 'Anterior', value: 'anterior' },
-    { title: 'Posterior', value: 'posterior' },
-    { title: 'Fúndica', value: 'fundica' },
-    { title: 'Previa total', value: 'previa_total' },
-    { title: 'Previa parcial', value: 'previa_parcial' },
-    { title: 'Previa marginal', value: 'previa_marginal' },
-    { title: 'Lateral derecha', value: 'lateral_der' },
-    { title: 'Lateral izquierda', value: 'lateral_izq' },
-    { title: 'De inserción baja', value: 'insercion_baja' },
+    { title: trEn('placenta')('Anterior'), value: 'anterior' },
+    { title: trEn('placenta')('Posterior'), value: 'posterior' },
+    { title: trEn('placenta')('Fúndica'), value: 'fundica' },
+    { title: trEn('placenta')('Previa total'), value: 'previa_total' },
+    { title: trEn('placenta')('Previa parcial'), value: 'previa_parcial' },
+    { title: trEn('placenta')('Previa marginal'), value: 'previa_marginal' },
+    { title: trEn('placenta')('Lateral derecha'), value: 'lateral_der' },
+    { title: trEn('placenta')('Lateral izquierda'), value: 'lateral_izq' },
+    { title: trEn('placenta')('De inserción baja'), value: 'insercion_baja' },
 ];
 
 const sexoFetalOptions = [
-    { title: 'Femenino', value: 'Femenino' },
-    { title: 'Masculino', value: 'Masculino' },
-    { title: 'No determinado', value: 'No determinado' },
+    { title: tr('Femenino'), value: 'Femenino' },
+    { title: tr('Masculino'), value: 'Masculino' },
+    { title: tr('No determinado'), value: 'No determinado' },
 ];
 </script>
 

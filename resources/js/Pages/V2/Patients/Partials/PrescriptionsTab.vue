@@ -3,6 +3,9 @@ import { computed, ref } from 'vue'
 import axios from 'axios'
 import EmptyState from '@/Components/V2/EmptyState.vue'
 import PrintSheetDialog from '@/Components/V2/PrintSheetDialog.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     patient: { type: Object, required: true },
@@ -32,7 +35,7 @@ function formatDate(dateString) {
 
 function doctorLabel(consultation) {
     const d = consultation.doctor
-    if (!d) return 'Sin médico asignado'
+    if (!d) return tr('Sin médico asignado')
     return `Dr(a). ${[d.first_name, d.paternal_last_name, d.maternal_last_name].filter(Boolean).join(' ')}`
 }
 
@@ -66,7 +69,7 @@ async function confirmDuplicate() {
     const popup = window.open('', '_blank')
     if (!popup) {
         duplicating.value = false
-        alert('El navegador bloqueó la ventana de impresión. Permite popups para este sitio e intenta de nuevo.')
+        alert(tr('El navegador bloqueó la ventana de impresión. Permite popups para este sitio e intenta de nuevo.'))
         return
     }
     try {
@@ -80,7 +83,7 @@ async function confirmDuplicate() {
         }
     } catch (e) {
         popup.close()
-        alert(e?.response?.data?.message || 'No se pudo duplicar la receta.')
+        alert(e?.response?.data?.message || tr('No se pudo duplicar la receta.'))
     } finally {
         duplicating.value = false
         duplicateDialog.value = false

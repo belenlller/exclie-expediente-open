@@ -49,7 +49,7 @@ const regionTimezones = computed(() => {
   // Fallback: find the default tz from regions list
   const region = props.regions.find(r => r.value === form.preferred_region)
   if (region) return [{ value: region.default_timezone, label: region.label }]
-  return [{ value: 'America/Mexico_City', label: 'Default' }]
+  return [{ value: 'America/Mexico_City', label: tr('Default') }]
 })
 
 // Nombre legible de cada zona conocida, de cualquier región.

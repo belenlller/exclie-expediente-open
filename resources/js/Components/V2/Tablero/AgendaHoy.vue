@@ -3,6 +3,9 @@
 // la liga a la agenda completa. «Primera vez» es primera vez con el médico de la cita.
 import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr, trEn } = useLocale();
 
 interface Cita {
     id: number;
@@ -29,34 +32,34 @@ const ocultas = computed(() => porAtender.value.length - visibles.value.length);
 const atendidas = computed(() => props.appointments.length - porAtender.value.length);
 
 const ESTADOS: Record<string, string> = {
-    scheduled: 'Por confirmar',
-    confirmed: 'Confirmada',
-    waiting: 'En sala de espera',
-    in_consultation: 'En consulta',
+    scheduled: tr('Por confirmar'),
+    confirmed: tr('Confirmada'),
+    waiting: tr('En sala de espera'),
+    in_consultation: tr('En consulta'),
 };
 
 function marca(c: Cita): string {
     if (c.is_next && c.status !== 'in_consultation') {
-        return 'Siguiente';
+        return trEn('turno')('Siguiente');
     }
 
     return ESTADOS[c.status] ?? c.status_label;
 }
 
 function subtitulo(c: Cita): string {
-    const tipo = c.is_new_patient ? 'Primera vez' : 'Subsecuente';
+    const tipo = c.is_new_patient ? tr('Primera vez') : tr('Subsecuente');
     const extra = c.appointment_type && c.appointment_type !== 'Consulta' ? ` · ${c.appointment_type}` : '';
 
-    return c.patient_id ? `${tipo}${extra}` : (c.appointment_type || 'Cita');
+    return c.patient_id ? `${tipo}${extra}` : (c.appointment_type || tr('Cita'));
 }
 
 const resumen = computed(() => {
     const partes: string[] = [];
     if (atendidas.value > 0) {
-        partes.push(atendidas.value === 1 ? '1 consulta atendida hoy' : `${atendidas.value} consultas atendidas hoy`);
+        partes.push(atendidas.value === 1 ? tr('1 consulta atendida hoy') : tr`${atendidas.value} consultas atendidas hoy`);
     }
     if (ocultas.value > 0) {
-        partes.push(ocultas.value === 1 ? '1 cita más' : `${ocultas.value} citas más`);
+        partes.push(ocultas.value === 1 ? tr('1 cita más') : tr`${ocultas.value} citas más`);
     }
 
     return partes.join(' · ');

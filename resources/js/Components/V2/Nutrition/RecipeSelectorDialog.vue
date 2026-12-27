@@ -1,6 +1,9 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { matchesSearch } from '@/Utils/searchText'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   mealCode: { type: String, default: null },
@@ -15,13 +18,13 @@ const searchQuery = ref('')
 const filterMealType = ref(null)
 
 const mealTypeOptions = [
-  { title: 'Todos', value: null },
-  { title: 'Desayuno', value: 'desayuno' },
-  { title: 'Colacion AM', value: 'colacion1' },
-  { title: 'Comida', value: 'comida' },
-  { title: 'Colacion PM', value: 'colacion2' },
-  { title: 'Cena', value: 'cena' },
-  { title: 'Post-entreno', value: 'post-entreno' },
+  { title: tr('Todos'), value: null },
+  { title: tr('Desayuno'), value: 'desayuno' },
+  { title: tr('Colacion AM'), value: 'colacion1' },
+  { title: tr('Comida'), value: 'comida' },
+  { title: tr('Colacion PM'), value: 'colacion2' },
+  { title: tr('Cena'), value: 'cena' },
+  { title: tr('Post-entreno'), value: 'post-entreno' },
 ]
 
 const mealTypeColors = {

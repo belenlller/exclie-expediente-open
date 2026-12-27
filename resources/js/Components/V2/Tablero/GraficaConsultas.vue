@@ -2,6 +2,9 @@
 // Barras apiladas por periodo: pacientes nuevos (abajo, color principal) y subsecuentes (arriba, tono suave), con el
 // total escrito encima. HTML y CSS, sin biblioteca de gráficas, como en la muestra aprobada.
 import { computed, onMounted, ref } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 interface Barra {
     label: string;
@@ -35,14 +38,14 @@ function cifra(n: number): string {
 }
 
 function detalle(b: Barra): string {
-    const nuevos = b.first_time === 1 ? '1 nuevo' : `${b.first_time} nuevos`;
-    const subs = b.follow_up === 1 ? '1 subsecuente' : `${b.follow_up} subsecuentes`;
-    const enCurso = b.partial ? ' (en curso)' : '';
+    const nuevos = b.first_time === 1 ? tr('1 nuevo') : tr`${b.first_time} nuevos`;
+    const subs = b.follow_up === 1 ? tr('1 subsecuente') : tr`${b.follow_up} subsecuentes`;
+    const enCurso = b.partial ? tr(' (en curso)') : '';
 
     return `${b.title}${enCurso}: ${b.total.toLocaleString('es-MX')} consultas, ${nuevos} y ${subs}`;
 }
 
-const descripcion = computed(() => `Consultas por periodo. ${props.buckets.map(detalle).join('. ')}.`);
+const descripcion = computed(() => tr`Consultas por periodo. ${props.buckets.map(detalle).join('. ')}.`);
 </script>
 
 <template>

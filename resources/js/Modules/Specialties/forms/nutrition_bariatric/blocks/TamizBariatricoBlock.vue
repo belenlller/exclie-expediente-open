@@ -1,6 +1,9 @@
 <script setup>
 import { computed } from 'vue';
 import { useBlockModel } from './useBlockModel.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -10,27 +13,27 @@ const emit = defineEmits(['update:modelValue']);
 const { getDeep, setDeep } = useBlockModel(props, emit);
 
 const elegibilidadItems = [
-    { key: 'imc_40_mas', label: 'IMC ≥ 40' },
-    { key: 'imc_35_comorbilidad', label: 'IMC ≥ 35 con comorbilidad' },
-    { key: 'imc_30_34_refractaria', label: 'IMC 30-34.9 con enfermedad metabólica refractaria (seleccionados)' },
+    { key: 'imc_40_mas', label: tr('IMC ≥ 40') },
+    { key: 'imc_35_comorbilidad', label: tr('IMC ≥ 35 con comorbilidad') },
+    { key: 'imc_30_34_refractaria', label: tr('IMC 30-34.9 con enfermedad metabólica refractaria (seleccionados)') },
 ];
 
 const contraindicacionesItems = [
-    { key: 'psiquiatria_no_controlada', label: 'Psiquiatría no controlada' },
-    { key: 'consumo_sustancias_activo', label: 'Consumo activo de sustancias' },
-    { key: 'trastorno_alimentario_no_tratado', label: 'Trastorno alimentario no tratado' },
-    { key: 'incapacidad_seguimiento', label: 'Incapacidad de seguimiento' },
-    { key: 'riesgo_quirurgico_elevado', label: 'Riesgo quirúrgico elevado' },
-    { key: 'embarazo_planeado_12_18m', label: 'Embarazo planeado en 12-18 meses' },
+    { key: 'psiquiatria_no_controlada', label: tr('Psiquiatría no controlada') },
+    { key: 'consumo_sustancias_activo', label: tr('Consumo activo de sustancias') },
+    { key: 'trastorno_alimentario_no_tratado', label: tr('Trastorno alimentario no tratado') },
+    { key: 'incapacidad_seguimiento', label: tr('Incapacidad de seguimiento') },
+    { key: 'riesgo_quirurgico_elevado', label: tr('Riesgo quirúrgico elevado') },
+    { key: 'embarazo_planeado_12_18m', label: tr('Embarazo planeado en 12-18 meses') },
 ];
 
 const checklistItems = [
-    { key: 'eval_nutricional_fases', label: 'Evaluación nutricional por fases' },
-    { key: 'eval_psicologica', label: 'Evaluación psicológica' },
-    { key: 'tamiz_aos_sueno', label: 'Tamiz AOS / estudio de sueño' },
-    { key: 'micronutrientes_base', label: 'Micronutrientes base' },
-    { key: 'plan_anticoncepcion', label: 'Plan de anticoncepción' },
-    { key: 'consentimiento_especifico', label: 'Consentimiento específico' },
+    { key: 'eval_nutricional_fases', label: tr('Evaluación nutricional por fases') },
+    { key: 'eval_psicologica', label: tr('Evaluación psicológica') },
+    { key: 'tamiz_aos_sueno', label: tr('Tamiz AOS / estudio de sueño') },
+    { key: 'micronutrientes_base', label: tr('Micronutrientes base') },
+    { key: 'plan_anticoncepcion', label: tr('Plan de anticoncepción') },
+    { key: 'consentimiento_especifico', label: tr('Consentimiento específico') },
 ];
 
 const imc = computed(() => {
@@ -41,10 +44,10 @@ const imc = computed(() => {
 const imcChip = computed(() => {
     const v = imc.value;
     if (v === null) return null;
-    if (v >= 40) return { color: 'success', text: 'Elegible por IMC' };
-    if (v >= 35) return { color: 'info', text: 'Requiere comorbilidad documentada' };
-    if (v >= 30) return { color: 'warning', text: 'Criterio selectivo' };
-    return { color: 'grey', text: 'No elegible por IMC' };
+    if (v >= 40) return { color: 'success', text: tr('Elegible por IMC') };
+    if (v >= 35) return { color: 'info', text: tr('Requiere comorbilidad documentada') };
+    if (v >= 30) return { color: 'warning', text: tr('Criterio selectivo') };
+    return { color: 'grey', text: tr('No elegible por IMC') };
 });
 
 const checklistChecked = computed(() => {

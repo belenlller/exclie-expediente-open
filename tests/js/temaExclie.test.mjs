@@ -13,6 +13,15 @@ import { createRenderer, defineComponent, h, nextTick, reactive, ref } from 'vue
 import theme from '../../resources/js/plugins/vuetify/theme.js'
 import { tr } from '../../resources/js/i18n/config.js'
 import portalEs from '../../resources/js/i18n/portal/es.js'
+import { agregarDiccionario } from '../../resources/js/i18n/interfaz/index.js'
+import { leerDiccionarios } from '../../resources/js/i18n/interfaz/compilar/diccionarios.js'
+
+// Las frases de tr() viven en diccionarios por área que el navegador descarga solo fuera del español (i18n/interfaz);
+// aquí se cargan todos para comprobar que las traducciones existen.
+const { porIdioma } = await leerDiccionarios()
+for (const [idioma, areas] of Object.entries(porIdioma)) {
+    for (const diccionario of Object.values(areas)) agregarDiccionario(idioma, diccionario)
+}
 
 const RAIZ = process.env.EXCLIE_RAIZ_PRUEBA
     ? pathToFileURL(`${process.env.EXCLIE_RAIZ_PRUEBA.replace(/\/+$/, '')}/`)

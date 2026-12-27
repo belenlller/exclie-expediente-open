@@ -4,6 +4,9 @@ import { Head, useForm } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import CrudPage from '@/Components/V2/CrudPage.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   settings: { type: Object, required: true },
@@ -14,9 +17,9 @@ const snackbar = useSnackbar()
 const crudPage = ref(null)
 
 const headers = [
-  { title: 'Clave', key: 'key' },
-  { title: 'Valor', key: 'value', width: 300 },
-  { title: 'Categoría', key: 'category', width: 140 },
+  { title: tr('Clave'), key: 'key' },
+  { title: tr('Valor'), key: 'value', width: 300 },
+  { title: tr('Categoría'), key: 'category', width: 140 },
 ]
 
 const form = useForm({
@@ -42,17 +45,17 @@ function handleSave(editingItem) {
   form.put(route('admin.settings.update', form.key), {
     onSuccess: () => {
       crudPage.value?.closeDialog()
-      snackbar.showSuccess('Configuración actualizada')
+      snackbar.showSuccess(tr('Configuración actualizada'))
     },
     onError: () => {
-      snackbar.showError('No se pudo guardar')
+      snackbar.showError(tr('No se pudo guardar'))
     },
   })
 }
 
 function getValueDisplay(item) {
   if (item.is_encrypted) return '••••••••'
-  if (item.type === 'boolean') return item.value === '1' || item.value === true ? 'Verdadero' : 'Falso'
+  if (item.type === 'boolean') return item.value === '1' || item.value === true ? tr('Verdadero') : tr('Falso')
   return item.value
 }
 </script>

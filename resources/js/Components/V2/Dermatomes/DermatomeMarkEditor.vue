@@ -126,6 +126,9 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr, trEn } = useLocale()
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
@@ -145,32 +148,32 @@ const dialogOpen = computed({
 const isEdit = computed(() => !!props.initial?.id)
 
 const painTypes = [
-  { value: 'urente', label: 'Urente (ardoroso)' },
-  { value: 'punzante', label: 'Punzante' },
-  { value: 'electrico', label: 'Eléctrico (parestésico)' },
-  { value: 'sordo', label: 'Sordo' },
-  { value: 'opresivo', label: 'Opresivo' },
-  { value: 'tirante', label: 'Tirante' },
-  { value: 'pulsante', label: 'Pulsante' },
-  { value: 'lacerante', label: 'Lacerante' },
-  { value: 'frio', label: 'Frío' },
-  { value: 'hormigueo', label: 'Hormigueo' },
-  { value: 'otro', label: 'Otro (describe en notas)' },
+  { value: 'urente', label: tr('Urente (ardoroso)') },
+  { value: 'punzante', label: tr('Punzante') },
+  { value: 'electrico', label: tr('Eléctrico (parestésico)') },
+  { value: 'sordo', label: tr('Sordo') },
+  { value: 'opresivo', label: tr('Opresivo') },
+  { value: 'tirante', label: tr('Tirante') },
+  { value: 'pulsante', label: tr('Pulsante') },
+  { value: 'lacerante', label: tr('Lacerante') },
+  { value: 'frio', label: tr('Frío') },
+  { value: 'hormigueo', label: tr('Hormigueo') },
+  { value: 'otro', label: tr('Otro (describe en notas)') },
 ]
 
 // Los 9 valores del enum `side`. Los cuatro lateralizados (left_anterior…)
 // eran inalcanzables desde la UI anterior porque no se guardaba lateralidad;
 // ahora el overlay la aporta y se prellenan solos.
 const OPCIONES_LADO = [
-  { value: 'left_anterior', label: 'Izquierdo · anterior' },
-  { value: 'right_anterior', label: 'Derecho · anterior' },
-  { value: 'left_posterior', label: 'Izquierdo · posterior' },
-  { value: 'right_posterior', label: 'Derecho · posterior' },
-  { value: 'left', label: 'Izquierdo' },
-  { value: 'right', label: 'Derecho' },
-  { value: 'anterior', label: 'Anterior' },
-  { value: 'posterior', label: 'Posterior' },
-  { value: 'both', label: 'Bilateral' },
+  { value: 'left_anterior', label: tr('Izquierdo · anterior') },
+  { value: 'right_anterior', label: tr('Derecho · anterior') },
+  { value: 'left_posterior', label: tr('Izquierdo · posterior') },
+  { value: 'right_posterior', label: tr('Derecho · posterior') },
+  { value: 'left', label: tr('Izquierdo') },
+  { value: 'right', label: tr('Derecho') },
+  { value: 'anterior', label: trEn('anatomia')('Anterior') },
+  { value: 'posterior', label: trEn('anatomia')('Posterior') },
+  { value: 'both', label: tr('Bilateral') },
 ]
 
 const catalogOptions = computed(() =>

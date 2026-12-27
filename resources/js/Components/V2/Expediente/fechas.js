@@ -6,6 +6,7 @@
 // Un resultado con solo fecha llega como medianoche UTC ("2026-11-18T00:00:00+00:00"); leído como
 // instante caería el día anterior en México, así que medianoche exacta en UTC se lee como fecha.
 
+import { tr } from '../../../i18n/interfaz/index.js'
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 const MESES_LARGOS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
 
@@ -65,12 +66,12 @@ export function haceCuanto(fecha) {
     const a = new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate())
     const b = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())
     const dias = Math.round((b - a) / 864e5)
-    if (dias <= 0) return 'hoy'
-    if (dias === 1) return 'ayer'
-    if (dias < 60) return `hace ${dias} días`
+    if (dias <= 0) return tr('hoy')
+    if (dias === 1) return tr('ayer')
+    if (dias < 60) return tr`hace ${dias} días`
     const meses = Math.floor(dias / 30.44)
-    if (meses < 24) return `hace ${meses} meses`
-    return `hace ${Math.floor(dias / 365.25)} años`
+    if (meses < 24) return tr`hace ${meses} meses`
+    return tr`hace ${Math.floor(dias / 365.25)} años`
 }
 
 export function claveEvento(event) {

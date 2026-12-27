@@ -4,6 +4,9 @@ import { Head, router } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineOptions({ layout: LayoutV2 })
 
@@ -18,13 +21,13 @@ const { confirmDelete } = useConfirmDialog()
 
 // --- Categorías ---
 const categoryLabels = {
-  diet: 'Dieta',
-  recommendation: 'Recomendación',
-  format: 'Formato',
-  template: 'Plantilla',
-  indication: 'Indicación',
-  letter: 'Carta Médica',
-  other: 'Otro',
+  diet: tr('Dieta'),
+  recommendation: tr('Recomendación'),
+  format: tr('Formato'),
+  template: tr('Plantilla'),
+  indication: tr('Indicación'),
+  letter: tr('Carta Médica'),
+  other: tr('Otro'),
 }
 
 const categoryColors = {
@@ -64,9 +67,9 @@ function applyToPatient() {
     onSuccess: () => {
       showApplyDialog.value = false
       applyForm.value = { patient_id: null, consultation_id: null, custom_notes: '' }
-      showSuccess('Recurso aplicado al paciente')
+      showSuccess(tr('Recurso aplicado al paciente'))
     },
-    onError: () => showError('No se pudo aplicar el recurso'),
+    onError: () => showError(tr('No se pudo aplicar el recurso')),
     onFinish: () => { applyLoading.value = false },
   })
 }
@@ -77,8 +80,8 @@ async function handleDelete() {
   if (!confirmed) return
 
   router.delete(route('clinical.doctor-resources.destroy', props.resource.id), {
-    onSuccess: () => showSuccess('Recurso eliminado'),
-    onError: () => showError('No se pudo eliminar'),
+    onSuccess: () => showSuccess(tr('Recurso eliminado')),
+    onError: () => showError(tr('No se pudo eliminar')),
   })
 }
 
@@ -86,7 +89,7 @@ async function handleDelete() {
 function getPatientDisplayName(app) {
   return app?.patient?.full_name?.trim()
     || [app?.patient?.first_name, app?.patient?.paternal_last_name, app?.patient?.maternal_last_name].filter(Boolean).join(' ')
-    || 'Paciente'
+    || tr('Paciente')
 }
 
 function formatDate(dateStr) {

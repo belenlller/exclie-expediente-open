@@ -2,6 +2,9 @@
 import { ref, computed, nextTick, onMounted } from 'vue';
 import axios from 'axios';
 import { debounce } from 'lodash';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr, trEn } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Array, default: () => [] },
@@ -219,7 +222,7 @@ async function savePersonalDiagnosis() {
             personalErrors.value = error.response.data.errors || {};
         } else {
             console.error('Error saving personal diagnosis:', error);
-            personalErrors.value = { description: ['No se pudo guardar el diagnóstico personal.'] };
+            personalErrors.value = { description: [tr('No se pudo guardar el diagnóstico personal.')] };
         }
     } finally {
         personalSaving.value = false;
@@ -243,9 +246,9 @@ function getBadgeColor(type) {
 // Get type label
 function getTypeLabel(type) {
     switch (type) {
-        case 'CIE10': return 'CIE-10';
-        case 'CIE11': return 'CIE-11';
-        case 'PERSONAL': return 'Personal';
+        case 'CIE10': return tr('CIE-10');
+        case 'CIE11': return tr('CIE-11');
+        case 'PERSONAL': return trEn('diagnostico')('Personal');
         default: return type;
     }
 }

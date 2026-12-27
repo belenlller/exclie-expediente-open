@@ -2,6 +2,9 @@
 import { ref, computed, watch } from 'vue';
 import { useSnackbar } from '@/composables/useSnackbar';
 import { matchesSearch } from '@/Utils/searchText';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     visible: { type: Boolean, required: true },
@@ -40,7 +43,7 @@ async function fetchTemplates() {
         popularTemplates.value = popularRes.data || [];
     } catch (e) {
         console.error('Error loading templates:', e);
-        snackbar.showError('No se pudieron cargar los templates');
+        snackbar.showError(tr('No se pudieron cargar los templates'));
     } finally {
         loadingTemplates.value = false;
     }
@@ -116,10 +119,10 @@ watch(() => props.visible, (newVal) => {
                             v-else
                             :items="popularTemplates"
                             :headers="[
-                                { title: 'Nombre', key: 'name', sortable: true },
-                                { title: 'Calorias', key: 'target_kcal_daily' },
-                                { title: 'Usos', key: 'usage_count' },
-                                { title: 'Visibilidad', key: 'is_public' },
+                                { title: tr('Nombre'), key: 'name', sortable: true },
+                                { title: tr('Calorias'), key: 'target_kcal_daily' },
+                                { title: tr('Usos'), key: 'usage_count' },
+                                { title: tr('Visibilidad'), key: 'is_public' },
                                 { title: '', key: 'actions', sortable: false, align: 'end' },
                             ]"
                             density="comfortable"
@@ -177,10 +180,10 @@ watch(() => props.visible, (newVal) => {
                             v-else
                             :items="filteredTemplates"
                             :headers="[
-                                { title: 'Nombre', key: 'name', sortable: true },
-                                { title: 'Calorias', key: 'target_kcal_daily' },
-                                { title: 'Usos', key: 'usage_count' },
-                                { title: 'Visibilidad', key: 'is_public' },
+                                { title: tr('Nombre'), key: 'name', sortable: true },
+                                { title: tr('Calorias'), key: 'target_kcal_daily' },
+                                { title: tr('Usos'), key: 'usage_count' },
+                                { title: tr('Visibilidad'), key: 'is_public' },
                                 { title: '', key: 'actions', sortable: false, align: 'end' },
                             ]"
                             density="comfortable"

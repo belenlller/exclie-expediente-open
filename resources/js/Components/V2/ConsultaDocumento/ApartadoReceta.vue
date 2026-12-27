@@ -2,6 +2,9 @@
 import { computed, ref } from 'vue';
 import PrescriptionManager from '@/Components/Clinical/PrescriptionManager.vue';
 import { repetirReceta, fechaCorta } from './consultaDocumento.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 // Receta: el PrescriptionManager de siempre (con su aviso de alergias) y «Repetir la última receta», que copia
 // los renglones de la última consulta con receta a esta captura. No crea otra consulta: se guarda con esta.
@@ -16,15 +19,15 @@ const aviso = ref('');
 const nombres = computed(() => {
     const r = props.ultima?.renglones ?? [];
     const n = r.slice(0, 3).map((p) => String(p.medication || '').trim()).filter(Boolean);
-    return n.join(', ') + (r.length > 3 ? ` y ${r.length - 3} más` : '');
+    return n.join(', ') + (r.length > 3 ? tr` y ${r.length - 3} más` : '');
 });
 
 function repetir() {
     const { lista, agregados, repetidos } = repetirReceta(props.form.prescriptions, props.ultima?.renglones);
     props.form.prescriptions = lista;
     const fecha = fechaCorta(props.ultima?.fecha, { conAnio: false });
-    if (agregados === 0) aviso.value = `Los medicamentos de la receta del ${fecha} ya están en esta receta.`;
-    else aviso.value = `Se agregaron ${agregados} ${agregados === 1 ? 'medicamento' : 'medicamentos'} de la receta del ${fecha}${repetidos ? ` (${repetidos} ya estaban)` : ''}. Revisa dosis y duración antes de guardar.`;
+    if (agregados === 0) aviso.value = tr`Los medicamentos de la receta del ${fecha} ya están en esta receta.`;
+    else aviso.value = tr`Se agregaron ${agregados} ${agregados === 1 ? tr('medicamento') : tr('medicamentos')} de la receta del ${fecha}${repetidos ? tr` (${repetidos} ya estaban)` : ''}. Revisa dosis y duración antes de guardar.`;
 }
 </script>
 

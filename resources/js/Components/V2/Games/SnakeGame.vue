@@ -1,6 +1,9 @@
 <script setup>
 import { ref, onMounted, onUnmounted, computed, watch, nextTick } from 'vue'
 import { useTheme } from 'vuetify'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 // ── Emits & Props ──────────────────────────────────────────────────────
 const emit = defineEmits(['game-over', 'back'])
@@ -278,11 +281,11 @@ function draw() {
     ctx.font = 'bold 28px "Inter", "DM Sans", sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillText('Game Over', CANVAS_SIZE / 2, CANVAS_SIZE / 2 - 20)
+    ctx.fillText(tr('Game Over'), CANVAS_SIZE / 2, CANVAS_SIZE / 2 - 20)
 
     ctx.fillStyle = c.text
     ctx.font = '16px "Inter", "DM Sans", sans-serif'
-    ctx.fillText(`Puntos: ${score.value}`, CANVAS_SIZE / 2, CANVAS_SIZE / 2 + 15)
+    ctx.fillText(tr`Puntos: ${score.value}`, CANVAS_SIZE / 2, CANVAS_SIZE / 2 + 15)
   }
 
   // Paused overlay
@@ -294,7 +297,7 @@ function draw() {
     ctx.font = 'bold 24px "Inter", "DM Sans", sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillText('Pausa', CANVAS_SIZE / 2, CANVAS_SIZE / 2)
+    ctx.fillText(tr('Pausa'), CANVAS_SIZE / 2, CANVAS_SIZE / 2)
   }
 
   if (!gameOver.value) {

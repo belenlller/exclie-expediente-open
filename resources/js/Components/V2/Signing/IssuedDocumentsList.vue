@@ -5,6 +5,9 @@
  */
 import { ref, watch, onMounted } from 'vue'
 import axios from 'axios'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   kind: { type: String, required: true }, // consulta | radiologia | biosenales
@@ -24,7 +27,7 @@ async function load() {
     const { data } = await axios.get(route('issued-documents.by-source', [props.kind, props.sourceId]))
     documents.value = data.documents
   } catch {
-    error.value = 'No se pudieron cargar los documentos firmados.'
+    error.value = tr('No se pudieron cargar los documentos firmados.')
   } finally {
     loading.value = false
   }
@@ -47,7 +50,7 @@ defineExpose({ load })
       <template #append><v-btn variant="text" size="small" @click="load">Reintentar</v-btn></template>
     </v-alert>
     <div v-else-if="!documents.length" class="d-flex align-center ga-2 text-body-2 text-medium-emphasis py-2">
-      <v-icon size="small">mdi-file-certificate-outline</v-icon>{{ emptyText }}
+      <v-icon size="small">mdi-file-certificate-outline</v-icon>{{ tr(emptyText) }}
     </div>
     <v-list v-else density="compact" class="bg-transparent pa-0">
       <v-list-item v-for="d in documents" :key="d.uuid" class="px-0" :class="{ 'text-medium-emphasis': d.status === 'cancelled' }">

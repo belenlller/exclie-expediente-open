@@ -41,6 +41,9 @@ import {
     urlConParametros, debeAvisarAlSalir, esAtajoGuardar, guardarPreferencia, marcarCierre, quitarCierre,
     limpiarRedireccion, fechaCorta, OPCIONALES,
 } from '@/Components/V2/ConsultaDocumento/consultaDocumento.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     patients: { type: Array, required: true },
@@ -147,7 +150,7 @@ function etiqueta(id) {
     if (id === 'especialidad') {
         if (esp.isSpecialtyFirst.value) return esp.specialtyFirstTitle.value;
         if (esp.inlineSpecialty.value) return esp.inlineSpecialtyTitle.value;
-        return esp.specialtyEntry.value ? `Especialidad · ${esp.specialtyEntry.value.label}` : 'Especialidad';
+        return esp.specialtyEntry.value ? tr`Especialidad · ${esp.specialtyEntry.value.label}` : tr('Especialidad');
     }
     return etiquetaApartado(id, { etiquetaExamen: esp.labelExamenFisico.value });
 }
@@ -206,7 +209,7 @@ function alCerrarPestana(e) {
 const quitarAntes = router.on('before', (event) => {
     const visita = event.detail?.visit;
     if (!debeAvisarAlSalir(visita, { sucio: sucio.value, permitido: permitirSalida, urlActual: window.location.href })) return undefined;
-    if (!window.confirm('Esta consulta tiene cambios sin guardar. Si sales, se pierden. ¿Salir de todos modos?')) return false;
+    if (!window.confirm(tr('Esta consulta tiene cambios sin guardar. Si sales, se pierden. ¿Salir de todos modos?'))) return false;
     permitirSalida = true;
     return undefined;
 });
@@ -226,10 +229,10 @@ const borradores = new Set(); // consultas vacías creadas por el Dictado desde 
 let idsPrevios = null; // consultas del paciente que ya existían al mandar
 let instantaneaEnvio = null;
 const estadoTexto = computed(() => {
-    if (aceptada.value) return 'Guardada';
-    if (form.processing || verificando.value) return 'Guardando…';
-    if (fallo.value || errores.value.length) return 'No se guardó';
-    return 'Sin guardar';
+    if (aceptada.value) return tr('Guardada');
+    if (form.processing || verificando.value) return tr('Guardando…');
+    if (fallo.value || errores.value.length) return tr('No se guardó');
+    return tr('Sin guardar');
 });
 const puedeGuardar = computed(() => !!form.patient_id && !form.processing && !verificando.value && !aceptada.value);
 
@@ -367,8 +370,8 @@ async function reintentar() {
         const tipo = clasificarFallo(r.status);
         fallo.value = { tipo, status: r.status, mensaje: mensajeFallo(tipo, r.status) };
         notaReintento.value = tipo === 'sesion'
-            ? 'La sesión sigue cerrada: inicia sesión en otra pestaña con tu usuario y vuelve aquí.'
-            : 'Todavía no hay respuesta del servidor. Espera un momento y vuelve a intentar.';
+            ? tr('La sesión sigue cerrada: inicia sesión en otra pestaña con tu usuario y vuelve aquí.')
+            : tr('Todavía no hay respuesta del servidor. Espera un momento y vuelve a intentar.');
         return;
     }
     guardar();
@@ -381,18 +384,18 @@ function iniciarSesion() {
 function abrirGuardada(id) {
     // Lo cambiado después de mandar no está en la consulta guardada: se avisa antes de soltarlo.
     if (instantaneaEnvio !== null && instantanea() !== instantaneaEnvio
-        && !window.confirm('Lo que cambiaste después de guardar no está en la consulta guardada. Ábrela y usa «Editar» para agregarlo. ¿Abrirla ahora?')) return;
+        && !window.confirm(tr('Lo que cambiaste después de guardar no está en la consulta guardada. Ábrela y usa «Editar» para agregarlo. ¿Abrirla ahora?'))) return;
     permitirSalida = true;
     router.visit(route('v2.consultations.show', id));
 }
 
 // ── Navegación ────────────────────────────────────────────────────────────────
-const volverEtiqueta = computed(() => (pacienteVisible.value ? 'Expediente' : 'Consultas'));
+const volverEtiqueta = computed(() => (pacienteVisible.value ? tr('Expediente') : tr('Consultas')));
 function volver() {
     router.visit(pacienteVisible.value ? route('v2.patients.show', pacienteVisible.value.id) : route('v2.consultations.index'));
 }
 function pantallaAnterior() {
-    if (sucio.value && !window.confirm('Lo que escribiste aquí no pasa a la pantalla anterior. ¿Cambiar de pantalla de todos modos?')) return;
+    if (sucio.value && !window.confirm(tr('Lo que escribiste aquí no pasa a la pantalla anterior. ¿Cambiar de pantalla de todos modos?'))) return;
     guardarPreferencia(almacen('localStorage'), userId.value, false);
     permitirSalida = true;
     router.visit(urlConParametros(route('v2.consultations.create'), window.location.search));
@@ -409,7 +412,7 @@ let observador = null;
 const titulo = computed(() => {
     const d = new Date();
     const hoy = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    return String(form.consulted_at || '').startsWith(hoy) ? 'Consulta de hoy' : `Consulta del ${fechaCorta(form.consulted_at)}`;
+    return String(form.consulted_at || '').startsWith(hoy) ? tr('Consulta de hoy') : tr`Consulta del ${fechaCorta(form.consulted_at)}`;
 });
 
 const fichaAbierta = ref(false);
@@ -465,7 +468,7 @@ onBeforeUnmount(() => {
                 :allergy-state="allergyState"
                 :alergias-nuevas="form.allergy_status === 'present' ? (form.allergies || []) : []"
                 :estado="estadoTexto"
-                :estado-error="estadoTexto === 'No se guardó'"
+                :estado-error="estadoTexto === tr('No se guardó')"
                 :procesando="form.processing"
                 :puede-guardar="puedeGuardar"
                 :volver-etiqueta="volverEtiqueta"

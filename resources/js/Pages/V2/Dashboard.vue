@@ -11,6 +11,9 @@ import CifraAnimada from '@/Components/V2/Tablero/CifraAnimada.vue';
 import GraficaConsultas from '@/Components/V2/Tablero/GraficaConsultas.vue';
 import GuiaPrimerosPasos from '@/Components/V2/Tablero/GuiaPrimerosPasos.vue';
 import SelectorPeriodo from '@/Components/V2/Tablero/SelectorPeriodo.vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 type Alcance = 'propio' | 'medico' | 'equipo' | 'establecimiento' | 'ninguno';
 
@@ -96,7 +99,7 @@ const page = usePage();
 // El nombre (con título solo si hay certeza, y nunca «Dr.» a quien no es médico) lo arma el servidor: DashboardGreeting.
 const saludo = computed(() => {
     const h = props.today.hour;
-    const momento = h >= 5 && h < 12 ? 'Buenos días' : h >= 12 && h < 19 ? 'Buenas tardes' : 'Buenas noches';
+    const momento = h >= 5 && h < 12 ? tr('Buenos días') : h >= 12 && h < 19 ? tr('Buenas tardes') : tr('Buenas noches');
 
     return props.today.greeting_name ? `${momento}, ${props.today.greeting_name}` : momento;
 });
@@ -111,7 +114,7 @@ const resumenDia = computed(() => {
     if (n === 0) {
         return `${props.today.label} · ${sinHistoria.value && !sinIndicadores.value ? 'Bienvenido a Exclie' : 'Sin citas hoy'}`;
     }
-    const citas = n === 1 ? '1 cita hoy' : `${n} citas hoy`;
+    const citas = n === 1 ? tr('1 cita hoy') : tr`${n} citas hoy`;
 
     return proxima.value
         ? `${props.today.label} · ${citas}, la próxima a las ${proxima.value.time}`
@@ -133,10 +136,10 @@ const periodo = computed(() => props.indicators.period.selected);
 const diasHistoria = computed(() => props.indicators.history?.days ?? 0);
 
 const tituloSeccion = computed(() => ({
-    propio: 'Tu consulta',
-    medico: `Consulta de ${props.indicators.scope_label || 'un médico'}`,
-    equipo: 'Consulta de tu equipo',
-    establecimiento: 'El establecimiento',
+    propio: tr('Tu consulta'),
+    medico: tr`Consulta de ${props.indicators.scope_label || tr('un médico')}`,
+    equipo: tr('Consulta de tu equipo'),
+    establecimiento: tr('El establecimiento'),
     ninguno: '',
 }[alcance.value]));
 
@@ -160,16 +163,16 @@ function cambiarAlcance(valor: string | null): void {
 
 const notaPeriodo = computed(() => {
     if (sinHistoria.value) {
-        return 'Aún no hay consultas registradas.';
+        return tr('Aún no hay consultas registradas.');
     }
     const cerrados = props.indicators.period.options.some((o) => !o.enabled);
     if (cerrados) {
         const d = diasHistoria.value;
         const llevas = alcance.value === 'propio'
-            ? (d === 0 ? 'Empiezas hoy en Exclie.' : `Llevas ${d} ${d === 1 ? 'día' : 'días'} en Exclie.`)
-            : (d === 0 ? 'La historia empieza hoy.' : `Hay ${d} ${d === 1 ? 'día' : 'días'} de historia.`);
+            ? (d === 0 ? tr('Empiezas hoy en Exclie.') : tr`Llevas ${d} ${d === 1 ? tr('día') : tr('días')} en Exclie.`)
+            : (d === 0 ? tr('La historia empieza hoy.') : tr`Hay ${d} ${d === 1 ? tr('día') : tr('días')} de historia.`);
 
-        return `${llevas} Los demás periodos se abren conforme haya más historia.`;
+        return tr`${llevas} Los demás periodos se abren conforme haya más historia.`;
     }
 
     const { selected, suggested, options } = props.indicators.period;
@@ -177,13 +180,13 @@ const notaPeriodo = computed(() => {
         const sugerido = options.find((o) => o.id === suggested)?.label.toLowerCase() ?? suggested;
 
         return alcance.value === 'propio'
-            ? `Periodo elegido por ti; el sugerido según tu tiempo en Exclie es ${sugerido}. Se recuerda tu elección.`
-            : `Periodo elegido por ti; el sugerido según la historia registrada es ${sugerido}. Se recuerda tu elección.`;
+            ? tr`Periodo elegido por ti; el sugerido según tu tiempo en Exclie es ${sugerido}. Se recuerda tu elección.`
+            : tr`Periodo elegido por ti; el sugerido según la historia registrada es ${sugerido}. Se recuerda tu elección.`;
     }
 
     return alcance.value === 'propio'
-        ? 'Periodo sugerido según tu tiempo en Exclie. Puedes cambiarlo; se recuerda tu elección.'
-        : 'Periodo sugerido según la historia registrada. Puedes cambiarlo; se recuerda tu elección.';
+        ? tr('Periodo sugerido según tu tiempo en Exclie. Puedes cambiarlo; se recuerda tu elección.')
+        : tr('Periodo sugerido según la historia registrada. Puedes cambiarlo; se recuerda tu elección.');
 });
 
 const comparacion = computed((): { flecha: string; sube: boolean; resto: string } => {
@@ -192,22 +195,22 @@ const comparacion = computed((): { flecha: string; sube: boolean; resto: string 
         return { flecha: '', sube: false, resto: '' };
     }
     if (diasHistoria.value < 7) {
-        return { flecha: '', sube: false, resto: alcance.value === 'propio' ? 'Tu primera semana' : 'Primera semana de historia' };
+        return { flecha: '', sube: false, resto: alcance.value === 'propio' ? tr('Tu primera semana') : tr('Primera semana de historia') };
     }
     const c = f.comparison;
     if (!c.available) {
-        return { flecha: '', sube: false, resto: `Comparación disponible al cumplir ${c.needs}` };
+        return { flecha: '', sube: false, resto: tr`Comparación disponible al cumplir ${c.needs}` };
     }
     if (c.previous_total === 0 || c.delta_pct === null) {
-        return { flecha: '', sube: false, resto: 'Sin consultas en el periodo anterior' };
+        return { flecha: '', sube: false, resto: tr('Sin consultas en el periodo anterior') };
     }
     const frente = periodo.value === '7d'
-        ? 'frente a los 7 días anteriores'
+        ? tr('frente a los 7 días anteriores')
         : periodo.value === '15d'
-            ? 'frente a los 15 días anteriores'
-            : `frente al ${c.range_label}`;
+            ? tr('frente a los 15 días anteriores')
+            : tr`frente al ${c.range_label}`;
     if (c.delta_pct === 0) {
-        return { flecha: '', sube: false, resto: `Sin cambio ${frente}` };
+        return { flecha: '', sube: false, resto: tr`Sin cambio ${frente}` };
     }
 
     return {
@@ -218,10 +221,10 @@ const comparacion = computed((): { flecha: string; sube: boolean; resto: string 
 });
 
 const textoNuevos = computed(() => ({
-    propio: 'primera consulta contigo',
-    medico: 'primera consulta con este médico',
-    equipo: 'primera consulta con su médico',
-    establecimiento: 'primera consulta con cada médico',
+    propio: tr('primera consulta contigo'),
+    medico: tr('primera consulta con este médico'),
+    equipo: tr('primera consulta con su médico'),
+    establecimiento: tr('primera consulta con cada médico'),
     ninguno: '',
 }[alcance.value]));
 
@@ -233,8 +236,8 @@ const textoSubsecuentes = computed(() => {
     const pct = Math.round((t.follow_up / t.consultations) * 100);
 
     return alcance.value === 'propio'
-        ? `${pct} % de tus consultas son de pacientes que regresan`
-        : `${pct} % de las consultas son de pacientes que regresan`;
+        ? tr`${pct} % de tus consultas son de pacientes que regresan`
+        : tr`${pct} % de las consultas son de pacientes que regresan`;
 });
 
 const textoRegreso = computed(() => {
@@ -245,8 +248,8 @@ const textoRegreso = computed(() => {
     const pct = Math.round((r.returned / r.new_previous) * 100);
     if (r.new_previous === 1) {
         return r.returned === 1
-            ? 'El paciente nuevo del periodo anterior ya regresó.'
-            : 'El paciente nuevo del periodo anterior aún no regresa.';
+            ? tr('El paciente nuevo del periodo anterior ya regresó.')
+            : tr('El paciente nuevo del periodo anterior aún no regresa.');
     }
 
     return `De los ${r.new_previous.toLocaleString('es-MX')} pacientes nuevos del periodo anterior, `
@@ -415,7 +418,7 @@ function pinPatient(): void {
     <Head title="Inicio — Exclie V2" />
 
     <LayoutV2>
-        <template #title>
+        <template #title v-contexto:navegacion>
             Inicio
         </template>
 

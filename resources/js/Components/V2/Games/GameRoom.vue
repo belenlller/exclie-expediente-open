@@ -1,6 +1,9 @@
 <script setup>
 import { ref, defineAsyncComponent, markRaw, watch } from 'vue'
 import { useGameScores } from '@/composables/useGameScores'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     modelValue: { type: Boolean, default: false },
@@ -133,8 +136,8 @@ watch(() => props.modelValue, (val) => {
                                 @click="openGame(game)"
                             >
                                 <v-icon size="48" :color="game.color" class="mb-3">{{ game.icon }}</v-icon>
-                                <h3 class="text-h6 font-weight-bold mb-1">{{ game.name }}</h3>
-                                <p class="text-caption text-medium-emphasis mb-3">{{ game.description }}</p>
+                                <h3 class="text-h6 font-weight-bold mb-1">{{ tr(game.name) }}</h3>
+                                <p class="text-caption text-medium-emphasis mb-3">{{ tr(game.description) }}</p>
                                 <div class="d-flex justify-center ga-4">
                                     <div class="text-center">
                                         <div class="text-h6 font-weight-bold" :class="`text-${game.color}`">{{ getBestScore(game.id) }}</div>

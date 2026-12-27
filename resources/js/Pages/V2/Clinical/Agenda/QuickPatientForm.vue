@@ -1,6 +1,9 @@
 <script setup>
 import { ref, reactive } from 'vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
@@ -44,20 +47,20 @@ function save() {
 
   axios.post(route('v2.patients.store'), { ...form })
     .then(response => {
-      snackbar.showSuccess('Paciente registrado exitosamente')
+      snackbar.showSuccess(tr('Paciente registrado exitosamente'))
       emit('patient-created', response.data.patient)
       close()
     })
     .catch(error => {
       if (error.response?.status === 422) errors.value = error.response.data.errors || {}
-      snackbar.showError('Error al registrar el paciente')
+      snackbar.showError(tr('Error al registrar el paciente'))
     })
     .finally(() => { saving.value = false })
 }
 
 const sexOptions = [
-  { title: 'Masculino', value: 'M' },
-  { title: 'Femenino', value: 'F' },
+  { title: tr('Masculino'), value: 'M' },
+  { title: tr('Femenino'), value: 'F' },
 ]
 </script>
 

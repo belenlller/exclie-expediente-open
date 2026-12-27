@@ -3,6 +3,9 @@ import { ref, computed } from 'vue'
 import { Head, Link, useForm } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import EmptyState from '@/Components/V2/EmptyState.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineOptions({ layout: LayoutV2 })
 
@@ -19,16 +22,16 @@ const props = defineProps({
 })
 
 const HELP = {
-  health_data: 'Permite registrar y usar tu información de salud para atenderte. Si la revocas, tu médico conserva lo que la ley obliga (al menos 5 años), pero no podrá seguir integrando tu expediente en Exclie.',
-  ai: 'Herramientas de apoyo: a tu médico le resumen tu expediente y le proponen borradores que él revisa y firma; a ti te explican tu información. Nunca deciden por sí solas.',
-  telemedicine: 'Consultas por videollamada o mensajes con tu médico.',
-  share_doctors: 'Que tu médico pueda dar acceso a tu expediente a otros médicos (segunda opinión, interconsulta).',
+  health_data: tr('Permite registrar y usar tu información de salud para atenderte. Si la revocas, tu médico conserva lo que la ley obliga (al menos 5 años), pero no podrá seguir integrando tu expediente en Exclie.'),
+  ai: tr('Herramientas de apoyo: a tu médico le resumen tu expediente y le proponen borradores que él revisa y firma; a ti te explican tu información. Nunca deciden por sí solas.'),
+  telemedicine: tr('Consultas por videollamada o mensajes con tu médico.'),
+  share_doctors: tr('Que tu médico pueda dar acceso a tu expediente a otros médicos (segunda opinión, interconsulta).'),
 }
 const STATUS = {
-  granted: { label: 'Autorizado', color: 'success' },
-  revoked: { label: 'Revocado', color: 'error' },
-  objected: { label: 'Me opongo', color: 'error' },
-  pending: { label: 'Sin decidir', color: undefined },
+  granted: { label: tr('Autorizado'), color: 'success' },
+  revoked: { label: tr('Revocado'), color: 'error' },
+  objected: { label: tr('Me opongo'), color: 'error' },
+  pending: { label: tr('Sin decidir'), color: undefined },
 }
 
 // ---- Consentimientos ----
@@ -70,15 +73,15 @@ function submitArco() {
 }
 const rightOptions = computed(() => Object.entries(props.arco_rights).map(([value, title]) => ({ value, title })))
 const RIGHT_HELP = {
-  access: 'Conocer qué datos tuyos se tienen y cómo se usan. Recuerda que en "Mi copia" puedes descargarlos de inmediato.',
-  rectification: 'Corregir un dato inexacto o incompleto (por ejemplo, tu fecha de nacimiento o una alergia).',
-  cancellation: 'Que se eliminen datos que ya no son necesarios. El expediente clínico se conserva el tiempo que exige la ley; mientras tanto se bloquea para otros usos.',
-  opposition: 'Que se deje de usar tu información para un fin específico, o retirar el acceso a un médico.',
+  access: tr('Conocer qué datos tuyos se tienen y cómo se usan. Recuerda que en "Mi copia" puedes descargarlos de inmediato.'),
+  rectification: tr('Corregir un dato inexacto o incompleto (por ejemplo, tu fecha de nacimiento o una alergia).'),
+  cancellation: tr('Que se eliminen datos que ya no son necesarios. El expediente clínico se conserva el tiempo que exige la ley; mientras tanto se bloquea para otros usos.'),
+  opposition: tr('Que se deje de usar tu información para un fin específico, o retirar el acceso a un médico.'),
 }
 const arcoStatus = (a) => {
-  if (a.status === 'received') return { label: a.overdue ? 'Plazo vencido' : 'En revisión', color: a.overdue ? 'error' : 'info' }
-  if (a.status === 'answered') return { label: 'Procedente: en proceso', color: 'primary' }
-  return { label: a.resolution === 'denied' ? 'Improcedente' : 'Cumplida', color: a.resolution === 'denied' ? 'warning' : 'success' }
+  if (a.status === 'received') return { label: a.overdue ? tr('Plazo vencido') : tr('En revisión'), color: a.overdue ? 'error' : 'info' }
+  if (a.status === 'answered') return { label: tr('Procedente: en proceso'), color: 'primary' }
+  return { label: a.resolution === 'denied' ? tr('Improcedente') : tr('Cumplida'), color: a.resolution === 'denied' ? 'warning' : 'success' }
 }
 
 const fmt = (iso) => iso ? new Date(iso.length === 10 ? iso + 'T12:00:00' : iso.replace(' ', 'T')).toLocaleDateString('es-MX', { year: 'numeric', month: 'short', day: 'numeric' }) : '—'

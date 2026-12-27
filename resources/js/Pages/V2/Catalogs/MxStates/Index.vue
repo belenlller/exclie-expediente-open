@@ -2,6 +2,9 @@
 import { Head } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import CrudPage from '@/Components/V2/CrudPage.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineProps({
   states: { type: Array, default: () => [] },
@@ -10,7 +13,7 @@ defineProps({
 const headers = [
   { title: 'INEGI', key: 'inegi_code', width: 100 },
   { title: 'CURP', key: 'curp_code', width: 100 },
-  { title: 'Nombre', key: 'name' },
+  { title: tr('Nombre'), key: 'name' },
 ]
 </script>
 

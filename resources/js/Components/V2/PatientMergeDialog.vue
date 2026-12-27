@@ -3,6 +3,9 @@ import { ref, computed, watch } from 'vue';
 import axios from 'axios';
 import { router } from '@inertiajs/vue3';
 import { useSnackbar } from '@/composables/useSnackbar';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 // Fusionar un expediente duplicado (una médica usuaria, 2026-10-28: "hay pacientes que dicen que son de
 // primera vez y ya habían acudido… se duplican con diferentes consultas, ¿cómo los juntamos?").
@@ -26,9 +29,9 @@ const confirm = ref(false);
 const merging = ref(false);
 
 const FIELD_LABELS = {
-    mobile_phone: 'celular', home_phone: 'teléfono de casa', email: 'correo', curp: 'CURP', occupation: 'ocupación',
-    referred_by: 'quién la recomendó', birth_date: 'fecha de nacimiento', blood_type: 'tipo de sangre',
-    maternal_last_name: 'apellido materno', marital_status: 'estado civil', address_street: 'domicilio', profile_photo_path: 'foto',
+    mobile_phone: tr('celular'), home_phone: tr('teléfono de casa'), email: tr('correo'), curp: 'CURP', occupation: tr('ocupación'),
+    referred_by: tr('quién la recomendó'), birth_date: tr('fecha de nacimiento'), blood_type: tr('tipo de sangre'),
+    maternal_last_name: tr('apellido materno'), marital_status: tr('estado civil'), address_street: tr('domicilio'), profile_photo_path: tr('foto'),
 };
 
 function reset() {
@@ -74,7 +77,7 @@ async function loadPreview() {
         keep.value = data.keep;
     } catch (e) {
         preview.value = null;
-        error.value = e.response?.data?.errors?.other?.[0] || e.response?.data?.message || 'No se pudo preparar la fusión.';
+        error.value = e.response?.data?.errors?.other?.[0] || e.response?.data?.message || tr('No se pudo preparar la fusión.');
     } finally {
         loadingPreview.value = false;
     }
@@ -102,7 +105,7 @@ const fillsText = computed(() => {
     const fills = preview.value?.fills || [];
     const named = fills.map((f) => FIELD_LABELS[f]).filter(Boolean);
     const rest = fills.length - named.length;
-    return [...named, ...(rest ? [`${rest} dato(s) más`] : [])].join(', ');
+    return [...named, ...(rest ? [tr`${rest} dato(s) más`] : [])].join(', ');
 });
 
 function merge() {
@@ -111,9 +114,9 @@ function merge() {
     router.post(route('v2.patients.merge', props.patient.id), { other: other.value.id, keep: keep.value, confirm: confirm.value }, {
         onSuccess: (page) => {
             emit('update:modelValue', false);
-            snackbar.show(page.props?.flash?.success || 'Expedientes fusionados', 'success');
+            snackbar.show(page.props?.flash?.success || tr('Expedientes fusionados'), 'success');
         },
-        onError: (errors) => { error.value = Object.values(errors)[0] || 'No se pudo fusionar.'; },
+        onError: (errors) => { error.value = Object.values(errors)[0] || tr('No se pudo fusionar.'); },
         onFinish: () => { merging.value = false; },
     });
 }

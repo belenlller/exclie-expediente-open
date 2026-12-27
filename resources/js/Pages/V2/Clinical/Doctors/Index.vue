@@ -4,6 +4,9 @@ import { Head, useForm } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import CrudPage from '@/Components/V2/CrudPage.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineProps({
   doctors: { type: Array, default: () => [] },
@@ -13,10 +16,10 @@ const snackbar = useSnackbar()
 const crudPage = ref(null)
 
 const headers = [
-  { title: 'Nombre', key: 'name', sortable: false },
-  { title: 'Cédula', key: 'professional_license', width: 150 },
-  { title: 'Teléfono', key: 'phone', width: 140 },
-  { title: 'Email', key: 'email' },
+  { title: tr('Nombre'), key: 'name', sortable: false },
+  { title: tr('Cédula'), key: 'professional_license', width: 150 },
+  { title: tr('Teléfono'), key: 'phone', width: 140 },
+  { title: tr('Email'), key: 'email' },
 ]
 
 const form = useForm({
@@ -54,18 +57,18 @@ function handleSave(editingItem) {
   form[isEditing ? 'put' : 'post'](url, {
     onSuccess: () => {
       crudPage.value?.closeDialog()
-      snackbar.showSuccess(isEditing ? 'Médico actualizado' : 'Médico creado')
+      snackbar.showSuccess(isEditing ? tr('Médico actualizado') : tr('Médico creado'))
     },
     onError: () => {
-      snackbar.showError('No se pudo guardar el médico')
+      snackbar.showError(tr('No se pudo guardar el médico'))
     },
   })
 }
 
 function handleDelete({ item }) {
   form.delete(route('clinical.doctors.destroy', item.id), {
-    onSuccess: () => snackbar.showSuccess('Médico eliminado'),
-    onError: () => snackbar.showError('No se pudo eliminar'),
+    onSuccess: () => snackbar.showSuccess(tr('Médico eliminado')),
+    onError: () => snackbar.showError(tr('No se pudo eliminar')),
   })
 }
 </script>
@@ -84,7 +87,7 @@ function handleDelete({ item }) {
       :search-fields="['first_name', 'paternal_last_name', 'maternal_last_name', 'professional_license', 'email']"
       search-placeholder="Buscar por nombre, cédula o email..."
       create-label="Nuevo Médico"
-      :form-title="(isEditing) => isEditing ? 'Editar Médico' : 'Nuevo Médico'"
+      :form-title="(isEditing) => isEditing ? tr('Editar Médico') : tr('Nuevo Médico')"
       :form-width="600"
       empty-icon="mdi-doctor"
       empty-text="No hay médicos registrados"

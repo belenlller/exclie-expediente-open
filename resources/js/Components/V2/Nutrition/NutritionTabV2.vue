@@ -4,6 +4,9 @@ import { useSnackbar } from '@/composables/useSnackbar';
 import { useConfirmDialog } from '@/composables/useConfirmDialog';
 import NutritionPlanCardV2 from './NutritionPlanCardV2.vue';
 import TemplateSelectorV2 from './TemplateSelectorV2.vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     patientId: { type: Number, required: true },
@@ -28,7 +31,7 @@ async function fetchPlans() {
         plans.value = res.data.data || [];
     } catch (e) {
         console.error('Error loading nutrition plans:', e);
-        snackbar.showError('No se pudieron cargar los planes nutricionales.');
+        snackbar.showError(tr('No se pudieron cargar los planes nutricionales.'));
     } finally {
         loading.value = false;
     }
@@ -45,12 +48,12 @@ async function handleTemplateSelected(template) {
             start_date: startDate.toISOString().split('T')[0],
         });
 
-        snackbar.showSuccess(`Plan "${template.name}" creado exitosamente`);
+        snackbar.showSuccess(tr`Plan "${template.name}" creado exitosamente`);
         showTemplateSelector.value = false;
         await fetchPlans();
     } catch (e) {
         console.error('Error instantiating template:', e);
-        snackbar.showError(e.response?.data?.message || 'No se pudo crear el plan');
+        snackbar.showError(e.response?.data?.message || tr('No se pudo crear el plan'));
     } finally {
         creatingPlan.value = false;
     }
@@ -60,11 +63,11 @@ async function generatePlanPdf(planId) {
     generatingPdf.value = planId;
     try {
         const res = await window.axios.post(`/nutrition/plans/${planId}/generate-pdf`);
-        snackbar.showSuccess(res.data.message || 'PDF generado exitosamente con IA');
+        snackbar.showSuccess(res.data.message || tr('PDF generado exitosamente con IA'));
         await fetchPlans();
     } catch (e) {
         console.error('Error generating PDF:', e);
-        snackbar.showError(e.response?.data?.message || 'No se pudo generar el PDF');
+        snackbar.showError(e.response?.data?.message || tr('No se pudo generar el PDF'));
     } finally {
         generatingPdf.value = null;
     }
@@ -75,15 +78,15 @@ function viewPlanPdf(planId) {
 }
 
 async function deletePlan(planId) {
-    const ok = await confirmDialog.confirmDelete('este plan nutricional');
+    const ok = await confirmDialog.confirmDelete(tr('este plan nutricional'));
     if (!ok) return;
 
     try {
         await window.axios.delete(`/nutrition/plans/${planId}`);
-        snackbar.showSuccess('Plan nutricional eliminado');
+        snackbar.showSuccess(tr('Plan nutricional eliminado'));
         await fetchPlans();
     } catch (e) {
-        snackbar.showError('No se pudo eliminar el plan');
+        snackbar.showError(tr('No se pudo eliminar el plan'));
     }
 }
 

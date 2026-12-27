@@ -1,5 +1,8 @@
 <script setup>
 import { computed } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr, trEn } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -52,12 +55,12 @@ function updateVaccine(index, field, value) {
 }
 
 const vaccineHeaders = [
-    { title: 'Vacuna', key: 'vacuna', sortable: false },
-    { title: 'Dosis', key: 'dosis', sortable: false },
-    { title: 'Edad recom.', key: 'edad', sortable: false },
-    { title: 'Aplicada', key: 'aplicada', sortable: false, align: 'center' },
-    { title: 'Fecha', key: 'fecha', sortable: false },
-    { title: 'Lote', key: 'lote', sortable: false },
+    { title: tr('Vacuna'), key: 'vacuna', sortable: false },
+    { title: trEn('vacuna')('Dosis'), key: 'dosis', sortable: false },
+    { title: tr('Edad recom.'), key: 'edad', sortable: false },
+    { title: tr('Aplicada'), key: 'aplicada', sortable: false, align: 'center' },
+    { title: tr('Fecha'), key: 'fecha', sortable: false },
+    { title: tr('Lote'), key: 'lote', sortable: false },
 ];
 </script>
 

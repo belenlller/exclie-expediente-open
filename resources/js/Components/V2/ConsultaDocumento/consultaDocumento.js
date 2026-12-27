@@ -9,6 +9,7 @@
  * Mismo formulario que Create.vue (mismas llaves y mismos valores iniciales), para que el servidor no
  * note la diferencia. Si alguien agrega un campo en Create.vue, la prueba de node lo detecta.
  */
+import { tr, trEn } from '../../../i18n/interfaz/index.js';
 export function formularioInicial(props = {}, ahora = new Date()) {
     const p2 = (n) => String(n).padStart(2, '0');
     const localIso = `${ahora.getFullYear()}-${p2(ahora.getMonth() + 1)}-${p2(ahora.getDate())}T${p2(ahora.getHours())}:${p2(ahora.getMinutes())}`;
@@ -111,10 +112,10 @@ export function calcularImc(pesoKg, tallaM) {
 
 export function categoriaImc(imc) {
     if (!imc) return null;
-    if (imc < 18.5) return 'Bajo peso';
-    if (imc < 25) return 'Normal';
-    if (imc < 30) return 'Sobrepeso';
-    return 'Obesidad';
+    if (imc < 18.5) return tr('Bajo peso');
+    if (imc < 25) return tr('Normal');
+    if (imc < 30) return tr('Sobrepeso');
+    return tr('Obesidad');
 }
 
 const QUIRURGICA_EN_USO = ['surgeon', 'anesthesiologist', 'assistants', 'findings', 'procedure_description', 'diagnosis_post_op'];
@@ -268,7 +269,13 @@ export function apartadosVisibles(abiertos, ctx = {}) {
 
 export function etiquetaApartado(id, { etiquetaExamen } = {}) {
     if (id === 'examen' && etiquetaExamen) return etiquetaExamen;
-    return [...SIEMPRE, ...OPCIONALES].find((a) => a.id === id)?.etiqueta ?? id;
+    return trEn(contextoDeEtiqueta(id))([...SIEMPRE, ...OPCIONALES].find((a) => a.id === id)?.etiqueta ?? id);
+}
+
+// «Plan» del apartado y del campo `plan` es la P de la nota SOAP (contexto soap: 治療計画, no la プラン de suscripción o
+// de dieta). Lo demás, con el contexto de la consulta. En español las dos dan lo mismo.
+function contextoDeEtiqueta(clave) {
+    return clave === 'plan' ? 'soap' : 'consulta';
 }
 
 // ── Errores del servidor ──────────────────────────────────────────────────────
@@ -311,12 +318,12 @@ const ETIQUETA_LISTA = {
 /** Etiqueta legible de una llave de error: `prescriptions.1.medication` → «Medicamento 2». */
 export function etiquetaError(clave) {
     const partes = String(clave || '').split('.');
-    if (ETIQUETA_CAMPO[partes[0]] && partes.length === 1) return ETIQUETA_CAMPO[partes[0]];
+    if (ETIQUETA_CAMPO[partes[0]] && partes.length === 1) return trEn(contextoDeEtiqueta(partes[0]))(ETIQUETA_CAMPO[partes[0]]);
     if (ETIQUETA_LISTA[partes[0]]) {
         const n = /^\d+$/.test(partes[1] ?? '') ? ` ${Number(partes[1]) + 1}` : '';
-        return `${ETIQUETA_LISTA[partes[0]]}${n}`;
+        return `${trEn('consulta')(ETIQUETA_LISTA[partes[0]])}${n}`;
     }
-    return ETIQUETA_CAMPO[partes[0]] ?? clave;
+    return trEn('consulta')(ETIQUETA_CAMPO[partes[0]] ?? clave);
 }
 
 /** Lista de errores para el aviso de la pantalla, en el orden de la nota. */
@@ -419,17 +426,17 @@ export function esEnvioDeConsulta(config, urlGuardado) {
 export function mensajeFallo(tipo, status) {
     switch (tipo) {
         case 'sesion':
-            return 'Tu sesión venció y la consulta no se guardó. Todo lo que escribiste sigue aquí: inicia sesión en otra pestaña y después pulsa «Reintentar».';
+            return tr('Tu sesión venció y la consulta no se guardó. Todo lo que escribiste sigue aquí: inicia sesión en otra pestaña y después pulsa «Reintentar».');
         case 'red':
-            return 'No hubo conexión con el servidor y la consulta no se guardó. Lo que escribiste sigue aquí: revisa la red y pulsa «Reintentar».';
+            return tr('No hubo conexión con el servidor y la consulta no se guardó. Lo que escribiste sigue aquí: revisa la red y pulsa «Reintentar».');
         case 'permiso':
-            return 'El servidor no te dejó guardar esta consulta (error 403). Lo que escribiste sigue aquí.';
+            return tr('El servidor no te dejó guardar esta consulta (error 403). Lo que escribiste sigue aquí.');
         case 'tamano':
-            return 'La consulta es demasiado grande para enviarse (error 413). Lo que escribiste sigue aquí.';
+            return tr('La consulta es demasiado grande para enviarse (error 413). Lo que escribiste sigue aquí.');
         case 'cuenta':
-            return 'Exclie pidió completar un paso de tu cuenta antes de guardar y la consulta no se guardó. Lo que escribiste sigue aquí: abre Exclie en otra pestaña, resuelve lo que pida y pulsa «Reintentar».';
+            return tr('Exclie pidió completar un paso de tu cuenta antes de guardar y la consulta no se guardó. Lo que escribiste sigue aquí: abre Exclie en otra pestaña, resuelve lo que pida y pulsa «Reintentar».');
         default:
-            return `El servidor no pudo guardar la consulta${status ? ` (error ${status})` : ''}. Lo que escribiste sigue aquí: pulsa «Reintentar»; si se repite, avisa a soporte.`;
+            return tr`El servidor no pudo guardar la consulta${status ? tr` (error ${status})` : ''}. Lo que escribiste sigue aquí: pulsa «Reintentar»; si se repite, avisa a soporte.`;
     }
 }
 
@@ -490,13 +497,13 @@ export function ultimaToma(consultas) {
     const valores = [];
     const s = num(c.bp_systolic);
     const d = num(c.bp_diastolic);
-    if (s !== null && d !== null) valores.push({ etiqueta: 'Presión', valor: `${s}/${d}` });
-    if (num(c.weight_kg) !== null) valores.push({ etiqueta: 'Peso', valor: `${num(c.weight_kg)} kg` });
-    if (num(c.bmi) !== null) valores.push({ etiqueta: 'IMC', valor: String(num(c.bmi)) });
-    if (num(c.pulse) !== null) valores.push({ etiqueta: 'Pulso', valor: String(num(c.pulse)) });
-    if (num(c.temperature_c) !== null) valores.push({ etiqueta: 'Temp.', valor: `${num(c.temperature_c)} °C` });
+    if (s !== null && d !== null) valores.push({ etiqueta: tr('Presión'), valor: `${s}/${d}` });
+    if (num(c.weight_kg) !== null) valores.push({ etiqueta: tr('Peso'), valor: `${num(c.weight_kg)} kg` });
+    if (num(c.bmi) !== null) valores.push({ etiqueta: tr('IMC'), valor: String(num(c.bmi)) });
+    if (num(c.pulse) !== null) valores.push({ etiqueta: tr('Pulso'), valor: String(num(c.pulse)) });
+    if (num(c.temperature_c) !== null) valores.push({ etiqueta: tr('Temp.'), valor: `${num(c.temperature_c)} °C` });
     if (num(c.oxygen_saturation) !== null) valores.push({ etiqueta: 'SpO₂', valor: `${num(c.oxygen_saturation)} %` });
-    if (num(c.glucose_mg_dl) !== null) valores.push({ etiqueta: 'Glucosa', valor: String(num(c.glucose_mg_dl)) });
+    if (num(c.glucose_mg_dl) !== null) valores.push({ etiqueta: tr('Glucosa'), valor: String(num(c.glucose_mg_dl)) });
     return { consultaId: c.id, fecha: c.consulted_at, valores };
 }
 
@@ -721,16 +728,16 @@ export function resumenCierre(consulta) {
     const partes = [];
     if (avance.aplica) {
         partes.push(avance.faltan.length === 0
-            ? 'Nota completa'
-            : `Nota con ${avance.hechos.length} de ${avance.total} apartados esenciales`);
+            ? tr('Nota completa')
+            : tr`Nota con ${avance.hechos.length} de ${avance.total} apartados esenciales`);
     } else {
-        partes.push('Cuestionario guardado');
+        partes.push(tr('Cuestionario guardado'));
     }
     const n = (x) => (Array.isArray(x) ? x.length : 0);
     const recetas = n(c.prescriptions);
-    if (recetas) partes.push(`Receta con ${recetas} ${recetas === 1 ? 'medicamento' : 'medicamentos'}`);
-    if (n(c.orders) || n(c.study_orders)) partes.push('Órdenes');
+    if (recetas) partes.push(tr`Receta con ${recetas} ${recetas === 1 ? tr('medicamento') : tr('medicamentos')}`);
+    if (n(c.orders) || n(c.study_orders)) partes.push(tr('Órdenes'));
     if (n(c.vaccines)) partes.push(`${n(c.vaccines)} ${n(c.vaccines) === 1 ? 'vacuna' : 'vacunas'}`);
-    if (c.surgical_note) partes.push('Nota quirúrgica');
+    if (c.surgical_note) partes.push(tr('Nota quirúrgica'));
     return { texto: partes.join(' · '), conReceta: recetas > 0, faltan: avance.faltan.map((f) => f.etiqueta) };
 }

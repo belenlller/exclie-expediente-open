@@ -3,6 +3,7 @@ import LayoutV2 from '@/Layouts/LayoutV2.vue';
 import { Head, useForm, router, usePage } from '@inertiajs/vue3';
 import { computed, ref, watch, nextTick, onMounted } from 'vue';
 import { useGooglePlaces } from '@/composables/useGooglePlaces';
+import { useLocale } from '@/composables/useLocale';
 import { useSnackbar } from '@/composables/useSnackbar';
 import CurpValidator from '@/Components/V2/CurpValidator.vue';
 import { SUFIJO_BORRADOR } from '@/Utils/curp';
@@ -10,6 +11,7 @@ import PacienteFila from '@/Components/V2/Pacientes/PacienteFila.vue';
 import { normalizePhoneForWhatsApp } from '@/Utils/whatsapp';
 
 const snackbar = useSnackbar();
+const { tr } = useLocale();
 
 const props = defineProps({
     patients: { type: Object, required: true },
@@ -36,16 +38,16 @@ const hasFilters = computed(() => !!(sexFilter.value || ageFilter.value));
 const isDayMode = computed(() => !search.value && !hasFilters.value);
 
 const SEX_OPTIONS = [
-    { value: 'F', label: 'Mujeres' },
-    { value: 'M', label: 'Hombres' },
+    { value: 'F', label: tr('Mujeres') },
+    { value: 'M', label: tr('Hombres') },
 ];
 const AGE_OPTIONS = [
-    { value: 'pediatric', label: 'Menores de 18' },
-    { value: 'adult', label: 'De 18 a 64' },
-    { value: 'senior', label: '65 o más' },
+    { value: 'pediatric', label: tr('Menores de 18') },
+    { value: 'adult', label: tr('De 18 a 64') },
+    { value: 'senior', label: tr('65 o más') },
 ];
-const sexLabel = computed(() => SEX_OPTIONS.find((o) => o.value === sexFilter.value)?.label || 'Sexo');
-const ageLabel = computed(() => AGE_OPTIONS.find((o) => o.value === ageFilter.value)?.label || 'Edad');
+const sexLabel = computed(() => SEX_OPTIONS.find((o) => o.value === sexFilter.value)?.label || tr('Sexo'));
+const ageLabel = computed(() => AGE_OPTIONS.find((o) => o.value === ageFilter.value)?.label || tr('Edad'));
 
 // Navega conservando término y filtros; `changes` con null quita ese parámetro.
 function visitList(changes = {}) {
@@ -77,10 +79,10 @@ const countText = computed(() => {
     const n = totalPatients.value;
     if (search.value) {
         if (n === 0) return '';
-        return n === 1 ? '1 resultado · Enter abre el expediente' : `${n} resultados`;
+        return n === 1 ? tr('1 resultado · Enter abre el expediente') : tr`${n} resultados`;
     }
-    if (hasFilters.value) return n === 1 ? '1 paciente' : `${n} pacientes`;
-    return n === 1 ? '1 paciente con cita hoy' : `${n} pacientes con cita hoy`;
+    if (hasFilters.value) return n === 1 ? tr('1 paciente') : tr`${n} pacientes`;
+    return n === 1 ? tr('1 paciente con cita hoy') : tr`${n} pacientes con cita hoy`;
 });
 
 function newConsultation(patient) {
@@ -152,11 +154,11 @@ onMounted(() => {
 });
 
 const maritalStatusOptions = [
-    { label: 'Soltero(a)', value: 'SOLTERO' },
-    { label: 'Casado(a)', value: 'CASADO' },
-    { label: 'Divorciado(a)', value: 'DIVORCIADO' },
-    { label: 'Viudo(a)', value: 'VIUDO' },
-    { label: 'Unión Libre', value: 'UNION_LIBRE' },
+    { label: tr('Soltero(a)'), value: 'SOLTERO' },
+    { label: tr('Casado(a)'), value: 'CASADO' },
+    { label: tr('Divorciado(a)'), value: 'DIVORCIADO' },
+    { label: tr('Viudo(a)'), value: 'VIUDO' },
+    { label: tr('Unión Libre'), value: 'UNION_LIBRE' },
 ];
 
 const bloodTypeOptions = [
@@ -171,8 +173,8 @@ const bloodTypeOptions = [
 ];
 
 const pageTitle = computed(() => {
-    if (search.value) return 'Pacientes · búsqueda';
-    return isDayMode.value ? 'Pacientes del día' : 'Pacientes';
+    if (search.value) return tr('Pacientes · búsqueda');
+    return isDayMode.value ? tr('Pacientes del día') : tr('Pacientes');
 });
 
 function openPatientRecord(patientId) {
@@ -551,10 +553,10 @@ function firstErrorMessage(errors) {
     const raw = String(Object.values(errors || {})[0] || '');
 
     if (/duplicate entry/i.test(raw) || /uq_patients_org_curp/i.test(raw)) {
-        return 'Ya existe un paciente registrado con ese CURP.';
+        return tr('Ya existe un paciente registrado con ese CURP.');
     }
 
-    return raw || 'No se pudo guardar. Revisa los datos marcados en rojo.';
+    return raw || tr('No se pudo guardar. Revisa los datos marcados en rojo.');
 }
 
 function submit() {
@@ -585,7 +587,7 @@ function submit() {
             birthDateText.value = '';
             calculatedAge.value = null;
             photoPreview.value = null;
-            snackbar.showSuccess(isUpdate ? 'Paciente actualizado' : 'Paciente registrado');
+            snackbar.showSuccess(isUpdate ? tr('Paciente actualizado') : tr('Paciente registrado'));
         },
         onError: (errors) => {
             form.birth_date = originalBirthDate;
@@ -624,7 +626,7 @@ const confirmDialogAccept = ref(null);
 
 function showConfirm({ message, header, accept }) {
     confirmDialogMessage.value = message;
-    confirmDialogHeader.value = header || 'Confirmar';
+    confirmDialogHeader.value = header || tr('Confirmar');
     confirmDialogAccept.value = accept;
     confirmDialogOpen.value = true;
 }
@@ -637,8 +639,8 @@ function acceptConfirm() {
 function destroyRow(row) {
     if (!isSuperAdmin.value) return;
     showConfirm({
-        message: `¿Eliminar paciente "${row.first_name} ${row.paternal_last_name}"?`,
-        header: 'Confirmar',
+        message: tr`¿Eliminar paciente "${`${row.first_name} ${row.paternal_last_name}`}"?`,
+        header: tr('Confirmar'),
         accept: () => form.delete(route('v2.patients.destroy', row.id)),
     });
 }
@@ -649,14 +651,14 @@ const showCredentialsDialog = ref(false);
 
 function copyActivationLink() {
     navigator.clipboard?.writeText(assignedCredentials.value?.activationUrl || '');
-    snackbar.showSuccess('Enlace copiado');
+    snackbar.showSuccess(tr('Enlace copiado'));
 }
 
 function assignAccount(row) {
     if (isAssigning.value) return;
     showConfirm({
-        message: `¿Dar acceso al portal a ${row.first_name}? Se abrirá WhatsApp con un enlace de un solo uso para que cree su contraseña.`,
-        header: 'Asignar Cuenta Portal',
+        message: tr`¿Dar acceso al portal a ${row.first_name}? Se abrirá WhatsApp con un enlace de un solo uso para que cree su contraseña.`,
+        header: tr('Asignar Cuenta Portal'),
         accept: () => {
             isAssigning.value = true;
             import('axios').then(axios => {
@@ -677,7 +679,7 @@ function assignAccount(row) {
                 })
                 .catch(error => {
                     console.error(error);
-                    snackbar.showError(error.response?.data?.message || 'Error al asignar cuenta');
+                    snackbar.showError(error.response?.data?.message || tr('Error al asignar cuenta'));
                 })
                 .finally(() => {
                     isAssigning.value = false;
@@ -712,11 +714,11 @@ async function createTeleconsultMeet() {
         if (response.data.success && response.data.meet_link) {
             teleconsultMeetLink.value = response.data.meet_link;
         } else {
-            snackbar.showError(response.data.message || 'No se pudo crear la teleconsulta');
+            snackbar.showError(response.data.message || tr('No se pudo crear la teleconsulta'));
         }
     } catch (error) {
         console.error('Error al crear teleconsulta:', error);
-        const msg = error.response?.data?.message || 'Error al crear la videollamada.';
+        const msg = error.response?.data?.message || tr('Error al crear la videollamada.');
         if (error.response?.status === 403 || msg.includes('Google')) {
             snackbar.showWarning('Debes conectar Google Calendar primero. Ve a Mi Perfil > Cuentas.');
         } else {
@@ -736,8 +738,8 @@ function openTeleconsultMeet() {
 function copyTeleconsultLink() {
     if (teleconsultMeetLink.value) {
         navigator.clipboard.writeText(teleconsultMeetLink.value)
-            .then(() => snackbar.showSuccess('Enlace copiado al portapapeles'))
-            .catch(() => snackbar.showError('No se pudo copiar el enlace'));
+            .then(() => snackbar.showSuccess(tr('Enlace copiado al portapapeles')))
+            .catch(() => snackbar.showError(tr('No se pudo copiar el enlace')));
     }
 }
 </script>

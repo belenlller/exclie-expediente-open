@@ -6,6 +6,9 @@ import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
 import EmptyState from '@/Components/V2/EmptyState.vue'
 import { useServerSearch } from '@/composables/useServerSearch'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     files: { type: Object, required: true },
@@ -71,10 +74,10 @@ async function uploadFile(file) {
                 if (evt.total) uploadProgress.value = Math.round((evt.loaded / evt.total) * 100)
             },
         })
-        snackbar.showSuccess('Archivo subido')
+        snackbar.showSuccess(tr('Archivo subido'))
         router.reload({ only: ['files'] })
     } catch {
-        snackbar.showError('Error al subir archivo')
+        snackbar.showError(tr('Error al subir archivo'))
     } finally {
         uploading.value = false
         uploadProgress.value = 0
@@ -109,13 +112,13 @@ async function onPaste(e) {
 
 async function deleteFile(file) {
     const ok = await confirmDialog.confirm({
-        message: `¿Eliminar "${file.original_name}"?`,
+        message: tr`¿Eliminar "${file.original_name}"?`,
     })
     if (!ok) return
     router.delete(route('files.destroy', file.id), {
         preserveScroll: true,
         onSuccess: () => {
-            snackbar.showSuccess('Archivo eliminado')
+            snackbar.showSuccess(tr('Archivo eliminado'))
             router.reload({ only: ['files'] })
         },
     })

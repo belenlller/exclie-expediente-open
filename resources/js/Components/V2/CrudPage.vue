@@ -3,6 +3,9 @@ import { ref, computed, useSlots } from 'vue'
 import { useCrudTable } from '@/composables/useCrudTable'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
 import EmptyState from '@/Components/V2/EmptyState.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   title: { type: String, required: true },
@@ -65,7 +68,7 @@ const computedHeaders = computed(() => {
   if (hasActions) return props.headers
   return [
     ...props.headers,
-    { title: 'Acciones', key: 'actions', sortable: false, width: 120, align: 'center' },
+    { title: tr('Acciones'), key: 'actions', sortable: false, width: 120, align: 'center' },
   ]
 })
 
@@ -111,7 +114,7 @@ const dialogTitle = computed(() => {
     return props.formTitle(!!editingItem.value)
   }
   if (props.formTitle) return props.formTitle
-  return editingItem.value ? `Editar ${props.title}` : `Nuevo ${props.title}`
+  return editingItem.value ? tr`Editar ${props.title}` : tr`Nuevo ${props.title}`
 })
 
 // --- Expose ---
@@ -140,7 +143,7 @@ defineExpose({
         rounded="lg"
         @click="openCreate"
       >
-        {{ createLabel }}
+        {{ tr(createLabel) }}
       </v-btn>
     </v-card-title>
 
@@ -151,7 +154,7 @@ defineExpose({
       <v-text-field
         v-if="searchable"
         v-model="search"
-        :placeholder="searchPlaceholder"
+        :placeholder="tr(searchPlaceholder)"
         prepend-inner-icon="mdi-magnify"
         variant="outlined"
         density="compact"
@@ -223,7 +226,7 @@ defineExpose({
         <!-- Empty state -->
         <template #no-data>
           <slot name="empty">
-            <EmptyState :icon="emptyIcon" :title="emptyText" class="py-8" />
+            <EmptyState :icon="emptyIcon" :title="tr(emptyText)" class="py-8" />
           </slot>
         </template>
       </v-data-table-server>
@@ -271,7 +274,7 @@ defineExpose({
         <!-- Empty state -->
         <template #no-data>
           <slot name="empty">
-            <EmptyState :icon="emptyIcon" :title="emptyText" class="py-8" />
+            <EmptyState :icon="emptyIcon" :title="tr(emptyText)" class="py-8" />
           </slot>
         </template>
       </v-data-table>

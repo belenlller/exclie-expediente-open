@@ -6,6 +6,9 @@ import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
 import EmptyState from '@/Components/V2/EmptyState.vue'
 import { useServerSearch } from '@/composables/useServerSearch'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     pendingConsultations: { type: Object, required: true },
@@ -39,7 +42,7 @@ function formatDate(dateString) {
 }
 
 function getPatientName(row) {
-    if (!row.patient) return 'Paciente eliminado'
+    if (!row.patient) return tr('Paciente eliminado')
     const p = row.patient
     return `${p.first_name} ${p.paternal_last_name} ${p.maternal_last_name || ''}`.trim()
 }
@@ -50,7 +53,7 @@ function getDoctorName(row) {
         return `${d.first_name} ${d.paternal_last_name} ${d.maternal_last_name || ''}`.trim()
     }
     if (row.created_by_user) return row.created_by_user.name
-    return 'Médico no asignado'
+    return tr('Médico no asignado')
 }
 
 function getCreatorName(row) {
@@ -64,7 +67,7 @@ function goToConsultation(row) {
 
 async function approveRow(row) {
     const ok = await confirmDialog.confirm({
-        message: `¿Aprobar esta consulta pendiente para ${getPatientName(row)}?`,
+        message: tr`¿Aprobar esta consulta pendiente para ${getPatientName(row)}?`,
     })
     if (!ok) return
     form.post(route('v2.consultations.approve', row.id), {
@@ -77,13 +80,13 @@ async function approveRow(row) {
 async function rejectRow(row) {
     if (!isSuperAdmin.value) return
     const ok = await confirmDialog.confirm({
-        message: `¿Rechazar y eliminar esta consulta pendiente para ${getPatientName(row)}?`,
+        message: tr`¿Rechazar y eliminar esta consulta pendiente para ${getPatientName(row)}?`,
     })
     if (!ok) return
     form.delete(route('v2.consultations.reject', row.id), {
         preserveScroll: true,
-        onSuccess: () => snackbar.showSuccess('Consulta rechazada'),
-        onError: () => snackbar.showError('Error al rechazar la consulta'),
+        onSuccess: () => snackbar.showSuccess(tr('Consulta rechazada')),
+        onError: () => snackbar.showError(tr('Error al rechazar la consulta')),
     })
 }
 </script>

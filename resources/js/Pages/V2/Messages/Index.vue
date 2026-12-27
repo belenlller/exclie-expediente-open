@@ -4,6 +4,9 @@ import { Head, useForm } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import EmptyState from '@/Components/V2/EmptyState.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const snackbar = useSnackbar()
 
@@ -37,7 +40,7 @@ async function fetchMessages() {
     })
     messages.value = response.data.data
   } catch {
-    snackbar.showError('No se pudieron cargar los mensajes')
+    snackbar.showError(tr('No se pudieron cargar los mensajes'))
   } finally {
     loading.value = false
   }
@@ -61,7 +64,7 @@ async function openCompose() {
     const response = await window.axios.get(route('messages.recipients'))
     users.value = response.data.data ?? []
   } catch {
-    snackbar.showError('No se pudo cargar la lista de destinatarios')
+    snackbar.showError(tr('No se pudo cargar la lista de destinatarios'))
   } finally {
     loadingRecipients.value = false
   }
@@ -75,8 +78,8 @@ function ensureRecipientOption(message) {
 
   const fallback = {
     id: recipientId,
-    name: message?.sender?.name || 'Usuario',
-    display_name: message?.sender?.name || 'Usuario',
+    name: message?.sender?.name || tr('Usuario'),
+    display_name: message?.sender?.name || tr('Usuario'),
   }
   users.value.push(fallback)
   return fallback
@@ -89,7 +92,7 @@ async function replyToMessage(msg) {
     ? ensureRecipientOption(msg)
     : ensureRecipientOption({ sender_id: msg.receiver_id, sender: msg.receiver })
   if (!recipient) {
-    snackbar.showWarning('No se pudo identificar el destinatario para responder')
+    snackbar.showWarning(tr('No se pudo identificar el destinatario para responder'))
     return
   }
   resetForm()
@@ -105,7 +108,7 @@ async function composeNew() {
 
 function sendMessage() {
   if (!form.receiver_id) {
-    snackbar.showWarning('Selecciona un destinatario')
+    snackbar.showWarning(tr('Selecciona un destinatario'))
     return
   }
   form.post(route('messages.store'), {
@@ -114,9 +117,9 @@ function sendMessage() {
       fetchMessages()
       resetForm()
       refreshBell()
-      snackbar.showSuccess('Mensaje enviado')
+      snackbar.showSuccess(tr('Mensaje enviado'))
     },
-    onError: () => snackbar.showError('No se pudo enviar el mensaje'),
+    onError: () => snackbar.showError(tr('No se pudo enviar el mensaje')),
   })
 }
 
@@ -128,9 +131,9 @@ function formatDate(dateString) {
 
 function contactName(msg) {
   if (activeTab.value === 'sent') {
-    return msg.receiver?.name || 'Destinatario'
+    return msg.receiver?.name || tr('Destinatario')
   }
-  return msg.sender?.name || 'Sistema'
+  return msg.sender?.name || tr('Sistema')
 }
 
 watch(activeTab, () => fetchMessages())

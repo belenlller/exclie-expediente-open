@@ -5,6 +5,9 @@
 // Abrir el expediente: el nombre es un enlace (Tab y Enter, lector de pantalla); el clic en cualquier parte del
 // renglón también abre, como atajo del ratón. El renglón no es un enlace porque lleva botones adentro.
 import { computed, onMounted, ref } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr, trPlural } = useLocale();
 
 const props = defineProps({
     patient: { type: Object, required: true },
@@ -44,7 +47,7 @@ function edadEn(birth, target) {
 }
 
 function anios(n) {
-    return n === 1 ? '1 año' : `${n} años`;
+    return n === 1 ? tr('1 año') : tr`${n} años`;
 }
 
 const nombre = computed(() =>
@@ -57,21 +60,19 @@ const iniciales = computed(() =>
 );
 
 const nacimiento = computed(() => {
-    if (!props.patient.birth_date) return 'Fecha de nacimiento sin registrar';
+    if (!props.patient.birth_date) return tr('Fecha de nacimiento sin registrar');
     const edad = edadEn(props.patient.birth_date);
     return edad === null ? fechaCorta(props.patient.birth_date) : `${fechaCorta(props.patient.birth_date)} · ${anios(edad)}`;
 });
 
 const sexo = computed(() => {
-    if (props.patient.sex === 'F') return 'Mujer';
-    if (props.patient.sex === 'M') return 'Hombre';
-    return 'Sexo: Sin registrar';
+    if (props.patient.sex === 'F') return tr('Mujer');
+    if (props.patient.sex === 'M') return tr('Hombre');
+    return tr('Sexo: Sin registrar');
 });
 
-const consultas = computed(() => {
-    const n = Number(props.patient.consultations_count) || 0;
-    return n === 1 ? 'consulta' : 'consultas';
-});
+// «N consultas» con el número dentro de la frase (trPlural): la condición es la de antes, sobre el número convertido.
+const consultas = (n) => trPlural(n, '{0} consulta', '{0} consultas', { esUno: (Number(props.patient.consultations_count) || 0) === 1 });
 
 const edadPrimera = computed(() => {
     if (!props.patient.first_consultation_at || !props.patient.birth_date) return null;
@@ -79,11 +80,11 @@ const edadPrimera = computed(() => {
 });
 
 const PORTAL = {
-    active: 'Activo',
-    inactive: 'Inactivo',
-    never_logged: 'Sin entrar',
-    disabled: 'Bloqueado',
-    no_account: 'Sin cuenta',
+    active: tr('Activo'),
+    inactive: tr('Inactivo'),
+    never_logged: tr('Sin entrar'),
+    disabled: tr('Bloqueado'),
+    no_account: tr('Sin cuenta'),
 };
 
 const portal = computed(() => PORTAL[props.patient.portal_status] || PORTAL.no_account);
@@ -96,17 +97,17 @@ function fechaHora(value) {
 }
 
 const portalDetalle = computed(() => {
-    if (props.patient.portal_last_login) return `último acceso ${fechaHora(props.patient.portal_last_login)}`;
-    if (props.patient.has_portal_account) return 'aún no ha entrado';
+    if (props.patient.portal_last_login) return tr`último acceso ${fechaHora(props.patient.portal_last_login)}`;
+    if (props.patient.has_portal_account) return tr('aún no ha entrado');
     return null;
 });
 
 const resumen = computed(() => {
     const partes = [];
-    if (props.showTime && props.patient.next_appointment_today) partes.push(`Cita ${props.patient.next_appointment_today}`);
-    partes.push(props.patient.last_consultation_at ? `Última ${fechaCorta(props.patient.last_consultation_at)}` : 'Sin consultas');
-    if (props.patient.consultations_count) partes.push(`${props.patient.consultations_count} ${consultas.value}`);
-    partes.push(`Portal: ${portal.value.toLowerCase()}`);
+    if (props.showTime && props.patient.next_appointment_today) partes.push(tr`Cita ${props.patient.next_appointment_today}`);
+    partes.push(props.patient.last_consultation_at ? tr`Última ${fechaCorta(props.patient.last_consultation_at)}` : tr('Sin consultas'));
+    if (props.patient.consultations_count) partes.push(consultas(props.patient.consultations_count));
+    partes.push(tr`Portal: ${portal.value.toLowerCase()}`);
     return partes.join(' · ');
 });
 
@@ -164,7 +165,7 @@ function onLinkClick(event) {
         </div>
 
         <div class="dato">
-            <div class="text-body-2 text-high-emphasis">{{ patient.consultations_count || 0 }} {{ consultas }}</div>
+            <div class="text-body-2 text-high-emphasis">{{ consultas(patient.consultations_count || 0) }}</div>
             <div class="text-caption text-medium-emphasis">
                 {{ edadPrimera !== null ? `desde los ${anios(edadPrimera)}` : 'sin consultas' }}
             </div>

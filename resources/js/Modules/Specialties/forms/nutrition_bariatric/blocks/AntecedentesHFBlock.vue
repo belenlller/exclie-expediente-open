@@ -1,5 +1,8 @@
 <script setup>
 import { useBlockModel } from './useBlockModel.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -8,13 +11,13 @@ const emit = defineEmits(['update:modelValue']);
 const { get, set } = useBlockModel(props, emit);
 
 const items = [
-    { key: 'dm2', label: 'DM2' },
-    { key: 'hta', label: 'Hipertensión arterial' },
-    { key: 'dislipidemia', label: 'Dislipidemia' },
-    { key: 'cardiopatia_temprana', label: 'Cardiopatía/EVC temprana' },
-    { key: 'obesidad', label: 'Obesidad' },
-    { key: 'masld_cirrosis', label: 'MASLD/cirrosis' },
-    { key: 'carcinoma_medular_men2', label: 'Carcinoma medular de tiroides / MEN2' },
+    { key: 'dm2', label: tr('DM2') },
+    { key: 'hta', label: tr('Hipertensión arterial') },
+    { key: 'dislipidemia', label: tr('Dislipidemia') },
+    { key: 'cardiopatia_temprana', label: tr('Cardiopatía/EVC temprana') },
+    { key: 'obesidad', label: tr('Obesidad') },
+    { key: 'masld_cirrosis', label: tr('MASLD/cirrosis') },
+    { key: 'carcinoma_medular_men2', label: tr('Carcinoma medular de tiroides / MEN2') },
 ];
 </script>
 

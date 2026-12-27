@@ -1,5 +1,8 @@
 <script setup>
 import { useBlockModel } from './useBlockModel.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -8,33 +11,33 @@ const emit = defineEmits(['update:modelValue']);
 const { get, set } = useBlockModel(props, emit);
 
 const columna1 = [
-    { key: 'dm2', label: 'DM2' },
-    { key: 'prediabetes', label: 'Prediabetes' },
-    { key: 'hta', label: 'Hipertensión arterial' },
-    { key: 'dislipidemia', label: 'Dislipidemia' },
-    { key: 'masld_higado_graso', label: 'MASLD / Hígado graso' },
-    { key: 'erge', label: 'ERGE' },
-    { key: 'gota', label: 'Gota' },
+    { key: 'dm2', label: tr('DM2') },
+    { key: 'prediabetes', label: tr('Prediabetes') },
+    { key: 'hta', label: tr('Hipertensión arterial') },
+    { key: 'dislipidemia', label: tr('Dislipidemia') },
+    { key: 'masld_higado_graso', label: tr('MASLD / Hígado graso') },
+    { key: 'erge', label: tr('ERGE') },
+    { key: 'gota', label: tr('Gota') },
 ];
 
 const columna2 = [
-    { key: 'aos_diagnosticada', label: 'AOS diagnosticada' },
-    { key: 'hipotiroidismo', label: 'Hipotiroidismo' },
-    { key: 'nodulos_tiroideos', label: 'Nódulos tiroideos' },
-    { key: 'depresion_ansiedad', label: 'Depresión/Ansiedad' },
-    { key: 'trastorno_atracon', label: 'Trastorno por atracón' },
-    { key: 'bipolaridad', label: 'Bipolaridad' },
-    { key: 'convulsiones_epilepsia', label: 'Convulsiones/Epilepsia' },
+    { key: 'aos_diagnosticada', label: tr('AOS diagnosticada') },
+    { key: 'hipotiroidismo', label: tr('Hipotiroidismo') },
+    { key: 'nodulos_tiroideos', label: tr('Nódulos tiroideos') },
+    { key: 'depresion_ansiedad', label: tr('Depresión/Ansiedad') },
+    { key: 'trastorno_atracon', label: tr('Trastorno por atracón') },
+    { key: 'bipolaridad', label: tr('Bipolaridad') },
+    { key: 'convulsiones_epilepsia', label: tr('Convulsiones/Epilepsia') },
 ];
 
 const columna3 = [
-    { key: 'osteoartritis_rodilla', label: 'Osteoartritis rodilla' },
-    { key: 'lumbalgia', label: 'Lumbalgia' },
-    { key: 'erc', label: 'ERC (Enfermedad renal crónica)' },
-    { key: 'litiasis_renal', label: 'Litiasis renal' },
-    { key: 'pancreatitis', label: 'Pancreatitis' },
-    { key: 'colelitiasis', label: 'Colelitiasis' },
-    { key: 'colecistectomia', label: 'Colecistectomía' },
+    { key: 'osteoartritis_rodilla', label: tr('Osteoartritis rodilla') },
+    { key: 'lumbalgia', label: tr('Lumbalgia') },
+    { key: 'erc', label: tr('ERC (Enfermedad renal crónica)') },
+    { key: 'litiasis_renal', label: tr('Litiasis renal') },
+    { key: 'pancreatitis', label: tr('Pancreatitis') },
+    { key: 'colelitiasis', label: tr('Colelitiasis') },
+    { key: 'colecistectomia', label: tr('Colecistectomía') },
 ];
 </script>
 

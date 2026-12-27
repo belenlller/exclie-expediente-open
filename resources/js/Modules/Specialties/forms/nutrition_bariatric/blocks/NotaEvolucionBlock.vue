@@ -1,6 +1,9 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useBlockModel } from './useBlockModel';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -54,19 +57,19 @@ const tiempoPostOp = computed(() => {
     let meses = (hoy.getFullYear() - d.getFullYear()) * 12 + (hoy.getMonth() - d.getMonth());
     if (hoy.getDate() < d.getDate()) meses -= 1;
     if (meses < 0) return '\u2014';
-    if (meses < 12) return `${meses} meses`;
+    if (meses < 12) return tr`${meses} meses`;
     const a = Math.floor(meses / 12);
     const m = meses % 12;
     return m === 0 ? `${a} año${a !== 1 ? 's' : ''}` : `${a} año${a !== 1 ? 's' : ''} ${m} meses`;
 });
 
 const senalesAlarmaKeys = [
-    { key: 'intolerancia_vo', label: 'Intolerancia a VO' },
-    { key: 'vomito_persistente', label: 'Vómito persistente' },
-    { key: 'fiebre', label: 'Fiebre' },
-    { key: 'taquicardia', label: 'Taquicardia' },
-    { key: 'sangrado_melena', label: 'Sangrado / melena' },
-    { key: 'ictericia', label: 'Ictericia' },
+    { key: 'intolerancia_vo', label: tr('Intolerancia a VO') },
+    { key: 'vomito_persistente', label: tr('Vómito persistente') },
+    { key: 'fiebre', label: tr('Fiebre') },
+    { key: 'taquicardia', label: tr('Taquicardia') },
+    { key: 'sangrado_melena', label: tr('Sangrado / melena') },
+    { key: 'ictericia', label: tr('Ictericia') },
 ];
 
 const algunaSenalAlarma = computed(() => {

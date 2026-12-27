@@ -2,6 +2,9 @@
 import DateTextField from '@/Components/V2/DateTextField.vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { datingByLmp, datingByUltrasound, daysBetween } from '@/Utils/pregnancyDating';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 /**
  * Consulta Obstétrica.
@@ -275,7 +278,7 @@ const liquidoOptions = ['Normal', 'Oligohidramnios', 'Polihidramnios'];
 
             <!-- G P C A -->
             <v-row dense class="mt-3">
-                <v-col v-for="f in [['gestas', 'Gestas (G)'], ['partos', 'Partos (P)'], ['cesareas', 'Cesáreas (C)'], ['abortos', 'Abortos (A)']]" :key="f[0]" cols="6" sm="3">
+                <v-col v-for="f in [['gestas', tr('Gestas (G)')], ['partos', tr('Partos (P)')], ['cesareas', tr('Cesáreas (C)')], ['abortos', tr('Abortos (A)')]]" :key="f[0]" cols="6" sm="3">
                     <v-text-field
                         :model-value="get('embarazo', f[0], '')"
                         @update:model-value="update('embarazo', f[0], num($event))"

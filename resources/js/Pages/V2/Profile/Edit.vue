@@ -4,6 +4,9 @@ import { Head, useForm, usePage, router } from '@inertiajs/vue3'
 import { ref, computed } from 'vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     mustVerifyEmail: { type: Boolean, default: false },
@@ -50,9 +53,9 @@ function uploadLogo() {
         onSuccess: () => {
             logoFile.value = null
             logoPreview.value = null
-            snackbar.showSuccess('Logo actualizado')
+            snackbar.showSuccess(tr('Logo actualizado'))
         },
-        onError: () => snackbar.showError('Error al subir logo'),
+        onError: () => snackbar.showError(tr('Error al subir logo')),
         onFinish: () => { uploadingLogo.value = false },
     })
 }
@@ -63,7 +66,7 @@ function removeLogo() {
         onSuccess: () => {
             logoPreview.value = null
             logoFile.value = null
-            snackbar.showSuccess('Logo eliminado')
+            snackbar.showSuccess(tr('Logo eliminado'))
         },
     })
 }
@@ -107,25 +110,25 @@ const profileForm = useForm({
 
 // ── Form Paciente (replica de Patients/Create.vue) ──
 const sexOptions = [
-    { label: 'Masculino', value: 'M' },
-    { label: 'Femenino', value: 'F' },
+    { label: tr('Masculino'), value: 'M' },
+    { label: tr('Femenino'), value: 'F' },
 ]
 
 const maritalStatusOptions = [
-    { label: 'Soltero/a', value: 'Soltero/a' },
-    { label: 'Casado/a', value: 'Casado/a' },
-    { label: 'Divorciado/a', value: 'Divorciado/a' },
-    { label: 'Viudo/a', value: 'Viudo/a' },
-    { label: 'Unión Libre', value: 'Unión Libre' },
+    { label: tr('Soltero/a'), value: 'Soltero/a' },
+    { label: tr('Casado/a'), value: 'Casado/a' },
+    { label: tr('Divorciado/a'), value: 'Divorciado/a' },
+    { label: tr('Viudo/a'), value: 'Viudo/a' },
+    { label: tr('Unión Libre'), value: 'Unión Libre' },
 ]
 
 const bloodTypeOptions = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(v => ({ label: v, value: v }))
 
 const relationshipOptions = ['Padre','Madre','Esposo/a','Hijo/a','Hermano/a','Abuelo/a','Tío/a','Primo/a','Amigo/a','Otro']
-    .map(v => ({ label: v, value: v }))
+    .map(v => ({ label: tr(v), value: v }))
 
 const educationLevelOptions = ['Sin estudios','Primaria','Secundaria','Preparatoria','Técnico','Licenciatura','Maestría','Doctorado']
-    .map(v => ({ label: v, value: v }))
+    .map(v => ({ label: tr(v), value: v }))
 
 const pd = props.patientData || {}
 const patientForm = useForm({
@@ -177,7 +180,7 @@ function saveProfile() {
             onSuccess: () => snackbar.showSuccess('Perfil actualizado'),
             onError: (errors) => {
                 const firstError = Object.values(errors)[0]
-                snackbar.showError(firstError || 'Error al guardar')
+                snackbar.showError(firstError || tr('Error al guardar'))
             },
         })
         return
@@ -188,7 +191,7 @@ function saveProfile() {
         onSuccess: () => snackbar.showSuccess('Perfil actualizado'),
         onError: (errors) => {
             const firstError = Object.values(errors)[0]
-            snackbar.showError(firstError || 'Error al guardar')
+            snackbar.showError(firstError || tr('Error al guardar'))
         },
     })
 }
@@ -205,9 +208,9 @@ function savePassword() {
         preserveScroll: true,
         onSuccess: () => {
             passwordForm.reset()
-            snackbar.showSuccess('Contrasena actualizada')
+            snackbar.showSuccess(tr('Contrasena actualizada'))
         },
-        onError: () => snackbar.showError('Error al actualizar contrasena'),
+        onError: () => snackbar.showError(tr('Error al actualizar contrasena')),
     })
 }
 
@@ -223,7 +226,7 @@ function revokeGoogle() {
     router.post(route('auth.google.revoke'), {}, {
         preserveScroll: true,
         onSuccess: () => snackbar.showSuccess('Google desconectado'),
-        onError: () => snackbar.showError('Error al desconectar'),
+        onError: () => snackbar.showError(tr('Error al desconectar')),
         onFinish: () => { revokingGoogle.value = false },
     })
 }
@@ -256,7 +259,7 @@ function saveProfessional() {
         onSuccess: () => snackbar.showSuccess('Informacion profesional actualizada'),
         onError: (errors) => {
             const firstError = Object.values(errors)[0]
-            snackbar.showError(firstError || 'Error al guardar')
+            snackbar.showError(firstError || tr('Error al guardar'))
         },
     })
 }
@@ -266,13 +269,13 @@ const deleteForm = useForm({ password: '' })
 
 async function deleteAccount() {
     const ok = await confirmDialog.confirm({
-        message: 'Esta accion eliminara permanentemente tu cuenta. ¿Continuar?',
+        message: tr('Esta accion eliminara permanentemente tu cuenta. ¿Continuar?'),
     })
     if (!ok) return
 
     deleteForm.delete(route('v2.profile.destroy'), {
         preserveScroll: true,
-        onError: () => snackbar.showError('Error al eliminar cuenta'),
+        onError: () => snackbar.showError(tr('Error al eliminar cuenta')),
     })
 }
 </script>
@@ -283,7 +286,7 @@ async function deleteAccount() {
     <LayoutV2 title="Mi Perfil">
         <div style="max-width: 900px; margin: 0 auto;">
             <v-tabs v-model="activeTab" color="primary" class="mb-6">
-                <v-tab value="personal" prepend-icon="mdi-account">Personal</v-tab>
+                <v-tab value="personal" prepend-icon="mdi-account" v-contexto:perfil>Personal</v-tab>
                 <v-tab value="password" prepend-icon="mdi-lock">Contrasena</v-tab>
                 <v-tab value="accounts" prepend-icon="mdi-link-variant">Cuentas</v-tab>
                 <v-tab v-if="!isPaciente" value="professional" prepend-icon="mdi-briefcase">Profesional</v-tab>
@@ -377,7 +380,7 @@ async function deleteAccount() {
                                     <v-text-field v-model="patientForm.address_neighborhood" label="Colonia" variant="outlined" density="compact" />
                                 </v-col>
                                 <v-col cols="12" sm="6">
-                                    <v-autocomplete v-model="patientForm.address_state_id" :items="states" item-title="name" item-value="id" label="Estado" variant="outlined" density="compact" />
+                                    <v-autocomplete v-model="patientForm.address_state_id" :items="states" item-title="name" item-value="id" label="Estado" variant="outlined" density="compact" v-contexto:entidad />
                                 </v-col>
                             </v-row>
 

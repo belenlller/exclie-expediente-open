@@ -1,6 +1,9 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useForm } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     show: { type: Boolean, required: true },
@@ -61,12 +64,12 @@ const patientAge = computed(() => {
     if (!p || !p.birth_date) return 'N/A';
     const birthDate = new Date(p.birth_date);
     const today = new Date();
-    return (today.getFullYear() - birthDate.getFullYear()) + ' a\u00f1os';
+    return (today.getFullYear() - birthDate.getFullYear()) + tr(' a\u00f1os');
 });
 
 const diagnosisSummary = computed(() => {
     const diagnoses = props.consultation?.diagnoses || [];
-    if (diagnoses.length === 0) return 'Sin diagn\u00f3sticos';
+    if (diagnoses.length === 0) return tr('Sin diagn\u00f3sticos');
     return diagnoses.map(d => d.code_system === 'custom' ? d.description : `${d.code} - ${d.description}`).join(', ');
 });
 </script>

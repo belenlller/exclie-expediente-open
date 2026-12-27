@@ -1,6 +1,9 @@
 <script setup>
 import { computed } from 'vue';
 import { categoriaImc, fechaCorta } from './consultaDocumento.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 // Somatometría y signos, los mismos nueve campos y rangos de la pantalla de hoy (ConsultationFormV2), con el
 // último valor conocido debajo. El IMC lo calcula la página con el mismo redondeo.
@@ -10,22 +13,22 @@ const props = defineProps({
 });
 
 const campos = [
-    { k: 'pulse', etiqueta: 'Pulso', unidad: 'lpm', min: 0, max: 300, step: 1, ph: 'lpm' },
-    { k: 'respiratory_rate', etiqueta: 'Frec. resp.', unidad: 'rpm', min: 0, max: 100, step: 1, ph: 'rpm' },
-    { k: 'temperature_c', etiqueta: 'Temp.', unidad: '°C', min: 30, max: 45, step: 0.1, ph: '°C' },
+    { k: 'pulse', etiqueta: tr('Pulso'), unidad: tr('lpm'), min: 0, max: 300, step: 1, ph: tr('lpm') },
+    { k: 'respiratory_rate', etiqueta: tr('Frec. resp.'), unidad: tr('rpm'), min: 0, max: 100, step: 1, ph: tr('rpm') },
+    { k: 'temperature_c', etiqueta: tr('Temp.'), unidad: '°C', min: 30, max: 45, step: 0.1, ph: '°C' },
     { k: 'oxygen_saturation', etiqueta: 'SpO₂', unidad: '%', min: 0, max: 100, step: 1, ph: '%' },
-    { k: 'glucose_mg_dl', etiqueta: 'Glucosa', unidad: 'mg/dL', min: 0, max: 1000, step: 1, ph: 'mg/dL' },
-    { k: 'weight_kg', etiqueta: 'Peso', unidad: 'kg', min: 0, max: 500, step: 0.1, ph: 'kg' },
+    { k: 'glucose_mg_dl', etiqueta: tr('Glucosa'), unidad: 'mg/dL', min: 0, max: 1000, step: 1, ph: 'mg/dL' },
+    { k: 'weight_kg', etiqueta: tr('Peso'), unidad: 'kg', min: 0, max: 500, step: 0.1, ph: 'kg' },
     { k: 'height_m', etiqueta: 'Talla', unidad: 'm', min: 0, max: 3, step: 0.01, ph: 'm' },
 ];
 
 function antes(k) {
     const a = props.anteriores?.[k];
-    return a ? `antes ${a.valor}` : '';
+    return a ? tr`antes ${a.valor}` : '';
 }
 function titulo(k) {
     const a = props.anteriores?.[k];
-    return a ? `Último valor, del ${fechaCorta(a.fecha)}` : undefined;
+    return a ? tr`Último valor, del ${fechaCorta(a.fecha)}` : undefined;
 }
 
 const err = (k) => props.form.errors?.[k];

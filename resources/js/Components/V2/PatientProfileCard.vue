@@ -77,6 +77,9 @@
 import { computed } from 'vue'
 import { normalizePhoneForWhatsApp } from '@/Utils/whatsapp'
 import { curpPorConfirmar } from '@/Utils/curp'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   patient: {
@@ -137,12 +140,12 @@ const avatarColor = computed(() => {
 })
 
 const sexLabel = computed(() => {
-  const map = { M: 'Masculino', F: 'Femenino' }
-  return map[props.patient.sex] || props.patient.sex || 'No especificado'
+  const map = { M: tr('Masculino'), F: tr('Femenino') }
+  return map[props.patient.sex] || props.patient.sex || tr('No especificado')
 })
 
 const formattedBirthDate = computed(() => {
-  if (!props.patient.birth_date) return 'Sin registro'
+  if (!props.patient.birth_date) return tr('Sin registro')
   const date = parseLocalDate(props.patient.birth_date)
   if (!date) return String(props.patient.birth_date)
   return date.toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' })

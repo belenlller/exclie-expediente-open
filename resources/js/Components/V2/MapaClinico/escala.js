@@ -2,6 +2,7 @@
 // Las fechas llegan del servidor como 'YYYY-MM-DD' (fecha del consultorio) y se manejan como milisegundos al
 // mediodía local, para que ningún cambio de horario mueva un evento de día.
 
+import { tr } from '../../../i18n/interfaz/index.js'
 export const DIA = 864e5
 export const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 /** Ventana más corta que se permite al acercar. */
@@ -41,7 +42,7 @@ export function mesesEntre(a, b) {
 
 /** «7 meses sin visitas», «1 año sin visitas», «2 años y 3 meses sin visitas». */
 export function textoHueco(meses) {
-    if (meses < 12) return `${meses} meses sin visitas`
+    if (meses < 12) return tr`${meses} meses sin visitas`
     const a = Math.floor(meses / 12)
     const m = meses % 12
     const anios = a === 1 ? '1 año' : `${a} años`

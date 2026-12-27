@@ -3,6 +3,9 @@ import { ref, computed } from 'vue';
 import { router } from '@inertiajs/vue3';
 import { useSnackbar } from '@/composables/useSnackbar';
 import EnviarCuestionarioDialog from '@/Components/V2/Expediente/EnviarCuestionarioDialog.vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 /**
  * Gestión de enlaces de cuestionario (magic link con caducidad) para un paciente.
@@ -28,7 +31,7 @@ async function copyLink(inv) {
         await navigator.clipboard.writeText(inv.url);
         snackbar.showSuccess('Enlace copiado. Compártelo por WhatsApp o como prefieras.');
     } catch (e) {
-        snackbar.showError('No se pudo copiar. Copia el enlace manualmente.');
+        snackbar.showError(tr('No se pudo copiar. Copia el enlace manualmente.'));
     }
 }
 
@@ -49,11 +52,11 @@ function createConsultation(inv) {
 }
 
 const STATUS = {
-    pending: { label: 'Sin abrir', color: 'grey' },
-    in_progress: { label: 'En progreso', color: 'info' },
-    submitted: { label: 'Enviado', color: 'success' },
-    expired: { label: 'Caducado', color: 'warning' },
-    revoked: { label: 'Cancelado', color: 'error' },
+    pending: { label: tr('Sin abrir'), color: 'grey' },
+    in_progress: { label: tr('En progreso'), color: 'info' },
+    submitted: { label: tr('Enviado'), color: 'success' },
+    expired: { label: tr('Caducado'), color: 'warning' },
+    revoked: { label: tr('Cancelado'), color: 'error' },
 };
 function statusOf(s) { return STATUS[s] ?? { label: s, color: 'grey' }; }
 
@@ -88,7 +91,7 @@ const hasInvitations = computed(() => props.invitations.length > 0);
             <thead>
                 <tr>
                     <th>Instrumento</th>
-                    <th>Estado</th>
+                    <th v-contexto:estatus>Estado</th>
                     <th>Entradas</th>
                     <th>Caduca</th>
                     <th class="text-right">Acciones</th>

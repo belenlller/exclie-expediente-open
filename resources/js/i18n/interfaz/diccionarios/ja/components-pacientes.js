@@ -1,0 +1,30 @@
+// 日本語はAI翻訳で、継続的に改善しています。
+// Idioma «ja», área «components-pacientes».
+// Llave: la frase en español tal como la registra tools/i18n/extraer.mjs (tools/i18n/MECANISMO.md).
+export default {
+    'Fecha de nacimiento sin registrar': '生年月日未登録',
+    'Sexo: Sin registrar': '性別：未登録',
+    'Sin entrar': '未ログイン',
+    'Sin cuenta': 'アカウントなし',
+    'último acceso {0}': '最終アクセス：{0}',
+    'aún no ha entrado': '未ログイン',
+    'Cita {0}': '予約：{0}',
+    'Última {0}': '前回：{0}',
+    'Portal: {0}': 'ポータル：{0}',
+    'Abrir el expediente de {0}': '{0}のカルテを開く',
+    'última consulta': '前回の診察',
+    '{0} consulta': '{0}件の診察',
+    '{0} consultas': '{0}件の診察',
+    'desde los {0}': '初診時{0}',
+    'sin consultas': '診察なし',
+    'Invitar al portal': 'ポータルに招待',
+    'portal del paciente': '患者ポータル',
+    'Más acciones': 'その他の操作',
+    'Ver expediente': 'カルテを表示',
+    'Enviar mensaje por WhatsApp': 'WhatsAppでメッセージを送信',
+    'Portal compartido': '共有ポータル',
+    'Reenviar acceso al portal': 'ポータルへのアクセスを再送信',
+    'Enlace por WhatsApp': 'WhatsAppでリンクを送信',
+    'Eliminar paciente': '患者の削除',
+    'Solo Super Admin': 'スーパー管理者のみ',
+};

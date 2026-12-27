@@ -8,6 +8,9 @@
  */
 import { ref, computed } from 'vue'
 import axios from 'axios'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const dialog = ref(false)
 const type = ref('prescription')
@@ -16,8 +19,8 @@ let pending = null
 
 const title = computed(() => {
     const isPaper = items.value.some((t) => t.paper_label)
-    if (type.value === 'prescription') return isPaper ? '¿En qué hoja imprimes la receta?' : 'Seleccionar plantilla de receta'
-    return isPaper ? '¿En qué formato imprimes la orden?' : 'Seleccionar plantilla de orden'
+    if (type.value === 'prescription') return isPaper ? tr('¿En qué hoja imprimes la receta?') : tr('Seleccionar plantilla de receta')
+    return isPaper ? tr('¿En qué formato imprimes la orden?') : tr('Seleccionar plantilla de orden')
 })
 
 async function choose(kind) {
@@ -69,7 +72,7 @@ defineExpose({ choose })
                         </template>
                         <v-list-item-title>{{ t.name }}</v-list-item-title>
                         <v-list-item-subtitle v-if="t.paper_label || t.is_active">
-                            {{ [t.paper_label, t.is_active ? 'Predeterminada' : null].filter(Boolean).join(' · ') }}
+                            {{ [t.paper_label, t.is_active ? tr('Predeterminada') : null].filter(Boolean).join(' · ') }}
                         </v-list-item-subtitle>
                         <template #append>
                             <v-btn size="small" variant="tonal" color="primary">Usar</v-btn>

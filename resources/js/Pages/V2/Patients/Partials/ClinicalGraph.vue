@@ -17,6 +17,9 @@ import LineaDeTiempo from '@/Components/V2/MapaClinico/LineaDeTiempo.vue'
 import MapaRelaciones from '@/Components/V2/MapaClinico/MapaRelaciones.vue'
 import PanelDetalle from '@/Components/V2/MapaClinico/PanelDetalle.vue'
 import { indexar, coincidencias as buscarCoincidencias } from '@/Components/V2/MapaClinico/datos.js'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     graphData: { type: Object, required: true },
@@ -77,9 +80,9 @@ function siguienteCoincidencia(e) {
 const textoCuenta = computed(() => {
     const n = coincidencias.value.length
     if (busqueda.value.trim().length < 2) return null
-    if (!n) return 'Sin coincidencias'
+    if (!n) return tr('Sin coincidencias')
     const i = indiceCoincidencia.value
-    return i >= 0 ? `${i + 1} de ${n} · Enter` : `${n} ${n === 1 ? 'coincidencia' : 'coincidencias'} · Enter`
+    return i >= 0 ? tr`${i + 1} de ${n} · Enter` : tr`${n} ${n === 1 ? tr('coincidencia') : tr('coincidencias')} · Enter`
 })
 
 function elegir(sel) {

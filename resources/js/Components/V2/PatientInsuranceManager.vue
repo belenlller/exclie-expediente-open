@@ -1,6 +1,9 @@
 <script setup>
 import { ref } from 'vue';
 import { useForm, router } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     patientId: { type: Number, required: true },
@@ -25,18 +28,18 @@ const insuranceCompanies = [
     { title: 'HDI Seguros', value: 'HDI' },
     { title: 'Chubb', value: 'CHUBB' },
     { title: 'AIG', value: 'AIG' },
-    { title: 'Otro', value: 'OTRO' },
+    { title: tr('Otro'), value: 'OTRO' },
 ];
 
 const headers = [
-    { title: 'Aseguradora', key: 'insurance_company', sortable: true },
-    { title: 'P\u00f3liza', key: 'policy_number' },
-    { title: 'Certificado', key: 'certificate_number' },
-    { title: 'Plan', key: 'plan_type' },
-    { title: 'Desde', key: 'effective_date', sortable: true },
-    { title: 'Hasta', key: 'expiration_date', sortable: true },
-    { title: 'Activo', key: 'is_active', sortable: true, width: '80px' },
-    { title: 'Acciones', key: 'actions', width: '120px', sortable: false },
+    { title: tr('Aseguradora'), key: 'insurance_company', sortable: true },
+    { title: tr('P\u00f3liza'), key: 'policy_number' },
+    { title: tr('Certificado'), key: 'certificate_number' },
+    { title: tr('Plan'), key: 'plan_type' },
+    { title: tr('Desde'), key: 'effective_date', sortable: true },
+    { title: tr('Hasta'), key: 'expiration_date', sortable: true },
+    { title: tr('Activo'), key: 'is_active', sortable: true, width: '80px' },
+    { title: tr('Acciones'), key: 'actions', width: '120px', sortable: false },
 ];
 
 const form = useForm({
@@ -96,7 +99,7 @@ function saveInsurance() {
 }
 
 function deleteInsurance(insurance) {
-    if (confirm('\u00bfEst\u00e1 seguro de eliminar este seguro?')) {
+    if (confirm(tr('\u00bfEst\u00e1 seguro de eliminar este seguro?'))) {
         router.delete(route('clinical.patients.insurances.destroy', {
             patient: props.patientId,
             insurance: insurance.id,

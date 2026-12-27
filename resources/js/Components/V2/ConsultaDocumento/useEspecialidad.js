@@ -1,6 +1,7 @@
 import { computed, watch, onMounted } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import { specialties as allSpecialties, byCode } from '@/Modules/Specialties/catalog';
+import { tr } from '@/i18n/interfaz/index.js';
 
 /**
  * Especialidad de la consulta para la pantalla nueva. Calca la lógica de ConsultationFormV2.vue (líneas 102-237
@@ -33,7 +34,7 @@ export function useEspecialidad(form, gynObPrefill) {
         && !isQuestionnaireSpecialty.value,
     );
     const specialtyFirstTitle = computed(() =>
-        page.props.userCustomization?.custom_texts?.specialty_name || specialtyEntry.value?.label || 'Consulta de especialidad',
+        page.props.userCustomization?.custom_texts?.specialty_name || tr(specialtyEntry.value?.label) || tr('Consulta de especialidad'),
     );
 
     const activeSpecialtyCodes = computed(() => page.props.auth?.user?.active_specialties ?? []);
@@ -51,13 +52,13 @@ export function useEspecialidad(form, gynObPrefill) {
     // Consulta nueva: no hay consulta importada que bloquee el tipo (typeSelectorLocked es solo de Edit).
     const typeOptions = computed(() => allowedSpecialties.value.map((s) => ({
         code: s.code,
-        label: TYPE_LABELS[s.code] ?? s.label,
+        label: TYPE_LABELS[s.code] ?? tr(s.label),
         icon: TYPE_ICONS[s.code] ?? 'mdi-stethoscope',
     })));
     const inlineSpecialty = computed(() => showTypeSelector.value && !!specialtyFormComponent.value);
     const inlineSpecialtyTitle = computed(() => {
         const code = form.specialty_code;
-        return TYPE_LABELS[code] ? `Consulta ${TYPE_LABELS[code]}` : (specialtyEntry.value?.label ?? 'Consulta de especialidad');
+        return TYPE_LABELS[code] ? tr`Consulta ${TYPE_LABELS[code]}` : (tr(specialtyEntry.value?.label) ?? tr('Consulta de especialidad'));
     });
 
     // Al cambiar de especialidad se guarda lo capturado por código y se recupera si se regresa.
@@ -111,7 +112,7 @@ export function useEspecialidad(form, gynObPrefill) {
 
     const hideConsultCharge = computed(() => page.props.userCustomization?.ux_overrides?.hide_consult_charge === true);
     const hideRevisionSistemas = computed(() => page.props.userCustomization?.ux_overrides?.hide_revision_por_sistemas === true);
-    const labelExamenFisico = computed(() => page.props.userCustomization?.custom_texts?.label_examen_fisico_detallado || 'Examen físico detallado');
+    const labelExamenFisico = computed(() => page.props.userCustomization?.custom_texts?.label_examen_fisico_detallado || tr('Examen físico detallado'));
 
     return {
         allowedSpecialties,

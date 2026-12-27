@@ -84,6 +84,9 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   recentUsage: { type: Array, default: () => [] },
@@ -93,13 +96,13 @@ const filterFeature = ref(null)
 const filterStatus = ref(null)
 
 const headers = [
-  { title: 'Feature', key: 'feature_label', sortable: true },
-  { title: 'Modelo', key: 'modelo', sortable: true },
-  { title: 'Tokens', key: 'total_tokens', sortable: true, align: 'end' },
-  { title: 'Cr\u00e9ditos', key: 'credits_total', sortable: true, align: 'end' },
-  { title: 'Tiempo', key: 'response_ms', sortable: true, align: 'end' },
+  { title: tr('Feature'), key: 'feature_label', sortable: true },
+  { title: tr('Modelo'), key: 'modelo', sortable: true },
+  { title: tr('Tokens'), key: 'total_tokens', sortable: true, align: 'end' },
+  { title: tr('Cr\u00e9ditos'), key: 'credits_total', sortable: true, align: 'end' },
+  { title: tr('Tiempo'), key: 'response_ms', sortable: true, align: 'end' },
   { title: '', key: 'is_error', sortable: false, width: 40 },
-  { title: 'Cu\u00e1ndo', key: 'created_at_human', sortable: false },
+  { title: tr('Cu\u00e1ndo'), key: 'created_at_human', sortable: false },
 ]
 
 const featureOptions = computed(() => {
@@ -111,8 +114,8 @@ const featureOptions = computed(() => {
 })
 
 const statusOptions = [
-  { title: 'Exitoso', value: false },
-  { title: 'Error', value: true },
+  { title: tr('Exitoso'), value: false },
+  { title: tr('Error'), value: true },
 ]
 
 const filteredUsage = computed(() => {

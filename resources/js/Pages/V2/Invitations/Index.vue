@@ -5,6 +5,9 @@ import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import EmptyState from '@/Components/V2/EmptyState.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr, trEn } = useLocale()
 
 const props = defineProps({
   invitations: { type: Object, required: true },
@@ -28,19 +31,19 @@ const form = useForm({
 })
 
 const headers = [
-  { title: 'Correo', key: 'email' },
-  { title: 'Teléfono', key: 'phone', width: 140 },
-  { title: 'Rol', key: 'role_assigned', width: 120 },
-  { title: 'Estado', key: 'status', width: 120 },
-  { title: 'Expira', key: 'expires_at', width: 140 },
-  { title: 'Acciones', key: 'actions', sortable: false, width: 180, align: 'center' },
+  { title: tr('Correo'), key: 'email' },
+  { title: tr('Teléfono'), key: 'phone', width: 140 },
+  { title: tr('Rol'), key: 'role_assigned', width: 120 },
+  { title: trEn('estatus')('Estado'), key: 'status', width: 120 },
+  { title: tr('Expira'), key: 'expires_at', width: 140 },
+  { title: tr('Acciones'), key: 'actions', sortable: false, width: 180, align: 'center' },
 ]
 
 const statCards = [
-  { label: 'Total Enviadas', key: 'total', color: 'primary', icon: 'mdi-send' },
-  { label: 'Pendientes', key: 'pending', color: 'warning', icon: 'mdi-clock-outline' },
-  { label: 'Aceptadas', key: 'accepted', color: 'success', icon: 'mdi-check-circle' },
-  { label: 'Expiradas', key: 'expired', color: 'error', icon: 'mdi-alert-circle' },
+  { label: tr('Total Enviadas'), key: 'total', color: 'primary', icon: 'mdi-send' },
+  { label: tr('Pendientes'), key: 'pending', color: 'warning', icon: 'mdi-clock-outline' },
+  { label: tr('Aceptadas'), key: 'accepted', color: 'success', icon: 'mdi-check-circle' },
+  { label: tr('Expiradas'), key: 'expired', color: 'error', icon: 'mdi-alert-circle' },
 ]
 
 function resetForm() {
@@ -61,10 +64,10 @@ function submitInvitation() {
         showShareDialog.value = true
       }
 
-      snackbar.showSuccess('Invitación creada con usuario y contraseña temporal.')
+      snackbar.showSuccess(tr('Invitación creada con usuario y contraseña temporal.'))
     },
     onError: () => {
-      snackbar.showError('No se pudo crear la invitación')
+      snackbar.showError(tr('No se pudo crear la invitación'))
     },
   })
 }
@@ -92,7 +95,7 @@ async function openShareDialog(invitation) {
     const payload = await response.json()
     selectedInvitation.value = { ...selectedInvitation.value, ...payload }
   } catch {
-    snackbar.showWarning('No se pudo refrescar el enlace de WhatsApp.')
+    snackbar.showWarning(tr('No se pudo refrescar el enlace de WhatsApp.'))
   } finally {
     shareLoading.value = false
   }
@@ -100,16 +103,16 @@ async function openShareDialog(invitation) {
 
 async function cancelInvitation(invitation) {
   const confirmed = await confirm({
-    title: 'Cancelar invitación',
-    message: `¿Cancelar la invitación para ${invitation.email}?`,
-    confirmText: 'Sí, cancelar',
+    title: tr('Cancelar invitación'),
+    message: tr`¿Cancelar la invitación para ${invitation.email}?`,
+    confirmText: tr('Sí, cancelar'),
     confirmColor: 'error',
   })
 
   if (confirmed) {
     router.delete(route('invitations.cancel', invitation.id), {
       preserveScroll: true,
-      onSuccess: () => snackbar.showSuccess('Invitación cancelada'),
+      onSuccess: () => snackbar.showSuccess(tr('Invitación cancelada')),
     })
   }
 }
@@ -122,7 +125,7 @@ function resendInvitation(invitation) {
         selectedInvitation.value = response.props.invitation
         showShareDialog.value = true
       }
-      snackbar.showSuccess('Invitación renovada con nueva contraseña temporal.')
+      snackbar.showSuccess(tr('Invitación renovada con nueva contraseña temporal.'))
     },
   })
 }
@@ -138,7 +141,7 @@ function getStatusColor(status) {
 }
 
 function getStatusLabel(status) {
-  const labels = { pending: 'Pendiente', accepted: 'Aceptada', expired: 'Expirada', cancelled: 'Cancelada' }
+  const labels = { pending: tr('Pendiente'), accepted: tr('Aceptada'), expired: tr('Expirada'), cancelled: tr('Cancelada') }
   return labels[status] || status
 }
 
@@ -146,16 +149,16 @@ async function copyToClipboard(text) {
   if (!text) return
   try {
     await navigator.clipboard.writeText(text)
-    snackbar.showInfo('Copiado al portapapeles')
+    snackbar.showInfo(tr('Copiado al portapapeles'))
   } catch {
-    snackbar.showWarning('No se pudo copiar. Copia manualmente.')
+    snackbar.showWarning(tr('No se pudo copiar. Copia manualmente.'))
   }
 }
 
 function openWhatsApp(invitation) {
   const url = invitation?.whatsapp_url_with_phone || invitation?.whatsapp_url
   if (!url) {
-    snackbar.showWarning('Primero genera o refresca el enlace de WhatsApp.')
+    snackbar.showWarning(tr('Primero genera o refresca el enlace de WhatsApp.'))
     return
   }
   window.open(url, '_blank', 'noopener,noreferrer')

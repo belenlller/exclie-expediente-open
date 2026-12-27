@@ -8,6 +8,9 @@
 import { computed, ref, watch } from 'vue'
 import { dia, fechaCorta, fechaLarga } from './escala.js'
 import { CARRILES_ESTUDIO, SIGNOS, cambiosDeVisita, relacionesDe, textoTramo, textoFirmeza, num } from './datos.js'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr, trEn } = useLocale()
 
 const props = defineProps({
     seleccion: { type: Object, default: null },
@@ -31,10 +34,10 @@ const relaciones = computed(() => (dx.value || tx.value ? relacionesDe((dx.value
 
 const estudio = computed(() => (props.seleccion?.tipo === 'estudio' ? props.idx.estudios.get(props.seleccion.ref) : null))
 const evento = computed(() => (estudio.value ? props.nodoPorId.get(estudio.value.ref)?.value || null : null))
-const tipoEstudio = computed(() => ({ result: 'Resultado', biosignal: 'Bioseñal', radiology: 'Imagen' }[estudio.value?.type] || 'Estudio'))
+const tipoEstudio = computed(() => ({ result: tr('Resultado'), biosignal: tr('Bioseñal'), radiology: tr('Imagen') }[estudio.value?.type] || tr('Estudio')))
 const estadoBiosenal = computed(() => {
     const st = evento.value?.raw?.status
-    return st === 'processing' ? 'Procesando' : st === 'pending' ? 'Pendiente' : st === 'failed' ? 'No se pudo leer' : st
+    return st === 'processing' ? tr('Procesando') : st === 'pending' ? tr('Pendiente') : st === 'failed' ? tr('No se pudo leer') : st
 })
 
 const seg = computed(() => {
@@ -42,18 +45,18 @@ const seg = computed(() => {
     const carril = CARRILES_ESTUDIO.find((c) => c.key === props.seleccion.key)
     if (carril) {
         const lista = [...props.idx.estudios.values()].filter((s) => s.lane === carril.lane).reverse()
-        return { nombre: carril.nombre, estudios: lista, fuera: lista.filter((s) => s.out_of_range).length, relaciones: relacionesDe(carril.key, props.idx) }
+        return { nombre: tr(carril.nombre), estudios: lista, fuera: lista.filter((s) => s.out_of_range).length, relaciones: relacionesDe(carril.key, props.idx) }
     }
     const signo = SIGNOS.find((c) => c.key === props.seleccion.key)
     if (signo) {
         const serie = [...(props.idx.mapa?.vitals?.[signo.serie] || [])].reverse()
         return {
-            nombre: signo.nombre,
+            nombre: tr(signo.nombre),
             signo,
             puntos: serie.slice(0, 12).map((p) => ({
                 fecha: p.date,
                 valor: signo.serie === 'bp' ? `${num(p.value)}/${num(p.value2)}` : num(p.value),
-                fuente: p.source === 'antropometria' ? 'antropometría' : 'consulta',
+                fuente: p.source === 'antropometria' ? tr('antropometría') : trEn('fuente')('consulta'),
             })),
             total: serie.length,
         }

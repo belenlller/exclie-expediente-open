@@ -5,7 +5,7 @@ import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useLocale } from '@/composables/useLocale'
 
-const { tr } = useLocale()
+const { tr, trEn } = useLocale()
 const snackbar = useSnackbar()
 
 const props = defineProps({
@@ -40,13 +40,13 @@ function onStatusFilter(val) {
 
 // Table
 const headers = [
-    { title: 'Cliente', key: 'display_name' },
-    { title: 'Plan', key: 'plan', width: 130 },
-    { title: 'Estado', key: 'status', width: 130 },
+    { title: tr('Cliente'), key: 'display_name' },
+    { title: tr('Plan'), key: 'plan', width: 130 },
+    { title: trEn('estatus')('Estado'), key: 'status', width: 130 },
     { title: 'MRR', key: 'monthly_rate', align: 'end', width: 120 },
-    { title: 'Consultorios', key: 'offices_count', align: 'center', width: 120 },
-    { title: 'Personal', key: 'staff_count', align: 'center', width: 110 },
-    { title: 'Registrado', key: 'created_at', width: 130 },
+    { title: tr('Consultorios'), key: 'offices_count', align: 'center', width: 120 },
+    { title: trEn('equipo')('Personal'), key: 'staff_count', align: 'center', width: 110 },
+    { title: tr('Registrado'), key: 'created_at', width: 130 },
 ]
 
 function onUpdateOptions(opts) {
@@ -66,7 +66,7 @@ function goToClient(item) {
 // Plan / Status helpers
 const planColors = { free: 'default', basic: 'info', professional: 'primary', enterprise: 'warning' }
 const statusColors = { active: 'success', trial: 'info', inactive: 'default', suspended: 'error' }
-const statusLabels = { active: 'Activo', trial: 'Trial', inactive: 'Inactivo', suspended: 'Suspendido' }
+const statusLabels = { active: tr('Activo'), trial: tr('Trial'), inactive: tr('Inactivo'), suspended: tr('Suspendido') }
 const planLabels = { free: 'Free', basic: 'Basic', professional: 'Professional', enterprise: 'Enterprise' }
 
 function formatDate(d) {
@@ -105,9 +105,9 @@ function submitCreate() {
     form.post(route('v2.admin.clients.store'), {
         onSuccess: () => {
             dialogOpen.value = false
-            snackbar.showSuccess('Cliente creado exitosamente')
+            snackbar.showSuccess(tr('Cliente creado exitosamente'))
         },
-        onError: () => snackbar.showError('Error al crear el cliente'),
+        onError: () => snackbar.showError(tr('Error al crear el cliente')),
     })
 }
 </script>
@@ -191,7 +191,7 @@ function submitCreate() {
                     <v-select
                         v-model="planFilter"
                         :items="[
-                            { title: 'Todos los planes', value: null },
+                            { title: tr('Todos los planes'), value: null },
                             { title: 'Free', value: 'free' },
                             { title: 'Basic', value: 'basic' },
                             { title: 'Professional', value: 'professional' },

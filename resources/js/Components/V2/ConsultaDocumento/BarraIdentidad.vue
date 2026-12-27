@@ -2,6 +2,9 @@
 import { computed } from 'vue';
 import AroAvance from './AroAvance.vue';
 import { edad, fechaCorta } from './consultaDocumento.js';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 // Barra fija: quién es el paciente (nombre, fecha de nacimiento y alergias siempre a la vista), el estado honesto
 // del guardado y las acciones. En teléfono se parte en dos renglones y abre el índice y el resumen como hojas.
@@ -24,7 +27,7 @@ const nombre = computed(() => [props.paciente?.first_name, props.paciente?.pater
 const nacimiento = computed(() => {
     const f = fechaCorta(props.paciente?.birth_date);
     const e = edad(props.paciente?.birth_date);
-    return [f, e !== null ? `${e} ${e === 1 ? 'año' : 'años'}` : null].filter(Boolean).join(' · ');
+    return [f, e !== null ? `${e} ${e === 1 ? tr('año') : tr('años')}` : null].filter(Boolean).join(' · ');
 });
 
 const alergia = computed(() => {
@@ -34,10 +37,10 @@ const alergia = computed(() => {
         : [];
     const nuevas = props.alergiasNuevas.map((a) => String(a.allergen || '').trim()).filter(Boolean);
     const todas = [...registradas, ...nuevas.filter((n) => !registradas.some((r) => r.toLowerCase().startsWith(n.toLowerCase())))];
-    if (todas.length) return { texto: `Alergia: ${todas.join(', ')}`, alerta: true };
-    if (st?.status === 'denied') return { texto: 'Niega alergias', alerta: false };
+    if (todas.length) return { texto: tr`Alergia: ${todas.join(', ')}`, alerta: true };
+    if (st?.status === 'denied') return { texto: tr('Niega alergias'), alerta: false };
     if (!props.paciente) return null;
-    return { texto: 'Alergias sin registro', alerta: false };
+    return { texto: tr('Alergias sin registro'), alerta: false };
 });
 
 const esMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');

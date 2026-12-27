@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import { useLocale } from '@/composables/useLocale';
 import PrescriptionsTab from '@/Pages/V2/Patients/Partials/PrescriptionsTab.vue';
 import CieSuggestionChips from '@/Components/Clinical/CieSuggestionChips.vue';
 
@@ -17,6 +18,7 @@ const props = defineProps({
 
 const soapTab = ref('subjective');
 const cieChips = ref(null);
+const { tr } = useLocale();
 </script>
 
 <template>
@@ -26,7 +28,7 @@ const cieChips = ref(null);
             Notas Cl&iacute;nicas (SOAP)
         </v-card-title>
         <v-card-text class="pa-0">
-            <v-tabs v-model="soapTab" color="teal" grow>
+            <v-tabs v-model="soapTab" color="teal" grow v-contexto:soap>
                 <v-tab value="subjective">Subjetivo</v-tab>
                 <v-tab value="objective">Objetivo</v-tab>
                 <v-tab value="assessment">An&aacute;lisis y Plan</v-tab>
@@ -92,7 +94,7 @@ const cieChips = ref(null);
                         />
                         <v-textarea
                             v-model="form.physical_exam"
-                            :label="labelExamenFisico"
+                            :label="tr(labelExamenFisico)"
                             variant="outlined"
                             density="compact"
                             hide-details="auto"

@@ -2,6 +2,9 @@
 import { ref, reactive, computed } from 'vue'
 import { Head, router, useForm } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   template: { type: Object, default: null },
@@ -29,16 +32,16 @@ const form = useForm({
 // Impresoras que meten la media carta de pie: el PDF sale de pie con el texto ya girado y el
 // navegador ya no decide la orientación (una médica usuaria, 2026-10-20: la receta salía girada).
 const rotationOptions = [
-  { value: 0, title: 'No girar' },
-  { value: 270, title: 'A la izquierda' },
-  { value: 90, title: 'A la derecha' },
+  { value: 0, title: tr('No girar') },
+  { value: 270, title: tr('A la izquierda') },
+  { value: 90, title: tr('A la derecha') },
 ]
 
 const isOverlay = computed(() => !!form.paper_preset)
 const currentPaper = computed(() => props.paperPresets.find((p) => p.value === form.paper_preset))
 const CANVAS_WIDTH = computed(() => currentPaper.value?.width ?? 612)
 const CANVAS_HEIGHT = computed(() => currentPaper.value?.height ?? 792)
-const paperOptions = computed(() => [{ value: '', title: 'Carta con fondo (clásica)' }, ...props.paperPresets])
+const paperOptions = computed(() => [{ value: '', title: tr('Carta con fondo (clásica)') }, ...props.paperPresets])
 const unit = computed(() => (isOverlay.value ? 'pt' : 'px'))
 const calibrationUrl = computed(() =>
   props.template?.id && props.template?.paper_preset ? route('v2.admin.templates.calibration', props.template.id) : null,
@@ -123,7 +126,7 @@ function saveTemplate() {
 }
 
 function getElementLabel(key) {
-  if (key.startsWith('static_')) return `Texto fijo: ${form.layout_data[key]?.text ?? ''}`
+  if (key.startsWith('static_')) return tr`Texto fijo: ${form.layout_data[key]?.text ?? ''}`
   return props.availableFields.find((f) => f.key === key)?.label || key
 }
 function getElementDimensions(key) {
@@ -135,12 +138,12 @@ function getElementDimensions(key) {
 <template>
   <Head title="Diseñador de Plantillas" />
   <LayoutV2>
-    <template #title>{{ { prescription: 'Diseñador de Recetas', insurance_report: 'Diseñador de Informes', study_order: 'Diseñador de Órdenes', receipt: 'Diseñador de Recibos' }[form.type] || 'Diseñador de Plantillas' }}</template>
+    <template #title>{{ { prescription: tr('Diseñador de Recetas'), insurance_report: tr('Diseñador de Informes'), study_order: tr('Diseñador de Órdenes'), receipt: tr('Diseñador de Recibos') }[form.type] || tr('Diseñador de Plantillas') }}</template>
 
     <!-- Header -->
     <div class="d-flex justify-space-between align-center mb-4">
       <div>
-        <h1 class="text-h5 font-weight-bold">{{ { prescription: 'Diseñador de Recetas', insurance_report: 'Diseñador de Informes', study_order: 'Diseñador de Órdenes', receipt: 'Diseñador de Recibos' }[form.type] || 'Diseñador de Plantillas' }}</h1>
+        <h1 class="text-h5 font-weight-bold">{{ { prescription: tr('Diseñador de Recetas'), insurance_report: tr('Diseñador de Informes'), study_order: tr('Diseñador de Órdenes'), receipt: tr('Diseñador de Recibos') }[form.type] || tr('Diseñador de Plantillas') }}</h1>
         <p class="text-body-2 text-medium-emphasis mt-1">
           Arrastra los elementos para posicionarlos en el lienzo
         </p>
@@ -159,7 +162,7 @@ function getElementDimensions(key) {
           <v-card-title class="text-subtitle-1 font-weight-bold">Informacion</v-card-title>
           <v-card-text class="pa-4">
             <v-text-field v-model="form.name" label="Nombre" variant="outlined" density="compact" class="mb-3" :error-messages="form.errors.name" />
-            <v-select v-model="form.type" :items="[{title:'Receta Médica',value:'prescription'},{title:'Informe Aseguradora',value:'insurance_report'},{title:'Orden de Estudios',value:'study_order'},{title:'Recibo de Honorarios',value:'receipt'}]" label="Tipo" variant="outlined" density="compact" :disabled="!!props.template" class="mb-3" />
+            <v-select v-model="form.type" :items="[{title:tr('Receta Médica'),value:'prescription'},{title:tr('Informe Aseguradora'),value:'insurance_report'},{title:tr('Orden de Estudios'),value:'study_order'},{title:tr('Recibo de Honorarios'),value:'receipt'}]" label="Tipo" variant="outlined" density="compact" :disabled="!!props.template" class="mb-3" />
             <v-checkbox v-model="form.is_active" label="Plantilla predeterminada" hide-details density="compact" />
           </v-card-text>
         </v-card>
@@ -216,7 +219,7 @@ function getElementDimensions(key) {
           <v-card-title class="text-subtitle-1 font-weight-bold">Campos Disponibles</v-card-title>
           <v-card-text class="pa-4">
             <v-chip :color="{ prescription: 'info', insurance_report: 'purple', study_order: 'warning', receipt: 'success' }[form.type] || 'info'" variant="tonal" size="small" class="mb-3">
-              {{ { prescription: 'Modo: Receta', insurance_report: 'Modo: Informe', study_order: 'Modo: Orden', receipt: 'Modo: Recibo' }[form.type] || 'Modo' }}
+              {{ { prescription: tr('Modo: Receta'), insurance_report: tr('Modo: Informe'), study_order: tr('Modo: Orden'), receipt: tr('Modo: Recibo') }[form.type] || tr('Modo') }}
             </v-chip>
             <p class="text-caption text-medium-emphasis mb-3">Haz clic para agregar al lienzo</p>
             <div class="d-flex flex-column ga-1">

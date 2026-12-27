@@ -19,6 +19,9 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Filler, Tooltip, Legend)
 
@@ -56,7 +59,7 @@ const displayName = computed(() => {
   if (props.selectedPatient) {
     return `${props.selectedPatient.first_name} ${props.selectedPatient.paternal_last_name}`
   }
-  return page.props.auth?.user?.name || 'Paciente'
+  return page.props.auth?.user?.name || tr('Paciente')
 })
 const firstName = computed(() => props.selectedPatient?.first_name || (page.props.auth?.user?.name || '').split(' ')[0] || '')
 

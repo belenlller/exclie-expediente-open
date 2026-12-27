@@ -175,6 +175,9 @@ import AiLowBalanceAlert from '@/Components/V2/AiCredits/AiLowBalanceAlert.vue'
 import AiBalanceCard from '@/Components/V2/AiCredits/AiBalanceCard.vue'
 import AiUsageChart from '@/Components/V2/AiCredits/AiUsageChart.vue'
 import AiUsageHistory from '@/Components/V2/AiCredits/AiUsageHistory.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineProps({
   balance: Object,
@@ -191,17 +194,17 @@ defineProps({
 const activeTab = ref('usage')
 
 const modelHeaders = [
-  { title: 'Modelo', key: 'name' },
-  { title: 'Proveedor', key: 'provider' },
-  { title: 'Input', key: 'credits_per_1k_input', align: 'end' },
-  { title: 'Output', key: 'credits_per_1k_output', align: 'end' },
+  { title: tr('Modelo'), key: 'name' },
+  { title: tr('Proveedor'), key: 'provider' },
+  { title: tr('Input'), key: 'credits_per_1k_input', align: 'end' },
+  { title: tr('Output'), key: 'credits_per_1k_output', align: 'end' },
 ]
 
 const transactionHeaders = [
-  { title: 'Tipo', key: 'type_label' },
-  { title: 'Monto', key: 'amount', align: 'end' },
-  { title: 'Saldo despu\u00e9s', key: 'balance_after', align: 'end' },
-  { title: 'Descripci\u00f3n', key: 'description' },
-  { title: 'Cu\u00e1ndo', key: 'created_at_human' },
+  { title: tr('Tipo'), key: 'type_label' },
+  { title: tr('Monto'), key: 'amount', align: 'end' },
+  { title: tr('Saldo despu\u00e9s'), key: 'balance_after', align: 'end' },
+  { title: tr('Descripci\u00f3n'), key: 'description' },
+  { title: tr('Cu\u00e1ndo'), key: 'created_at_human' },
 ]
 </script>

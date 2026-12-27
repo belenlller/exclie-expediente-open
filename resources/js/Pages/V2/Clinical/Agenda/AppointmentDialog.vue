@@ -5,6 +5,9 @@ import axios from 'axios'
 import MeetControl from '@/Components/Telemedicine/MeetControl.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
@@ -88,7 +91,7 @@ function openCancel() {
 function confirmCancel() {
   cancelError.value = ''
   if (cancelReason.value.trim().length < 3) {
-    cancelError.value = 'Indica el motivo de la cancelación.'
+    cancelError.value = tr('Indica el motivo de la cancelación.')
     return
   }
   canceling.value = true
@@ -96,15 +99,15 @@ function confirmCancel() {
     .then(response => {
       showCancelDialog.value = false
       if (response.data.calendar_synced === false) {
-        snackbar.showWarning('Cita cancelada, pero no se pudo quitar de Google Calendar. Elimínala allá manualmente.')
+        snackbar.showWarning(tr('Cita cancelada, pero no se pudo quitar de Google Calendar. Elimínala allá manualmente.'))
       } else {
-        snackbar.showSuccess(response.data.calendar_synced ? 'Cita cancelada y quitada de Google Calendar' : 'Cita cancelada')
+        snackbar.showSuccess(response.data.calendar_synced ? tr('Cita cancelada y quitada de Google Calendar') : tr('Cita cancelada'))
       }
       close()
       emit('saved')
     })
     .catch(error => {
-      cancelError.value = error.response?.data?.errors?.reason?.[0] || error.response?.data?.message || 'No se pudo cancelar la cita'
+      cancelError.value = error.response?.data?.errors?.reason?.[0] || error.response?.data?.message || tr('No se pudo cancelar la cita')
     })
     .finally(() => { canceling.value = false })
 }
@@ -140,7 +143,7 @@ function calculateAge(birthDateValue) {
   let age = today.getFullYear() - birthDate.getFullYear()
   const monthDiff = today.getMonth() - birthDate.getMonth()
   if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) age--
-  return `${age} años`
+  return tr`${age} años`
 }
 
 function searchPatients(val) {
@@ -279,9 +282,9 @@ function save() {
     .catch(error => {
       if (error.response?.status === 422) {
         errors.value = error.response.data.errors || {}
-        snackbar.showError(error.response.data.message || 'Error de validacion')
+        snackbar.showError(error.response.data.message || tr('Error de validacion'))
       } else {
-        snackbar.showError('Error al guardar la cita')
+        snackbar.showError(tr('Error al guardar la cita'))
       }
     })
     .finally(() => { saving.value = false })
@@ -289,7 +292,7 @@ function save() {
 
 async function deleteAppointment() {
   if (!props.editingId) return
-  const ok = await confirmDialog.confirm({ message: '¿Esta seguro de eliminar esta cita?' })
+  const ok = await confirmDialog.confirm({ message: tr('¿Esta seguro de eliminar esta cita?') })
   if (!ok) return
 
   axios.delete(route('clinical.appointments.destroy', props.editingId))
@@ -298,7 +301,7 @@ async function deleteAppointment() {
       close()
       emit('deleted')
     })
-    .catch(() => { snackbar.showError('Error al eliminar la cita') })
+    .catch(() => { snackbar.showError(tr('Error al eliminar la cita')) })
 }
 
 function toggleInOffice() {
@@ -312,14 +315,14 @@ function toggleInOffice() {
     .then(response => { snackbar.showSuccess(response.data.message) })
     .catch(error => {
       form.value.is_in_office = previousValue
-      snackbar.showError(error.response?.data?.message || 'No se pudo actualizar el estado')
+      snackbar.showError(error.response?.data?.message || tr('No se pudo actualizar el estado'))
     })
     .finally(() => { updatingInOffice.value = false })
 }
 
 function startConsultation() {
   if (!form.value.patient_id) {
-    snackbar.showWarning('Esta cita no tiene un paciente asignado.')
+    snackbar.showWarning(tr('Esta cita no tiene un paciente asignado.'))
     return
   }
   router.visit(route('v2.patients.consultations.create', {
@@ -387,7 +390,7 @@ function onMeetError(message) {
             <v-text-field v-model="form.date" label="Fecha" type="date" variant="outlined" density="compact" :error-messages="errors.start" />
           </v-col>
           <v-col cols="4">
-            <v-text-field v-model="form.startTime" label="Inicio" type="time" variant="outlined" density="compact" />
+            <v-text-field v-model="form.startTime" label="Inicio" v-contexto:horario type="time" variant="outlined" density="compact" />
           </v-col>
           <v-col cols="4">
             <v-text-field v-model="form.endTime" label="Fin" type="time" variant="outlined" density="compact" />

@@ -2,6 +2,9 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import LayoutV2 from '@/Layouts/LayoutV2.vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 defineOptions({ layout: LayoutV2 });
 
@@ -39,9 +42,9 @@ function generarClave() {
 
 const minimo = computed(() => props.limites.contrasena_minimo || 16);
 const reglas = computed(() => [
-    { ok: form.password.length >= minimo.value, texto: `Al menos ${minimo.value} caracteres` },
-    { ok: /[A-Za-zÁÉÍÓÚÑáéíóúñ]/.test(form.password) && /\d/.test(form.password), texto: 'Letras y números' },
-    { ok: form.password !== '' && form.password === form.password_confirmation, texto: 'Las dos coinciden' },
+    { ok: form.password.length >= minimo.value, texto: tr`Al menos ${minimo.value} caracteres` },
+    { ok: /[A-Za-zÁÉÍÓÚÑáéíóúñ]/.test(form.password) && /\d/.test(form.password), texto: tr('Letras y números') },
+    { ok: form.password !== '' && form.password === form.password_confirmation, texto: tr('Las dos coinciden') },
 ]);
 
 const activa = computed(() => props.copias.find((c) => c.estado === 'pending' || c.estado === 'building') || null);
@@ -57,7 +60,7 @@ const siguiente = computed(() => {
     return ultima.partes > 1 && ultima.parte < ultima.partes ? { parte: ultima.parte + 1, partes: ultima.partes } : null;
 });
 watch(siguiente, (s) => { form.parte = s ? s.parte : 1; }, { immediate: true });
-const parteTexto = (c) => (c.partes > 1 ? `Parte ${c.parte} de ${c.partes}` : '');
+const parteTexto = (c) => (c.partes > 1 ? tr`Parte ${c.parte} de ${c.partes}` : '');
 
 function pedir() {
     form.post(route('v2.copia-completa.store'), {
@@ -92,20 +95,20 @@ const formato = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeStyl
 const fecha = (iso) => (iso ? formato.format(new Date(iso)) : '—');
 
 function fase(c) {
-    if (c.estado === 'pending') return 'En la fila; empieza en unos momentos.';
-    if (c.fase === 'contando') return 'Contando pacientes y archivos.';
-    if (c.fase === 'pacientes') return `Escribiendo expedientes: ${c.pacientes_listos} de ${c.pacientes} pacientes.`;
-    if (c.fase === 'cifrando') return 'Cifrando el paquete con tu contraseña.';
-    return 'Preparando.';
+    if (c.estado === 'pending') return tr('En la fila; empieza en unos momentos.');
+    if (c.fase === 'contando') return tr('Contando pacientes y archivos.');
+    if (c.fase === 'pacientes') return tr`Escribiendo expedientes: ${c.pacientes_listos} de ${c.pacientes} pacientes.`;
+    if (c.fase === 'cifrando') return tr('Cifrando el paquete con tu contraseña.');
+    return tr('Preparando.');
 }
 
 const colorEstado = { ready: 'success', building: 'primary', pending: 'primary', failed: 'error', expired: undefined, deleted: undefined };
 const iconoEstado = { ready: 'mdi-check-circle-outline', building: 'mdi-progress-clock', pending: 'mdi-progress-clock', failed: 'mdi-alert-circle-outline', expired: 'mdi-timer-off-outline', deleted: 'mdi-delete-outline' };
 
 const incluye = [
-    'Datos, antecedentes y alergias', 'Consultas con diagnósticos, recetas y órdenes', 'Notas aclaratorias y versiones',
-    'Resultados con sus archivos', 'Fotos, multimedia y bioseñales', 'Estudios de imagen', 'Documentos firmados y consentimientos',
-    'Citas y recibos', 'Bitácora de accesos',
+    tr('Datos, antecedentes y alergias'), tr('Consultas con diagnósticos, recetas y órdenes'), tr('Notas aclaratorias y versiones'),
+    tr('Resultados con sus archivos'), tr('Fotos, multimedia y bioseñales'), tr('Estudios de imagen'), tr('Documentos firmados y consentimientos'),
+    tr('Citas y recibos'), tr('Bitácora de accesos'),
 ];
 </script>
 

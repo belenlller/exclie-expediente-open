@@ -17,6 +17,9 @@ import QuickPatientForm from './Agenda/QuickPatientForm.vue'
 import TaxProfileDialog from './Agenda/TaxProfileDialog.vue'
 import RemindersDialog from './Agenda/RemindersDialog.vue'
 import { fechaLocalIso } from '@/Utils/fechaLocal'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   patients: { type: Array, default: () => [] },
@@ -145,9 +148,9 @@ let upcomingDebounce = null
 
 const upcomingNoDataText = computed(() => {
   const q = (upcomingSearch.value || '').trim()
-  if (q.length < 2) return 'Escribe al menos 2 letras del nombre'
-  if (searchingUpcoming.value) return 'Buscando...'
-  return 'Sin citas proximas para ese nombre'
+  if (q.length < 2) return tr('Escribe al menos 2 letras del nombre')
+  if (searchingUpcoming.value) return tr('Buscando...')
+  return tr('Sin citas proximas para ese nombre')
 })
 
 watch(upcomingSearch, (q) => {
@@ -277,7 +280,7 @@ function updateDates(appointmentId, start, end) {
   })
     .then(response => { snackbar.showSuccess(response.data.message); refreshCalendar() })
     .catch(error => {
-      snackbar.showError(error.response?.data?.message || 'Error al actualizar la cita')
+      snackbar.showError(error.response?.data?.message || tr('Error al actualizar la cita'))
       refreshCalendar()
     })
 }
@@ -299,7 +302,7 @@ function calculateAge(birthDateValue) {
   let age = today.getFullYear() - birthDate.getFullYear()
   const monthDiff = today.getMonth() - birthDate.getMonth()
   if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) age--
-  return `${age} años`
+  return tr`${age} años`
 }
 
 function formatLocalDate(d) {

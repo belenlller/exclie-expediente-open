@@ -2,6 +2,9 @@
 import { ref, computed, onUnmounted, shallowRef } from 'vue';
 import { router } from '@inertiajs/vue3';
 import LayoutV2 from '@/Layouts/LayoutV2.vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 interface Allergy { id: number; substance: string | null; reaction: string | null; severity: string | null; }
 interface Antecedent { id: number; type: string | null; description: string | null; }
@@ -79,15 +82,15 @@ const progressPct = computed(() => (elapsedSeconds.value / MAX_DURATION) * 100);
 const hasResult = computed(() => documents.value !== null);
 
 const VITAL_LABELS: Record<string, { label: string; unit: string }> = {
-  weight_kg: { label: 'Peso', unit: 'kg' },
-  height_m: { label: 'Talla', unit: 'm' },
-  temperature_c: { label: 'Temperatura', unit: '°C' },
-  bp_systolic: { label: 'T.A. Sistólica', unit: 'mmHg' },
-  bp_diastolic: { label: 'T.A. Diastólica', unit: 'mmHg' },
-  pulse: { label: 'Frec. Cardiaca', unit: 'lpm' },
-  respiratory_rate: { label: 'Frec. Respiratoria', unit: 'rpm' },
-  oxygen_saturation: { label: 'SatO₂', unit: '%' },
-  glucose_mg_dl: { label: 'Glucosa', unit: 'mg/dL' },
+  weight_kg: { label: tr('Peso'), unit: 'kg' },
+  height_m: { label: tr('Talla'), unit: 'm' },
+  temperature_c: { label: tr('Temperatura'), unit: '°C' },
+  bp_systolic: { label: tr('T.A. Sistólica'), unit: 'mmHg' },
+  bp_diastolic: { label: tr('T.A. Diastólica'), unit: 'mmHg' },
+  pulse: { label: tr('Frec. Cardiaca'), unit: tr('lpm') },
+  respiratory_rate: { label: tr('Frec. Respiratoria'), unit: tr('rpm') },
+  oxygen_saturation: { label: tr('SatO₂'), unit: '%' },
+  glucose_mg_dl: { label: tr('Glucosa'), unit: 'mg/dL' },
 };
 
 const dictatedVitals = computed(() => {
@@ -101,15 +104,15 @@ const dictatedVitals = computed(() => {
 const patientChips = computed(() => {
   const p = props.consultation.patient;
   const chips: Array<{ text: string; color?: string; icon?: string }> = [];
-  chips.push({ text: `${p.age} años`, icon: 'mdi-cake-variant' });
-  if (p.sex) chips.push({ text: p.sex === 'M' ? 'Masculino' : p.sex === 'F' ? 'Femenino' : p.sex, icon: 'mdi-gender-male-female' });
+  chips.push({ text: tr`${p.age} años`, icon: 'mdi-cake-variant' });
+  if (p.sex) chips.push({ text: p.sex === 'M' ? tr('Masculino') : p.sex === 'F' ? tr('Femenino') : p.sex, icon: 'mdi-gender-male-female' });
   if (p.blood_type) chips.push({ text: p.blood_type, color: 'error', icon: 'mdi-water' });
   return chips;
 });
 
 const sexLabel = computed(() => {
   const s = props.consultation.patient.sex;
-  return s === 'M' ? 'Masculino' : s === 'F' ? 'Femenino' : (s ?? '—');
+  return s === 'M' ? tr('Masculino') : s === 'F' ? tr('Femenino') : (s ?? '—');
 });
 
 function formatDate(iso: string | null): string {
@@ -659,7 +662,7 @@ onUnmounted(() => {
                     </v-card>
                     <v-card v-if="documents?.soap_note?.objective" variant="tonal" color="info" rounded="lg">
                       <v-card-text>
-                        <p class="text-overline mb-1">Objetivo</p>
+                        <p class="text-overline mb-1" v-contexto:soap>Objetivo</p>
                         <p class="text-body-1" style="white-space: pre-wrap">{{ documents.soap_note.objective }}</p>
                       </v-card-text>
                     </v-card>

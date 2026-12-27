@@ -6,6 +6,9 @@ import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import EmptyState from '@/Components/V2/EmptyState.vue'
 import IncidentForm from '@/Components/V2/Privacy/IncidentForm.vue'
 import { STATUS_COLOR, SIGNIFICANCE_COLOR, fmtDate } from '@/Components/V2/Privacy/incidentes'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineOptions({ layout: LayoutV2 })
 
@@ -37,11 +40,11 @@ function submit() {
 }
 
 const firstSteps = [
-  'Contén: corta el acceso, cambia contraseñas o llaves, aísla el equipo. No borres nada.',
-  'Preserva la evidencia: registros, capturas y la hora de cada cosa.',
-  'Mide el alcance: qué datos, de cuántas personas y de qué establecimientos.',
-  'Registra aquí la vulneración y anota en la bitácora cada paso.',
-  'Decide si afecta de forma significativa; si sí, avisa de inmediato a los titulares.',
+  tr('Contén: corta el acceso, cambia contraseñas o llaves, aísla el equipo. No borres nada.'),
+  tr('Preserva la evidencia: registros, capturas y la hora de cada cosa.'),
+  tr('Mide el alcance: qué datos, de cuántas personas y de qué establecimientos.'),
+  tr('Registra aquí la vulneración y anota en la bitácora cada paso.'),
+  tr('Decide si afecta de forma significativa; si sí, avisa de inmediato a los titulares.'),
 ]
 </script>
 

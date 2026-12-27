@@ -5,6 +5,9 @@ import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import CrudPage from '@/Components/V2/CrudPage.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 defineOptions({ layout: LayoutV2 })
 
@@ -21,7 +24,7 @@ const crudPage = ref(null)
 // Opciones de categoría para el filtro
 const selectedCategory = ref(props.filters?.category || 'all')
 const categoryOptions = computed(() => [
-  { title: 'Todas las categorías', value: 'all' },
+  { title: tr('Todas las categorías'), value: 'all' },
   ...Object.entries(props.categories).map(([key, label]) => ({
     title: label,
     value: key,
@@ -44,12 +47,12 @@ const getCategoryColor = (category) => categoryColorMap[category] || 'default'
 
 // Headers de la tabla
 const headers = [
-  { title: 'Nombre', key: 'name', sortable: true },
-  { title: 'Categoría', key: 'category', sortable: true, width: 160 },
-  { title: 'Creado por', key: 'user.name', sortable: true, width: 160 },
-  { title: 'Usos', key: 'usage_count', sortable: true, width: 80, align: 'center' },
-  { title: 'Tipo', key: 'file_id', sortable: false, width: 80, align: 'center' },
-  { title: 'Acciones', key: 'actions', sortable: false, width: 180, align: 'center' },
+  { title: tr('Nombre'), key: 'name', sortable: true },
+  { title: tr('Categoría'), key: 'category', sortable: true, width: 160 },
+  { title: tr('Creado por'), key: 'user.name', sortable: true, width: 160 },
+  { title: tr('Usos'), key: 'usage_count', sortable: true, width: 80, align: 'center' },
+  { title: tr('Tipo'), key: 'file_id', sortable: false, width: 80, align: 'center' },
+  { title: tr('Acciones'), key: 'actions', sortable: false, width: 180, align: 'center' },
 ]
 
 // Filtro por categoría
@@ -81,8 +84,8 @@ async function deleteResource(resource) {
   if (!confirmed) return
 
   router.delete(route('clinical.doctor-resources.destroy', resource.id), {
-    onSuccess: () => showSuccess('Recurso eliminado'),
-    onError: () => showError('No se pudo eliminar el recurso'),
+    onSuccess: () => showSuccess(tr('Recurso eliminado')),
+    onError: () => showError(tr('No se pudo eliminar el recurso')),
   })
 }
 </script>

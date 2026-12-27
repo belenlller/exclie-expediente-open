@@ -1,6 +1,9 @@
 <script setup>
 import { Head, router } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   note: { type: Object, required: true },
@@ -17,10 +20,10 @@ function goBack() {
 }
 
 const soapSections = [
-  { key: 'subjective', label: 'S - Subjetivo', icon: 'mdi-account-voice', color: 'primary' },
-  { key: 'objective', label: 'O - Objetivo', icon: 'mdi-eye-outline', color: 'info' },
-  { key: 'assessment', label: 'A - Analisis', icon: 'mdi-brain', color: 'warning' },
-  { key: 'plan', label: 'P - Plan', icon: 'mdi-clipboard-list-outline', color: 'success' },
+  { key: 'subjective', label: tr('S - Subjetivo'), icon: 'mdi-account-voice', color: 'primary' },
+  { key: 'objective', label: tr('O - Objetivo'), icon: 'mdi-eye-outline', color: 'info' },
+  { key: 'assessment', label: tr('A - Analisis'), icon: 'mdi-brain', color: 'warning' },
+  { key: 'plan', label: tr('P - Plan'), icon: 'mdi-clipboard-list-outline', color: 'success' },
 ]
 </script>
 
@@ -53,7 +56,7 @@ const soapSections = [
             <div class="text-body-1">{{ note.psychologist?.name }} {{ note.psychologist?.last_name_paternal }}</div>
           </v-col>
           <v-col cols="12" md="4">
-            <div class="text-caption text-medium-emphasis">Estado</div>
+            <div class="text-caption text-medium-emphasis" v-contexto:estatus>Estado</div>
             <v-chip
               :color="note.status === 'finalized' ? 'success' : 'warning'"
               size="small"

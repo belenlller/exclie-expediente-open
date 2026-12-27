@@ -1,5 +1,8 @@
 <script setup>
 import { computed } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr, trEn } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -30,15 +33,15 @@ const ageMonths = computed(() => {
 });
 
 const alimentacionOptions = [
-    { title: 'Lactancia materna exclusiva', value: 'lactancia_materna_exclusiva' },
-    { title: 'Lactancia mixta', value: 'lactancia_mixta' },
-    { title: 'F\u00f3rmula', value: 'formula' },
-    { title: 'Alimentaci\u00f3n complementaria', value: 'complementaria' },
-    { title: 'Dieta familiar', value: 'familiar' },
+    { title: tr('Lactancia materna exclusiva'), value: 'lactancia_materna_exclusiva' },
+    { title: tr('Lactancia mixta'), value: 'lactancia_mixta' },
+    { title: trEn('pediatria')('F\u00f3rmula'), value: 'formula' },
+    { title: tr('Alimentaci\u00f3n complementaria'), value: 'complementaria' },
+    { title: tr('Dieta familiar'), value: 'familiar' },
 ];
 
 const fuenteOptions = [
-    { title: 'OMS', value: 'OMS' },
+    { title: tr('OMS'), value: 'OMS' },
     { title: 'CDC', value: 'CDC' },
 ];
 </script>

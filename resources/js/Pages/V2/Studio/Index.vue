@@ -2,6 +2,9 @@
 import LayoutV2 from '@/Layouts/LayoutV2.vue';
 import { Head } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 defineOptions({ layout: LayoutV2 });
 
@@ -33,9 +36,9 @@ const startSession = async () => {
     }
     const data = await res.json();
     sessionStorage.setItem('exclie_studio_session', JSON.stringify(data));
-    window.alert(`Sesión iniciada\n\nID: ${data.session_id}\nModelo: ${data.model}\nProveedor: ${data.provider}\n\n(El loop conversacional con Claude Opus se conecta en la próxima fase)`);
+    window.alert(tr`Sesión iniciada\n\nID: ${data.session_id}\nModelo: ${data.model}\nProveedor: ${data.provider}\n\n(El loop conversacional con Claude Opus se conecta en la próxima fase)`);
   } catch (e) {
-    startError.value = e.message ?? 'Error iniciando sesión';
+    startError.value = e.message ?? tr('Error iniciando sesión');
   } finally {
     starting.value = false;
   }
@@ -44,31 +47,31 @@ const startSession = async () => {
 const features = [
   {
     icon: 'mdi-message-text-outline',
-    title: 'Conversa con la IA premier',
-    text: 'Describe tu especialidad como se la contarías a un colega. Claude Opus traduce esa conversación en una plantilla estructurada.',
+    title: tr('Conversa con la IA premier'),
+    text: tr('Describe tu especialidad como se la contarías a un colega. Claude Opus traduce esa conversación en una plantilla estructurada.'),
   },
   {
     icon: 'mdi-image-multiple-outline',
-    title: 'Aporta tus fuentes',
-    text: 'Sube formularios en papel, guías clínicas en PDF, fotos, y URLs oficiales. La IA construye sobre lo que tú trabajas todos los días.',
+    title: tr('Aporta tus fuentes'),
+    text: tr('Sube formularios en papel, guías clínicas en PDF, fotos, y URLs oficiales. La IA construye sobre lo que tú trabajas todos los días.'),
   },
   {
     icon: 'mdi-shield-check-outline',
-    title: 'Revisión humana de Exclie',
-    text: 'Tu plantilla pasa por nuestro equipo clínico antes de publicarse. Solo pagas si aprobamos.',
+    title: tr('Revisión humana de Exclie'),
+    text: tr('Tu plantilla pasa por nuestro equipo clínico antes de publicarse. Solo pagas si aprobamos.'),
   },
   {
     icon: 'mdi-microphone-outline',
-    title: 'Compatible con Dictado',
-    text: 'Tu plantilla custom funciona con Dictado Inteligente: cuando dictas, los campos se llenan exactamente como tú los diseñaste.',
+    title: tr('Compatible con Dictado'),
+    text: tr('Tu plantilla custom funciona con Dictado Inteligente: cuando dictas, los campos se llenan exactamente como tú los diseñaste.'),
   },
 ];
 
 const flow = [
-  { step: 1, title: 'Inicia tu sesión', text: 'Abres el constructor y comienzas a conversar con la IA.' },
-  { step: 2, title: 'Construyes tu plantilla', text: 'Describes secciones, campos, vitales, fuentes. La IA propone, tú apruebas.' },
+  { step: 1, title: tr('Inicia tu sesión'), text: tr('Abres el constructor y comienzas a conversar con la IA.') },
+  { step: 2, title: tr('Construyes tu plantilla'), text: tr('Describes secciones, campos, vitales, fuentes. La IA propone, tú apruebas.') },
   { step: 3, title: 'Equipo Exclie revisa', text: 'Validamos forma técnica y compliance NOM-004 antes de activar.' },
-  { step: 4, title: 'Pagas y activas', text: `Si aprobamos, se cobra ${props.config.platform_fee_usd} USD + créditos consumidos. Tu plantilla queda activa.` },
+  { step: 4, title: tr('Pagas y activas'), text: tr`Si aprobamos, se cobra ${props.config.platform_fee_usd} USD + créditos consumidos. Tu plantilla queda activa.` },
 ];
 
 const draftedCount = computed(() => props.myTemplates.filter((t) => ['draft', 'in_progress'].includes(t.status)).length);

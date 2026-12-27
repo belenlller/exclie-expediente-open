@@ -2,6 +2,9 @@
 import { ref } from 'vue';
 import { useBlockModel } from './useBlockModel.js';
 import SignatureCanvas from './SignatureCanvas.vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -14,27 +17,27 @@ const { get, set } = useBlockModel(props, emit);
 const items = [
     {
         key: 'aviso_privacidad',
-        label: 'Aviso de privacidad',
+        label: tr('Aviso de privacidad'),
         optional: false,
     },
     {
         key: 'consentimiento_atencion',
-        label: 'Consentimiento de atención médica',
+        label: tr('Consentimiento de atención médica'),
         optional: false,
     },
     {
         key: 'consentimiento_farmacoterapia',
-        label: 'Consentimiento para farmacoterapia antiobesidad',
+        label: tr('Consentimiento para farmacoterapia antiobesidad'),
         optional: true,
     },
     {
         key: 'consentimiento_cirugia',
-        label: 'Consentimiento para cirugía bariátrica/metabólica',
+        label: tr('Consentimiento para cirugía bariátrica/metabólica'),
         optional: true,
     },
     {
         key: 'consentimiento_estudios',
-        label: 'Consentimiento para estudios (laboratorio, imagen, sueño)',
+        label: tr('Consentimiento para estudios (laboratorio, imagen, sueño)'),
         optional: true,
     },
 ];

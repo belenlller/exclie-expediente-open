@@ -3,6 +3,9 @@ import { computed } from 'vue'
 import { Head, useForm } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   preferences: { type: Object, required: true },
@@ -22,7 +25,7 @@ const regionItems = computed(() => props.options.regions || [])
 function save() {
   form.patch(route('settings.region-language.update'), {
     preserveScroll: true,
-    onSuccess: () => snackbar.showSuccess('Preferencias actualizadas'),
+    onSuccess: () => snackbar.showSuccess(tr('Preferencias actualizadas')),
   })
 }
 </script>

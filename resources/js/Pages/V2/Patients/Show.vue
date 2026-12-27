@@ -41,6 +41,9 @@ import SubirEstudioImagen from '@/Components/V2/Expediente/SubirEstudioImagen.vu
 import EnviarCuestionarioDialog from '@/Components/V2/Expediente/EnviarCuestionarioDialog.vue';
 import { useResumenPlegable } from '@/Components/V2/Expediente/useResumenPlegable';
 import { claveEvento } from '@/Components/V2/Expediente/fechas';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr, trEn } = useLocale();
 const InsuranceReportDialog = defineAsyncComponent(() => import('@/Components/V2/Insurance/InsuranceReportDialog.vue'));
 const BiosignalViewer = defineAsyncComponent(() => import('@/Components/V2/BiosignalViewer.vue'));
 // Konva + SVGs anatómicos pesan: se carga solo al abrir el tab.
@@ -98,17 +101,17 @@ const questionnairesToolEnabled = computed(() => {
 // Pestañas por contenido
 // ---------------------------------------------------------------------------
 const PESTANAS = [
-    { key: 'historico', titulo: 'Historial' },
-    { key: 'recetas', titulo: 'Recetas' },
-    { key: 'resultados', titulo: 'Resultados' },
-    { key: 'archivos_medico', titulo: 'Archivos del médico' },
-    { key: 'seguros', titulo: 'Aseguradoras' },
-    { key: 'fotos', titulo: 'Multimedia' },
-    { key: 'biosignals', titulo: 'Bioseñales' },
-    { key: 'radiologia', titulo: 'Radiología' },
-    { key: 'dermatomas', titulo: 'Dermatomas' },
-    { key: 'cuestionarios', titulo: 'Cuestionarios' },
-    { key: 'legacy', titulo: 'Legacy' },
+    { key: 'historico', titulo: tr('Historial') },
+    { key: 'recetas', titulo: tr('Recetas') },
+    { key: 'resultados', titulo: tr('Resultados') },
+    { key: 'archivos_medico', titulo: tr('Archivos del médico') },
+    { key: 'seguros', titulo: tr('Aseguradoras') },
+    { key: 'fotos', titulo: tr('Multimedia') },
+    { key: 'biosignals', titulo: tr('Bioseñales') },
+    { key: 'radiologia', titulo: tr('Radiología') },
+    { key: 'dermatomas', titulo: tr('Dermatomas') },
+    { key: 'cuestionarios', titulo: tr('Cuestionarios') },
+    { key: 'legacy', titulo: tr('Legacy') },
 ];
 
 const legacyDisponible = computed(() => !!props.legacyAssets && !props.legacyAssets.error);
@@ -197,10 +200,10 @@ function despuesDeGuardar(tab, only = []) {
         if (!p.visible) {
             marcarNueva(tab);
             activeTab.value = tab;
-            avisar(`${p.prefijo}Se abrió la pestaña ${tituloDe(tab)} para este paciente`);
+            avisar(tr`${p.prefijo}Se abrió la pestaña ${tituloDe(tab)} para este paciente`);
         } else if (cuenta(tab) > p.antes) {
             activeTab.value = tab;
-            avisar(`${p.prefijo}Guardado en ${tituloDe(tab)}`);
+            avisar(tr`${p.prefijo}Guardado en ${tituloDe(tab)}`);
         }
     });
     if (only.length) {
@@ -222,12 +225,12 @@ function nuevaConsulta() {
 }
 
 const menu = computed(() => [
-    { key: 'panel', title: 'Panel del paciente', icon: 'mdi-chart-box-outline' },
-    { key: 'editar', title: 'Editar datos', icon: 'mdi-account-edit-outline' },
-    { key: 'ficha', title: 'Ficha de identificación', icon: 'mdi-card-account-details-outline' },
-    { key: 'antecedentes', title: 'Antecedentes', icon: 'mdi-clipboard-text-outline' },
-    { key: 'biblioteca', title: 'Biblioteca del médico', icon: 'mdi-folder-open-outline' },
-    ...(permissions.value.can_merge ? [{ key: 'fusionar', title: 'Fusionar duplicado', icon: 'mdi-call-merge', divider: true }] : []),
+    { key: 'panel', title: tr('Panel del paciente'), icon: 'mdi-chart-box-outline' },
+    { key: 'editar', title: tr('Editar datos'), icon: 'mdi-account-edit-outline' },
+    { key: 'ficha', title: tr('Ficha de identificación'), icon: 'mdi-card-account-details-outline' },
+    { key: 'antecedentes', title: tr('Antecedentes'), icon: 'mdi-clipboard-text-outline' },
+    { key: 'biblioteca', title: tr('Biblioteca del médico'), icon: 'mdi-folder-open-outline' },
+    ...(permissions.value.can_merge ? [{ key: 'fusionar', title: tr('Fusionar duplicado'), icon: 'mdi-call-merge', divider: true }] : []),
 ]);
 
 function alMenu(key) {
@@ -245,9 +248,9 @@ function verAntecedentes() {
 
 // Antecedentes agrupados para la ficha (antes, ClinicalBackground en la columna izquierda).
 const TIPO_ANTECEDENTE = {
-    PATOLOGICO: 'Patológicos', PATOLOGICOS: 'Patológicos', NO_PATOLOGICO: 'No patológicos', NO_PATOLOGICOS: 'No patológicos',
-    QUIRURGICO: 'Quirúrgicos', QUIRURGICOS: 'Quirúrgicos', ALERGICO: 'Alérgicos', ALERGICOS: 'Alérgicos',
-    FAMILIAR: 'Familiares', FAMILIARES: 'Familiares', HEREDOFAMILIAR: 'Heredofamiliares', GINECOLOGICO: 'Gineco-obstétricos',
+    PATOLOGICO: tr('Patológicos'), PATOLOGICOS: tr('Patológicos'), NO_PATOLOGICO: tr('No patológicos'), NO_PATOLOGICOS: tr('No patológicos'),
+    QUIRURGICO: tr('Quirúrgicos'), QUIRURGICOS: tr('Quirúrgicos'), ALERGICO: tr('Alérgicos'), ALERGICOS: tr('Alérgicos'),
+    FAMILIAR: tr('Familiares'), FAMILIARES: tr('Familiares'), HEREDOFAMILIAR: tr('Heredofamiliares'), GINECOLOGICO: tr('Gineco-obstétricos'),
 };
 const groupedAntecedents = computed(() => {
     const grouped = {};
@@ -291,7 +294,7 @@ const consultationOptions = computed(() =>
     (props.patient.consultations || []).map((c) => {
         const d = c.consulted_at ? new Date(c.consulted_at.includes('T') ? c.consulted_at : (c.consulted_at.includes(' ') ? c.consulted_at.replace(' ', 'T') : c.consulted_at + 'T00:00:00')) : null;
         const dateStr = d ? `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}` : '';
-        const kind = c.visit_kind === 'PRIMERA_VEZ' ? 'Primera vez' : 'Subsecuente';
+        const kind = c.visit_kind === 'PRIMERA_VEZ' ? tr('Primera vez') : tr('Subsecuente');
         return { title: `${dateStr} — ${kind}`, value: c.id };
     })
 );
@@ -392,11 +395,11 @@ const aiSummaryModel = ref('Gemini');
 
 async function openLabSummary(result) {
     if (!canSummarizeResult(result)) {
-        aiSummaryError.value = 'Este resultado no tiene un archivo compatible para IA.';
+        aiSummaryError.value = tr('Este resultado no tiene un archivo compatible para IA.');
         aiSummaryVisible.value = true;
         return;
     }
-    aiSummaryTitle.value = result.title || 'Resultado';
+    aiSummaryTitle.value = result.title || tr('Resultado');
     aiSummaryVisible.value = true;
     aiSummaryLoading.value = true;
     aiSummaryError.value = null;
@@ -408,10 +411,10 @@ async function openLabSummary(result) {
             aiSummaryContent.value = response.data.summary;
             aiSummaryModel.value = response.data.model || 'Gemini';
         } else {
-            aiSummaryError.value = response.data?.error || 'La IA no pudo generar el resumen.';
+            aiSummaryError.value = response.data?.error || tr('La IA no pudo generar el resumen.');
         }
     } catch (error) {
-        aiSummaryError.value = error?.response?.data?.error || 'Error al comunicarse con el servicio de IA.';
+        aiSummaryError.value = error?.response?.data?.error || tr('Error al comunicarse con el servicio de IA.');
     } finally {
         aiSummaryLoading.value = false;
     }
@@ -427,8 +430,8 @@ const sharedResourceDialogOpen = ref(false);
 const shareResourceForm = useForm({ patient_id: props.patient.id, consultation_id: null, custom_notes: '' });
 
 const categoryLabels = {
-    diet: 'Dieta', recommendation: 'Recomendación', format: 'Formato', template: 'Plantilla',
-    indication: 'Indicación', letter: 'Carta médica', other: 'Otro',
+    diet: tr('Dieta'), recommendation: tr('Recomendación'), format: tr('Formato'), template: tr('Plantilla'),
+    indication: tr('Indicación'), letter: tr('Carta médica'), other: tr('Otro'),
 };
 
 function openShareResourceDialog() {
@@ -503,8 +506,8 @@ const biosignalViewerError = ref('');
 
 const biosignalStatusColor = { uploading: 'grey', pending: 'warning', processing: 'info', ready: 'success', failed: 'error' };
 const biosignalStatusIcon = { uploading: 'mdi-upload', pending: 'mdi-clock-outline', processing: 'mdi-loading mdi-spin', ready: 'mdi-check-circle', failed: 'mdi-alert-circle' };
-const biosignalStatusLabel = { uploading: 'Subiendo', pending: 'Pendiente', processing: 'Procesando', ready: 'Listo', failed: 'No se pudo leer' };
-const specialtyLabels = { neurologia: 'Neurología', cardiologia: 'Cardiología', ginecologia: 'Ginecología', general: 'General' };
+const biosignalStatusLabel = { uploading: tr('Subiendo'), pending: tr('Pendiente'), processing: tr('Procesando'), ready: tr('Listo'), failed: tr('No se pudo leer') };
+const specialtyLabels = { neurologia: tr('Neurología'), cardiologia: tr('Cardiología'), ginecologia: tr('Ginecología'), general: tr('General') };
 
 async function openBiosignalViewer(study) {
     if (study.status !== 'ready') return;
@@ -532,8 +535,8 @@ async function openBiosignalViewer(study) {
     } catch (error) {
         console.error('Error loading biosignal data:', error?.response?.status);
         biosignalViewerError.value = error?.response?.status === 404
-            ? 'Este estudio ya no está disponible.'
-            : 'No se pudo abrir el estudio. Revisa tu conexión e inténtalo de nuevo.';
+            ? tr('Este estudio ya no está disponible.')
+            : tr('No se pudo abrir el estudio. Revisa tu conexión e inténtalo de nuevo.');
         avisar(biosignalViewerError.value);
     } finally {
         biosignalLoadingId.value = null;
@@ -596,7 +599,7 @@ async function viewDicomStudy(study) {
             else window.location.href = ohifBaseUrl(data.study_instance_uid);
         } catch (e) {
             if (viewerWindow && !viewerWindow.closed) viewerWindow.close();
-            snackbar.show(`Error al preparar el estudio DICOM: ${e.response?.data?.error || e.message}`, 'error');
+            snackbar.show(tr`Error al preparar el estudio DICOM: ${e.response?.data?.error || e.message}`, 'error');
         } finally {
             dicomLoading.value = false;
         }
@@ -610,7 +613,7 @@ async function viewDicomStudy(study) {
         window.open(study.file_url, '_blank');
         return;
     }
-    snackbar.show('No se pudo generar el enlace para este estudio.', 'error');
+    snackbar.show(tr('No se pudo generar el enlace para este estudio.'), 'error');
 }
 
 const radiologyReportStudy = ref(null);
@@ -642,20 +645,20 @@ const fotoSubida = ref(false);
 const cuestionarioDialog = ref(false);
 
 const opcionesAgregar = computed(() => [
-    { key: 'resultado', grupo: 'estudios', titulo: 'Resultado de laboratorio', detalle: 'PDF, imagen o liga del laboratorio', ya: cuenta('resultados') > 0 },
+    { key: 'resultado', grupo: 'estudios', titulo: tr('Resultado de laboratorio'), detalle: tr('PDF, imagen o liga del laboratorio'), ya: cuenta('resultados') > 0 },
     { key: 'imagen', grupo: 'estudios', titulo: 'Estudio de imagen', detalle: 'ZIP de DICOM o liga del visor', ya: cuenta('radiologia') > 0 },
     { key: 'biosenales', grupo: 'estudios', titulo: 'Registro de bioseñales', detalle: 'Archivo BDF o EDF', ya: cuenta('biosignals') > 0 },
     {
-        key: 'foto', grupo: 'estudios', titulo: 'Foto o video', detalle: 'Seguimiento visual, dentro de una consulta', ya: cuenta('fotos') > 0,
-        deshabilitado: !consultationOptions.value.length, motivo: 'Necesita una consulta del paciente',
+        key: 'foto', grupo: 'estudios', titulo: tr('Foto o video'), detalle: tr('Seguimiento visual, dentro de una consulta'), ya: cuenta('fotos') > 0,
+        deshabilitado: !consultationOptions.value.length, motivo: tr('Necesita una consulta del paciente'),
     },
     {
-        key: 'aseguradora', grupo: 'estudios', titulo: 'Documento de aseguradora', detalle: 'Informe en el formato de la aseguradora', ya: cuenta('seguros') > 0,
-        deshabilitado: !props.patientConsultations.length, motivo: 'Necesita al menos una consulta',
+        key: 'aseguradora', grupo: 'estudios', titulo: tr('Documento de aseguradora'), detalle: tr('Informe en el formato de la aseguradora'), ya: cuenta('seguros') > 0,
+        deshabilitado: !props.patientConsultations.length, motivo: tr('Necesita al menos una consulta'),
     },
-    { key: 'archivo', grupo: 'estudios', titulo: 'Archivo del médico', detalle: 'De tu biblioteca, compartido con el paciente', ya: cuenta('archivos_medico') > 0 },
-    ...(questionnairesToolEnabled.value ? [{ key: 'cuestionario', grupo: 'herramientas', titulo: 'Cuestionario', detalle: 'Se llena con el paciente, por enlace', ya: cuenta('cuestionarios') > 0 }] : []),
-    ...(props.dermatomesToolEnabled ? [{ key: 'dermatomas', grupo: 'herramientas', titulo: 'Mapa de dermatomas', detalle: 'Se marca en pantalla', ya: cuenta('dermatomas') > 0 }] : []),
+    { key: 'archivo', grupo: 'estudios', titulo: tr('Archivo del médico'), detalle: tr('De tu biblioteca, compartido con el paciente'), ya: cuenta('archivos_medico') > 0 },
+    ...(questionnairesToolEnabled.value ? [{ key: 'cuestionario', grupo: 'herramientas', titulo: tr('Cuestionario'), detalle: tr('Se llena con el paciente, por enlace'), ya: cuenta('cuestionarios') > 0 }] : []),
+    ...(props.dermatomesToolEnabled ? [{ key: 'dermatomas', grupo: 'herramientas', titulo: tr('Mapa de dermatomas'), detalle: tr('Se marca en pantalla'), ya: cuenta('dermatomas') > 0 }] : []),
 ]);
 
 const PESTANA_DE = {
@@ -695,8 +698,8 @@ function elegirAgregar(key, extra = {}) {
         if (!yaVisible) marcarNueva('dermatomas');
         activeTab.value = 'dermatomas';
         avisar(yaVisible
-            ? 'Usa «Nueva evaluación» para el mapa de dermatomas'
-            : 'Se abrió la pestaña Dermatomas para este paciente. Usa «Nueva evaluación».');
+            ? tr('Usa «Nueva evaluación» para el mapa de dermatomas')
+            : tr('Se abrió la pestaña Dermatomas para este paciente. Usa «Nueva evaluación».'));
     }
 }
 
@@ -797,7 +800,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclado));
 </script>
 
 <template>
-    <Head :title="`Expediente - ${patient.first_name} ${patient.paternal_last_name}`" />
+    <Head :title="tr('Expediente - {0}', [`${patient.first_name} ${patient.paternal_last_name}`])" />
 
     <LayoutV2 title="Expediente">
         <div ref="raiz" class="exp" :style="{ '--exp-pegado': enDocumento ? '80px' : '16px' }">
@@ -969,11 +972,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclado));
                                     <v-data-table
                                         :items="insuranceReports"
                                         :headers="[
-                                            { title: 'Fecha', key: 'created_at', sortable: true },
-                                            { title: 'Aseguradora', key: 'aseguradora_name', sortable: true },
-                                            { title: 'Consulta', key: 'consulted_at', sortable: true },
-                                            { title: 'Estado', key: 'status', sortable: false, align: 'center' },
-                                            { title: 'Acciones', key: 'actions', sortable: false, align: 'end' },
+                                            { title: tr('Fecha'), key: 'created_at', sortable: true },
+                                            { title: tr('Aseguradora'), key: 'aseguradora_name', sortable: true },
+                                            { title: tr('Consulta'), key: 'consulted_at', sortable: true },
+                                            { title: trEn('estatus')('Estado'), key: 'status', sortable: false, align: 'center' },
+                                            { title: tr('Acciones'), key: 'actions', sortable: false, align: 'end' },
                                         ]"
                                         :items-per-page="10"
                                         density="comfortable"

@@ -6,6 +6,9 @@ import CrudPage from '@/Components/V2/CrudPage.vue'
 import UserDetailDrawer from '@/Components/V2/Admin/UserDetailDrawer.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr, trEn } = useLocale()
 
 const props = defineProps({
   users: { type: Object, required: true },
@@ -28,25 +31,25 @@ const initialRole = props.roles?.[0]?.name || ''
 
 const headers = computed(() => {
   const cols = [
-    { title: 'Usuario', key: 'user_info', sortable: false, minWidth: 240 },
-    { title: 'Rol', key: 'role', sortable: false, width: 130 },
+    { title: tr('Usuario'), key: 'user_info', sortable: false, minWidth: 240 },
+    { title: tr('Rol'), key: 'role', sortable: false, width: 130 },
   ]
 
   if (props.is_super_admin) {
     cols.push(
-      { title: 'Último login', key: 'last_login', sortable: false, width: 160 },
-      { title: 'Actividad 30d', key: 'activity_30d', sortable: false, width: 150, align: 'center' },
-      { title: 'Productividad', key: 'productivity', sortable: false, width: 150, align: 'center' },
-      { title: 'Créditos', key: 'credits', sortable: false, width: 130, align: 'center' },
+      { title: tr('Último login'), key: 'last_login', sortable: false, width: 160 },
+      { title: tr('Actividad 30d'), key: 'activity_30d', sortable: false, width: 150, align: 'center' },
+      { title: tr('Productividad'), key: 'productivity', sortable: false, width: 150, align: 'center' },
+      { title: tr('Créditos'), key: 'credits', sortable: false, width: 130, align: 'center' },
     )
   }
 
   cols.push(
-    { title: 'Asignado a', key: 'assigned_doctor', sortable: false, width: 180 },
-    { title: 'Suscripción', key: 'subscription', sortable: false, width: 130 },
-    { title: 'Registrado', key: 'created_at', width: 120 },
-    { title: 'Estado', key: 'status', sortable: false, width: 90, align: 'center' },
-    { title: 'Cambiar Rol', key: 'change_role', sortable: false, width: 170 },
+    { title: tr('Asignado a'), key: 'assigned_doctor', sortable: false, width: 180 },
+    { title: tr('Suscripción'), key: 'subscription', sortable: false, width: 130 },
+    { title: tr('Registrado'), key: 'created_at', width: 120 },
+    { title: trEn('estatus')('Estado'), key: 'status', sortable: false, width: 90, align: 'center' },
+    { title: tr('Cambiar Rol'), key: 'change_role', sortable: false, width: 170 },
   )
 
   return cols
@@ -92,7 +95,7 @@ function handleCreate() {
 function createUser() {
   const currentRole = getCurrentRoleName()
   if (!currentRole) {
-    snackbar.showError('Tu rol actual no tiene perfiles habilitados para crear.')
+    snackbar.showError(tr('Tu rol actual no tiene perfiles habilitados para crear.'))
     return
   }
 
@@ -105,11 +108,11 @@ function createUser() {
       crudPage.value?.closeDialog()
       form.reset()
       form.role = initialRole
-      snackbar.showSuccess('Usuario creado exitosamente')
+      snackbar.showSuccess(tr('Usuario creado exitosamente'))
     },
     onError: (errors) => {
       const firstError = Object.values(errors || {})[0]
-      snackbar.showError(firstError || 'Revisa los campos e intenta de nuevo.')
+      snackbar.showError(firstError || tr('Revisa los campos e intenta de nuevo.'))
     },
   })
 }
@@ -117,24 +120,24 @@ function createUser() {
 function toggleStatus(user) {
   router.patch(route('admin.users.toggle', user.id), {}, {
     preserveScroll: true,
-    onSuccess: () => snackbar.showSuccess('Estado actualizado'),
-    onError: () => snackbar.showError('No se pudo actualizar el estado'),
+    onSuccess: () => snackbar.showSuccess(tr('Estado actualizado')),
+    onError: () => snackbar.showError(tr('No se pudo actualizar el estado')),
   })
 }
 
 async function updateRole(user, newRoleName) {
   const confirmed = await confirm({
-    title: 'Confirmar cambio de rol',
-    message: `¿Cambiar el rol de ${user.name} a ${newRoleName}?`,
-    confirmText: 'Cambiar',
+    title: tr('Confirmar cambio de rol'),
+    message: tr`¿Cambiar el rol de ${user.name} a ${newRoleName}?`,
+    confirmText: tr('Cambiar'),
     confirmColor: 'primary',
   })
 
   if (confirmed) {
     router.put(route('admin.users.role', user.id), { role: newRoleName }, {
       preserveScroll: true,
-      onSuccess: () => snackbar.showSuccess('Rol actualizado'),
-      onError: () => snackbar.showError('No se pudo cambiar el rol'),
+      onSuccess: () => snackbar.showSuccess(tr('Rol actualizado')),
+      onError: () => snackbar.showError(tr('No se pudo cambiar el rol')),
     })
   }
 }

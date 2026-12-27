@@ -3,6 +3,9 @@ import { Head, router } from '@inertiajs/vue3'
 import LayoutV2 from '@/Layouts/LayoutV2.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   receipt: { type: Object, required: true },
@@ -12,10 +15,10 @@ const snackbar = useSnackbar()
 const { confirmDelete } = useConfirmDialog()
 
 const itemHeaders = [
-  { title: 'Descripción', key: 'description' },
-  { title: 'Cantidad', key: 'quantity', width: 100, align: 'center' },
-  { title: 'Precio Unit.', key: 'unit_price', width: 140, align: 'end' },
-  { title: 'Subtotal', key: 'subtotal', width: 140, align: 'end' },
+  { title: tr('Descripción'), key: 'description' },
+  { title: tr('Cantidad'), key: 'quantity', width: 100, align: 'center' },
+  { title: tr('Precio Unit.'), key: 'unit_price', width: 140, align: 'end' },
+  { title: tr('Subtotal'), key: 'subtotal', width: 140, align: 'end' },
 ]
 
 function goBack() {
@@ -31,10 +34,10 @@ async function deleteReceipt() {
   if (confirmed) {
     router.delete(route('admin.receipts.destroy', props.receipt.id), {
       onSuccess: () => {
-        snackbar.showSuccess('Recibo eliminado')
+        snackbar.showSuccess(tr('Recibo eliminado'))
         goBack()
       },
-      onError: () => snackbar.showError('No se pudo eliminar'),
+      onError: () => snackbar.showError(tr('No se pudo eliminar')),
     })
   }
 }

@@ -3,6 +3,9 @@
 // primer paso. Texto de la muestra aprobada (escenario «Médico sin consultas»).
 import { computed } from 'vue';
 import { Link, router } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 function registrar(): void {
     router.visit(route('v2.consultations.create'));
@@ -15,21 +18,21 @@ const props = defineProps<{
 const textos = computed(() => {
     if (props.scope === 'propio') {
         return {
-            titulo: 'Aquí verás cómo crece tu consulta',
-            cuerpo: 'En cuanto registres tu primera consulta, este espacio te mostrará tus pacientes nuevos y los que regresan. Empieza por una semana y va creciendo contigo.',
-            boton: 'Registrar mi primera consulta',
+            titulo: tr('Aquí verás cómo crece tu consulta'),
+            cuerpo: tr('En cuanto registres tu primera consulta, este espacio te mostrará tus pacientes nuevos y los que regresan. Empieza por una semana y va creciendo contigo.'),
+            boton: tr('Registrar mi primera consulta'),
         };
     }
 
     const titulos: Record<string, string> = {
-        equipo: 'Aquí verás cómo crece la consulta de tu equipo',
-        medico: 'Aquí verás cómo crece la consulta de este médico',
+        equipo: tr('Aquí verás cómo crece la consulta de tu equipo'),
+        medico: tr('Aquí verás cómo crece la consulta de este médico'),
     };
 
     return {
-        titulo: titulos[props.scope] ?? 'Aquí verás cómo crece el establecimiento',
-        cuerpo: 'En cuanto se registre la primera consulta, este espacio mostrará los pacientes nuevos y los que regresan. Empieza por una semana y va creciendo con la historia.',
-        boton: 'Registrar una consulta',
+        titulo: titulos[props.scope] ?? tr('Aquí verás cómo crece el establecimiento'),
+        cuerpo: tr('En cuanto se registre la primera consulta, este espacio mostrará los pacientes nuevos y los que regresan. Empieza por una semana y va creciendo con la historia.'),
+        boton: tr('Registrar una consulta'),
     };
 });
 </script>

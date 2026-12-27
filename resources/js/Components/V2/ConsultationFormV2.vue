@@ -15,6 +15,9 @@ import { specialties as allSpecialties, byCode } from '@/Modules/Specialties/cat
 import { usePage } from '@inertiajs/vue3';
 import axios from 'axios';
 import { markdownSeguro } from '@/Utils/htmlSeguro';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr } = useLocale();
 
 const props = defineProps({
     form: { type: Object, required: true },
@@ -91,10 +94,10 @@ watch([() => props.form.weight_kg, () => props.form.height_m], ([weight, height]
 const bmiCategory = computed(() => {
     const bmi = props.form.bmi;
     if (!bmi) return null;
-    if (bmi < 18.5) return { label: 'Bajo peso', color: 'info' };
-    if (bmi < 25) return { label: 'Normal', color: 'success' };
-    if (bmi < 30) return { label: 'Sobrepeso', color: 'warning' };
-    return { label: 'Obesidad', color: 'error' };
+    if (bmi < 18.5) return { label: tr('Bajo peso'), color: 'info' };
+    if (bmi < 25) return { label: tr('Normal'), color: 'success' };
+    if (bmi < 30) return { label: tr('Sobrepeso'), color: 'warning' };
+    return { label: tr('Obesidad'), color: 'error' };
 });
 
 const soapTab = defineModel('soapTab', { default: 'subjective' });
@@ -104,7 +107,7 @@ const page = usePage();
 // Personalización por médico: ocultar Servicio y Costo (ux_overrides.hide_consult_charge).
 const hideConsultCharge = computed(() => page.props.userCustomization?.ux_overrides?.hide_consult_charge === true);
 const hideRevisionSistemas = computed(() => page.props.userCustomization?.ux_overrides?.hide_revision_por_sistemas === true);
-const labelExamenFisico = computed(() => page.props.userCustomization?.custom_texts?.label_examen_fisico_detallado || 'Examen F\u00edsico Detallado');
+const labelExamenFisico = computed(() => page.props.userCustomization?.custom_texts?.label_examen_fisico_detallado || tr('Examen F\u00edsico Detallado'));
 const allowedSpecialties = computed(() => {
     const active = page.props.auth?.user?.active_specialties;
     if (Array.isArray(active) && active.length) {
@@ -130,7 +133,7 @@ const isSpecialtyFirst = computed(() =>
     && !isQuestionnaireSpecialty.value
 );
 const specialtyFirstTitle = computed(() =>
-    page.props.userCustomization?.custom_texts?.specialty_name || specialtyEntry.value?.label || 'Consulta de Especialidad'
+    page.props.userCustomization?.custom_texts?.specialty_name || tr(specialtyEntry.value?.label) || tr('Consulta de Especialidad')
 );
 
 // ── Tipo de consulta (médicos con Ginecología y Obstetricia activas) ──────────
@@ -158,14 +161,14 @@ const typeSelectorLocked = computed(() =>
 const typeOptions = computed(() => {
     // Consulta importada con otro código: solo se muestra su tipo (bloqueado).
     if (typeSelectorLocked.value) {
-        return [{ code: initialSpecialtyCode, label: TYPE_LABELS[initialSpecialtyCode] ?? byCode[initialSpecialtyCode]?.label ?? initialSpecialtyCode, icon: TYPE_ICONS[initialSpecialtyCode] ?? 'mdi-stethoscope' }];
+        return [{ code: initialSpecialtyCode, label: TYPE_LABELS[initialSpecialtyCode] ?? tr(byCode[initialSpecialtyCode]?.label) ?? initialSpecialtyCode, icon: TYPE_ICONS[initialSpecialtyCode] ?? 'mdi-stethoscope' }];
     }
-    return allowedSpecialties.value.map(s => ({ code: s.code, label: TYPE_LABELS[s.code] ?? s.label, icon: TYPE_ICONS[s.code] ?? 'mdi-stethoscope' }));
+    return allowedSpecialties.value.map(s => ({ code: s.code, label: TYPE_LABELS[s.code] ?? tr(s.label), icon: TYPE_ICONS[s.code] ?? 'mdi-stethoscope' }));
 });
 const inlineSpecialty = computed(() => showTypeSelector.value && !!specialtyFormComponent.value);
 const inlineSpecialtyTitle = computed(() => {
     const code = props.form.specialty_code;
-    return TYPE_LABELS[code] ? `Consulta ${TYPE_LABELS[code]}` : (specialtyEntry.value?.label ?? 'Consulta de especialidad');
+    return TYPE_LABELS[code] ? tr`Consulta ${TYPE_LABELS[code]}` : (tr(specialtyEntry.value?.label) ?? tr('Consulta de especialidad'));
 });
 watch(inlineSpecialty, (v) => {
     if (v && modulesTab.value === 'specialty') modulesTab.value = 'diagnoses';
@@ -268,7 +271,7 @@ const virtualDoctorError = ref(null);
 async function askVirtualDoctor() {
     const question = String(virtualDoctorQuestion.value || '').trim();
     if (!question) {
-        virtualDoctorError.value = 'Escribe una pregunta para el Médico Virtual.';
+        virtualDoctorError.value = tr('Escribe una pregunta para el Médico Virtual.');
         virtualDoctorAnswer.value = '';
         return;
     }
@@ -293,7 +296,7 @@ async function askVirtualDoctor() {
                 props.form.virtual_doctor_notes = entry + (props.form.virtual_doctor_notes || '');
             }
         } else {
-            virtualDoctorError.value = response?.data?.error || 'No se pudo obtener respuesta del Médico Virtual.';
+            virtualDoctorError.value = response?.data?.error || tr('No se pudo obtener respuesta del Médico Virtual.');
         }
     } catch (error) {
         virtualDoctorError.value = error?.response?.data?.error || 'Error al comunicarse con el Médico Virtual.';

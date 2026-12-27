@@ -1,5 +1,8 @@
 <script setup>
 import { computed } from 'vue';
+import { useLocale } from '@/composables/useLocale';
+
+const { tr, trEn } = useLocale();
 
 const props = defineProps({
     modelValue: { type: Object, default: () => ({}) },
@@ -64,27 +67,27 @@ function updateImagenRef(index, field, value) {
 }
 
 const vistaOptions = [
-    { title: 'Anterior', value: 'anterior' },
-    { title: 'Posterior', value: 'posterior' },
-    { title: 'Lateral derecho', value: 'lateral_d' },
-    { title: 'Lateral izquierdo', value: 'lateral_i' },
+    { title: trEn('anatomia')('Anterior'), value: 'anterior' },
+    { title: trEn('anatomia')('Posterior'), value: 'posterior' },
+    { title: tr('Lateral derecho'), value: 'lateral_d' },
+    { title: tr('Lateral izquierdo'), value: 'lateral_i' },
 ];
 
 const tipoMarkerOptions = [
-    { title: 'Dolor', value: 'dolor' },
-    { title: 'Edema', value: 'edema' },
-    { title: 'Deformidad', value: 'deformidad' },
-    { title: 'Equimosis', value: 'equimosis' },
-    { title: 'Herida', value: 'herida' },
-    { title: 'Otro', value: 'otro' },
+    { title: tr('Dolor'), value: 'dolor' },
+    { title: tr('Edema'), value: 'edema' },
+    { title: tr('Deformidad'), value: 'deformidad' },
+    { title: tr('Equimosis'), value: 'equimosis' },
+    { title: tr('Herida'), value: 'herida' },
+    { title: tr('Otro'), value: 'otro' },
 ];
 
 const tipoImagenOptions = [
-    { title: 'Rx', value: 'rx' },
-    { title: 'TAC', value: 'tac' },
-    { title: 'RM', value: 'rm' },
-    { title: 'Eco', value: 'eco' },
-    { title: 'Gammagraf\u00eda', value: 'gammagrafia' },
+    { title: tr('Rx'), value: 'rx' },
+    { title: tr('TAC'), value: 'tac' },
+    { title: tr('RM'), value: 'rm' },
+    { title: tr('Eco'), value: 'eco' },
+    { title: tr('Gammagraf\u00eda'), value: 'gammagrafia' },
 ];
 </script>
 

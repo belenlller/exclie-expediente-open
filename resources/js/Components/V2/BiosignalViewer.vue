@@ -6,6 +6,9 @@ import { usePage } from '@inertiajs/vue3'
 import { useDisplay, useTheme } from 'vuetify'
 import BiosignalSpecialistReport from '@/Components/V2/Signing/BiosignalSpecialistReport.vue'
 import { applyFilters, filterAvailable, minMaxDecimate, robustRange, niceNumber, formatClock } from '@/Utils/biosignalDsp'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
     studyData: { type: Object, required: true },
@@ -50,7 +53,7 @@ const isReduced = computed(() =>
 
 const signalType = computed(() => props.studyData?.signal_type || 'general')
 const signalLabels = { neurologia: 'EEG · Neurología', cardiologia: 'ECG · Cardiología', ginecologia: 'Ginecología', general: 'Bioseñal' }
-const signalLabel = computed(() => signalLabels[signalType.value] || 'Bioseñal')
+const signalLabel = computed(() => tr(signalLabels[signalType.value] || 'Bioseñal'))
 const isCardio = computed(() => signalType.value === 'cardiologia')
 
 // Fecha del registro: el EDF la trae como "dd.mm.aa hh.mm.ss"; el motor, en ISO.
@@ -85,7 +88,7 @@ const filterCan = computed(() => ({
     highpass: filterAvailable('highpass', samplingRate.value, Number(filterValues.value.highpass)),
     notch: filterAvailable('notch', samplingRate.value, Number(filterValues.value.notch) || 60),
 }))
-const nyquistNote = computed(() => `No disponible: este estudio se muestra a ${formatRate(samplingRate.value)} Hz.`)
+const nyquistNote = computed(() => tr`No disponible: este estudio se muestra a ${formatRate(samplingRate.value)} Hz.`)
 
 function activeFilters(rate) {
     const f = {}
@@ -98,10 +101,10 @@ function activeFilters(rate) {
 const filterSummary = computed(() => {
     const f = activeFilters(samplingRate.value)
     const parts = []
-    if (f.highpass) parts.push(`pasa altas ${f.highpass} Hz`)
-    if (f.lowpass) parts.push(`pasa bajas ${f.lowpass} Hz`)
+    if (f.highpass) parts.push(tr`pasa altas ${f.highpass} Hz`)
+    if (f.lowpass) parts.push(tr`pasa bajas ${f.lowpass} Hz`)
     if (f.notch) parts.push(`notch ${f.notch} Hz`)
-    return parts.length ? parts.join(' · ') : 'sin filtros'
+    return parts.length ? parts.join(' · ') : tr('sin filtros')
 })
 
 // Señal ya filtrada y su rango, por canal: se recalcula solo si cambian los filtros.
@@ -147,7 +150,7 @@ function trackSpans(list) {
         }
         if (!main || group.length > main.count) main = { unit, count: group.length, span: (median * 1.6) / gain.value }
     }
-    scaleLabel.value = main && commonScale.value ? `${formatAmplitude(niceNumber(main.span))} ${displayUnit(main.unit)} por pista` : 'cada canal a su escala'
+    scaleLabel.value = main && commonScale.value ? tr`${formatAmplitude(niceNumber(main.span))} ${displayUnit(main.unit)} por pista` : tr('cada canal a su escala')
     return spans
 }
 
@@ -157,8 +160,8 @@ const windowStart = ref(0)
 const windowOptions = computed(() => {
     const d = durationSeconds.value
     const sizes = compact.value ? [5, 10, 30] : [5, 10, 20, 30, 60]
-    const opts = sizes.filter(s => s < d).map(s => ({ title: `${s} s`, value: s }))
-    return [...opts, { title: 'Todo', value: 0 }]
+    const opts = sizes.filter(s => s < d).map(s => ({ title: tr`${s} s`, value: s }))
+    return [...opts, { title: tr('Todo'), value: 0 }]
 })
 const windowLength = computed(() => Math.min(windowSeconds.value || durationSeconds.value, durationSeconds.value) || 1)
 const maxStart = computed(() => Math.max(0, durationSeconds.value - windowLength.value))
@@ -242,11 +245,11 @@ function openSaveDialog() {
 
 async function saveTemplate() {
     if (!newTemplateName.value.trim()) {
-        templateError.value = 'Escribe un nombre para la plantilla.'
+        templateError.value = tr('Escribe un nombre para la plantilla.')
         return
     }
     if (visibleChannels.value.length === 0) {
-        templateError.value = 'Selecciona al menos un canal antes de guardar.'
+        templateError.value = tr('Selecciona al menos un canal antes de guardar.')
         return
     }
     savingTemplate.value = true
@@ -267,7 +270,7 @@ async function saveTemplate() {
         selectedTemplateId.value = data.template.id
         saveDialogVisible.value = false
     } catch (e) {
-        templateError.value = e.response?.data?.message || 'No se pudo guardar la plantilla.'
+        templateError.value = e.response?.data?.message || tr('No se pudo guardar la plantilla.')
     } finally {
         savingTemplate.value = false
     }
@@ -285,7 +288,7 @@ async function deleteTemplate(id) {
         templates.value = templates.value.filter(t => t.id !== id)
         if (selectedTemplateId.value === id) selectedTemplateId.value = null
     } catch (e) {
-        templateError.value = 'No se pudo borrar la plantilla.'
+        templateError.value = tr('No se pudo borrar la plantilla.')
     }
 }
 
@@ -303,7 +306,7 @@ function toggleSettings() {
     }
 }
 const settingsSummary = computed(() =>
-    `${visibleChannels.value.length} de ${allChannelNames.value.length} canales · ${filterSummary.value}`
+    tr`${visibleChannels.value.length} de ${allChannelNames.value.length} canales · ${filterSummary.value}`
 )
 
 // --- Medición entre dos puntos ---
@@ -972,9 +975,9 @@ function formatDate(dateStr) {
                 </v-card-title>
                 <v-data-table
                     :headers="[
-                        { title: 'Inicio (s)', key: 'onset', width: 110 },
-                        { title: 'Duración (s)', key: 'duration', width: 120 },
-                        { title: 'Descripción', key: 'description' },
+                        { title: tr('Inicio (s)'), key: 'onset', width: 110 },
+                        { title: tr('Duración (s)'), key: 'duration', width: 120 },
+                        { title: tr('Descripción'), key: 'description' },
                     ]"
                     :items="studyData.events"
                     density="compact"

@@ -2,6 +2,9 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import LayoutBareV2 from '@/Layouts/LayoutBareV2.vue'
 import { Head, router } from '@inertiajs/vue3'
+import { useLocale } from '@/composables/useLocale'
+
+const { tr } = useLocale()
 
 const props = defineProps({
   jobId: { type: Number, required: true },
@@ -16,9 +19,9 @@ let poller = null
 const POLL_MS = 4000
 
 const typeLabels = {
-  nutrition_weekly_plan: 'Plan Nutricional Semanal',
+  nutrition_weekly_plan: tr('Plan Nutricional Semanal'),
 }
-const jobTypeLabel = computed(() => typeLabels[props.jobType] ?? 'Tarea')
+const jobTypeLabel = computed(() => typeLabels[props.jobType] ?? tr('Tarea'))
 
 const progressPct = computed(() => {
   if (!job.value?.progress) return 0
@@ -88,7 +91,7 @@ async function openWhatsapp() {
     whatsappName.value = res.data.patient_name || ''
   } catch (e) {
     showWhatsapp.value = false
-    alert(e.response?.data?.message || 'No se pudo generar el enlace.')
+    alert(e.response?.data?.message || tr('No se pudo generar el enlace.'))
   } finally {
     whatsappLoading.value = false
   }

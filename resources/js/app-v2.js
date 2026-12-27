@@ -1,5 +1,6 @@
 import './bootstrap';
 
+import axios from 'axios';
 import { createInertiaApp, router } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createApp, h } from 'vue';
@@ -8,6 +9,11 @@ import { ZiggyVue } from '../../vendor/tightenco/ziggy';
 // i18n — sincroniza idioma del usuario al cargar la app
 import { setCurrentLanguage } from '@/i18n/config';
 import { VUETIFY_DEFAULT_LOCALE, applyVuetifyLocale, languageFromPage } from '@/i18n/vuetifyLocale';
+// Textos de las pantallas del médico en otro idioma (tools/i18n/MECANISMO.md). En español no descarga nada y no espera.
+import { conTextos, fijarIdioma } from '@/i18n/interfaz/index.js';
+import '@/i18n/interfaz/cargadores.js';
+import { seguirIdiomaEnNavegaciones } from '@/i18n/idiomaPorNavegacion';
+import { IDIOMAS_DE_ACCESO, ajustarIdiomaDeLaPagina, entornoDelNavegador, esPantallaDeAcceso } from '@/i18n/idiomaDeAcceso';
 
 // Vuetify
 import { createVuetify } from 'vuetify';
@@ -54,12 +60,27 @@ const vuetify = createVuetify({
 createInertiaApp({
     title: (title) => `${title} - ${appName}`,
     resolve: (name) => {
-        return resolvePageComponent(
+        // En español es la misma promesa de siempre; en otro idioma espera además los diccionarios de la página.
+        return conTextos(resolvePageComponent(
             `./Pages/${name}.vue`,
             import.meta.glob('./Pages/**/*.vue'),
-        );
+        ));
     },
     setup({ el, App, props, plugin }) {
+        // Pantallas de acceso (sin sesión): su idioma sale del navegador o del último uso (i18n/idiomaDeAcceso.js) y
+        // el servidor lo recibe en X-Idioma-Acceso para sus mensajes (ApplyUserLocale). Con sesión se recuerda el idioma.
+        const entorno = entornoDelNavegador();
+        const idiomaDeAcceso = (pagina) => {
+            ajustarIdiomaDeLaPagina(pagina, entorno);
+            const lang = languageFromPage(pagina);
+            if (esPantallaDeAcceso(pagina) && IDIOMAS_DE_ACCESO.includes(lang)) {
+                axios.defaults.headers.common['X-Idioma-Acceso'] = lang;
+            } else {
+                delete axios.defaults.headers.common['X-Idioma-Acceso'];
+            }
+        };
+        idiomaDeAcceso(props.initialPage);
+
         // Sync user language from Inertia shared props
         const userLang = languageFromPage(props.initialPage);
         if (userLang) {
@@ -67,22 +88,30 @@ createInertiaApp({
         }
         applyVuetifyLocale(vuetify.locale, userLang);
 
-        // Si el idioma del usuario cambia sin recargar la página, Vuetify lo sigue.
-        router.on('navigate', (event) => {
-            const lang = languageFromPage(event.detail?.page);
+        // Si el idioma del usuario cambia sin recargar la página (al entrar, al cambiar de cuenta o de idioma), la interfaz
+        // y Vuetify lo toman antes de resolver la página nueva (i18n/idiomaPorNavegacion.js).
+        seguirIdiomaEnNavegaciones(router, (pagina) => {
+            idiomaDeAcceso(pagina);
+            const lang = languageFromPage(pagina);
             if (lang) {
                 setCurrentLanguage(lang);
+                fijarIdioma(lang);
             }
             applyVuetifyLocale(vuetify.locale, lang);
         });
 
-        return createApp({ render: () => h(App, props) })
+        const montar = () => createApp({ render: () => h(App, props) })
             .use(plugin)
             .use(ZiggyVue)
             .use(vuetify)
             .use(MotionPlugin)
             .component('QuillEditor', QuillEditor)
             .mount(el);
+
+        // En español fijarIdioma devuelve null y se monta en este mismo instante. En otro idioma se monta cuando llegan
+        // los diccionarios de la primera página (o a los 4 s, en español si no llegaron).
+        const espera = fijarIdioma(userLang);
+        return espera ? espera.then(montar) : montar();
     },
     progress: {
         color: 'rgb(var(--v-theme-primary))',
